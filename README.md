@@ -118,9 +118,10 @@ core-banking-devops-lab/
 | Bài học | Chủ đề | Trạng thái | Tài liệu |
 | :---: | :--- | :---: | :--- |
 | **Lesson 01** | Kiến trúc Core Banking vs CRUD Backend | ✅ Hoàn thành | [01-business-domain.md](docs/01-business-domain.md) |
+| **Lesson 02** | Account, Double-entry Ledger, GL & EOD/COB | ✅ Hoàn thành | [01-business-domain.md](docs/01-business-domain.md) |
 
 ---
 
 ## 📚 Tài liệu
 
-- [01 — Kiến trúc Core Banking & Miền nghiệp vụ](docs/01-business-domain.md): Phân biệt Core Banking với CRUD Backend, sơ đồ phân tầng `Channel → Gateway → Integration → Core → Downstream` và sơ đồ nghiệp vụ `Customer → Account → Transaction → Ledger → GL`.
+- [01 — Kiến trúc Core Banking & Miền nghiệp vụ](docs/01-business-domain.md): Phân biệt Core Banking với CRUD Backend, sơ đồ phân tầng `Channel → Gateway → Integration → Core → Downstream`, chuỗi nghiệp vụ `Client → Product → Account → Transaction → Ledger → GL`, phân biệt Ledger vs Balance, bút toán Double-entry (giải ngân & thu lãi), quy trình EOD/COB, Settlement vs Reconciliation và bảng 10 khái niệm cốt lõi.
