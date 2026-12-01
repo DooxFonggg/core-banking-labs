@@ -1,0 +1,68 @@
+# Core Banking Lab — local stack (M01)
+# FOR LOCAL DEV / LEARNING ONLY — NOT PRODUCTION READY.
+#
+# Host ports are parameterised because 8443/5432 are frequently already taken
+# by other local stacks. Override via .env (see .env.example).
+services:
+
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:15-alpine}
+    container_name: banking-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-root}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skdcnwauicn2ucnaecasdsajdnizucawencascdca}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      FINERACT_DB_USER: ${FINERACT_DB_USER:-postgres}
+      FINERACT_DB_PASS: ${FINERACT_DB_PASS:-skdcnwauicn2ucnaecasdsajdnizucawencascdca}
+      FINERACT_TENANTS_DB_NAME: ${FINERACT_TENANTS_DB_NAME:-fineract_tenants}
+      FINERACT_TENANT_DEFAULT_DB_NAME: ${FINERACT_TENANT_DEFAULT_DB_NAME:-fineract_default}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init/01-init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    healthcheck:
+      # pg_isready must target the maintenance DB, not the tenant DB (which the
+      # init script creates after initdb finishes).
+      test: ["CMD-SHELL", "pg_isready -q -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  fineract:
+    image: ${FINERACT_IMAGE:-apache/fineract:develop}
+    container_name: banking-fineract
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      FINERACT_NODE_ID: 1
+      FINERACT_SERVER_SSL_ENABLED: "true"
+      # Tenant metadata DB lives in PostgreSQL.
+      FINERACT_HIKARI_DRIVER_SOURCE_CLASS_NAME: org.postgresql.Driver
+      FINERACT_HIKARI_JDBC_URL: jdbc:postgresql://postgres:5432/${FINERACT_TENANTS_DB_NAME:-fineract_tenants}
+      FINERACT_HIKARI_USERNAME: ${FINERACT_DB_USER:-postgres}
+      FINERACT_HIKARI_PASSWORD: ${FINERACT_DB_PASS:-skdcnwauicn2ucnaecasdsajdnizucawencascdca}
+      # Used by Fineract to build the per-tenant JDBC URL (fineract_default).
+      FINERACT_DEFAULT_TENANTDB_HOSTNAME: postgres
+      FINERACT_DEFAULT_TENANTDB_PORT: 5432
+      FINERACT_DEFAULT_TENANTDB_UID: ${FINERACT_DB_USER:-postgres}
+      FINERACT_DEFAULT_TENANTDB_PWD: ${FINERACT_DB_PASS:-skdcnwauicn2ucnaecasdsajdnizucawencascdca}
+      FINERACT_DEFAULT_TENANTDB_NAME: ${FINERACT_TENANT_DEFAULT_DB_NAME:-fineract_default}
+    ports:
+      - "${FINERACT_HTTPS_PORT:-8443}:8443"
+    tmpfs:
+      - /tmp:rw,size=512m
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 8443 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 60s
+
+volumes:
+  postgres_data:
+    name: banking_postgres_data

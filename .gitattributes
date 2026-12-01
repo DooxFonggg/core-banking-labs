@@ -1,0 +1,10 @@
+# Keep shell scripts and compose files LF: CRLF breaks `#!/usr/bin/env bash`
+# with "set: pipefail: invalid option name" inside the containers and in WSL.
+* text=auto eol=lf
+*.sh   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+Makefile text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.png  binary

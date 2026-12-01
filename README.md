@@ -87,16 +87,19 @@ core-banking-devops-lab/
 │   ├── fraud-service/           # Dịch vụ chống gian lận (Kafka consumer)
 │   └── notification-service/    # Dịch vụ gửi thông báo (Kafka consumer)
 ├── core/
-│   └── fineract/                # Cấu hình & triển khai Apache Fineract
+│   └── fineract/
+│       ├── docker-compose.yml   # Postgres 15 + Fineract (port parameterized)
+│       └── init/01-init.sh      # Tạo role + fineract_tenants + fineract_default
 ├── deploy/
 │   ├── argocd/                  # GitOps manifests cho ArgoCD
 │   └── helm/                    # Helm charts triển khai services
 ├── docs/
 │   ├── adr/                     # Architecture Decision Records
-│   └── 01-business-domain.md    # Kiến trúc phân tầng & miền nghiệp vụ Core Banking
+│   ├── 01-business-domain.md    # Kiến trúc phân tầng & miền nghiệp vụ Core Banking
+│   └── 02-fineract-local-setup.md  # Khởi chạy Fineract + PostgreSQL local
 ├── infra/
 │   ├── ansible/                 # Tự động hóa cấu hình hệ thống
-│   ├── scripts/                 # Scripts hỗ trợ vận hành
+│   ├── scripts/                 # lib.sh, jsonutil.py, core-up/test/flow/journal
 │   └── terraform/               # Infrastructure as Code (IaC)
 ├── platform/
 │   ├── ingress/                 # Ingress Controller & TLS
@@ -104,11 +107,14 @@ core-banking-devops-lab/
 │   ├── logging/                 # Centralized Logging
 │   ├── monitoring/              # Metrics & Alerting
 │   └── postgresql/              # Core Database
-└── tests/
-    ├── functional/              # Kiểm thử chức năng
-    ├── integration/             # Kiểm thử tích hợp
-    ├── performance/             # Kiểm thử hiệu năng
-    └── resilience/              # Kiểm thử chịu lỗi (Chaos / Failover)
+├── tests/
+│   ├── functional/              # Kiểm thử chức năng
+│   ├── integration/             # Kiểm thử tích hợp
+│   ├── performance/             # Kiểm thử hiệu năng
+│   └── resilience/              # Kiểm thử chịu lỗi (Chaos / Failover)
+├── .env.example                 # Template cấu hình lab (copy → .env)
+├── .gitattributes               # Ép LF cho *.sh / *.yml / Makefile (CRLF làm hỏng bash)
+└── Makefile                     # make core-up / core-down / core-test / core-flow
 ```
 
 ---
@@ -119,9 +125,34 @@ core-banking-devops-lab/
 | :---: | :--- | :---: | :--- |
 | **Lesson 01** | Kiến trúc Core Banking vs CRUD Backend | ✅ Hoàn thành | [01-business-domain.md](docs/01-business-domain.md) |
 | **Lesson 02** | Account, Double-entry Ledger, GL & EOD/COB | ✅ Hoàn thành | [01-business-domain.md](docs/01-business-domain.md) |
+| **Lesson 03** | Khởi chạy Fineract + PostgreSQL Local | ✅ Hoàn thành | [02-fineract-local-setup.md](docs/02-fineract-local-setup.md) |
+
+---
+
+## 🚀 Quick start
+
+```bash
+cp .env.example .env     # đổi FINERACT_HTTPS_PORT nếu 8443 đã bị chiếm
+make core-up             # dựng Postgres + Fineract, chờ health
+make core-test           # health gate: GET /offices → 200
+make core-flow           # GL → Client → Savings → Loan → kiểm tra bút toán cân đối
+make core-journal        # in bảng Debit/Credit
+make core-down           # dừng, giữ data
+```
+
+Không có `make` thì gọi trực tiếp `bash infra/scripts/core-up.sh` (v.v.) — Makefile chỉ là wrapper.
+
+**Yêu cầu:** Docker + Compose v2, `python3`, `curl`.
+
+> ⏱️ **Lần chạy đầu mất 10–25 phút**: Liquibase apply ~2200 changelog vào `fineract_default`. Trên Windows (fsync qua WSL2) đây là điểm chậm nhất. Theo dõi tiến độ:
+> ```bash
+> docker exec banking-postgres psql -U postgres -d fineract_default -tAc "select count(*) from databasechangelog"
+> ```
+> Volume đã có dữ liệu thì các lần sau khởi động ~60s.
 
 ---
 
 ## 📚 Tài liệu
 
 - [01 — Kiến trúc Core Banking & Miền nghiệp vụ](docs/01-business-domain.md): Phân biệt Core Banking với CRUD Backend, sơ đồ phân tầng `Channel → Gateway → Integration → Core → Downstream`, chuỗi nghiệp vụ `Client → Product → Account → Transaction → Ledger → GL`, phân biệt Ledger vs Balance, bút toán Double-entry (giải ngân & thu lãi), quy trình EOD/COB, Settlement vs Reconciliation và bảng 10 khái niệm cốt lõi.
+- [02 — Khởi chạy Apache Fineract + PostgreSQL Local](docs/02-fineract-local-setup.md): Lab 2 container (Postgres 15 + Fineract), Chart of Accounts tạo qua API, luồng nghiệp vụ đầy đủ `GL → Client → Savings → Loan → Journal` với assert số dư và `sum(debit) == sum(credit)`, bảng bút toán Fineract tự sinh, và 10 bẫy thật đã gặp (accountingRule, GL type, `actualDisbursementDate`, tenant header…).
