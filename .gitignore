@@ -1,0 +1,12 @@
+# Git worktrees (isolated workspaces)
+.worktrees/
+worktrees/
+
+# Local environment secrets
+.env
+.env.local
+*.env.local
+
+# Runtime artifacts
+*.log
+.docker/
