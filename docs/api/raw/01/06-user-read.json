@@ -1,13 +1,13 @@
 {
   "status": 200,
   "body": {
-    "id": 10,
-    "username": "labdocs5945",
+    "id": 11,
+    "username": "labdocs16359",
     "officeId": 1,
     "officeName": "Head Office",
     "firstname": "Lab",
     "lastname": "Docs",
-    "email": "labdocs5945@example.com",
+    "email": "labdocs16359@example.com",
     "passwordNeverExpires": false,
     "availableRoles": [
       {
@@ -27,6 +27,12 @@
         "name": "Lab Docs Teller 5919",
         "description": "Role created while writing the API guide",
         "disabled": false
+      },
+      {
+        "id": 7,
+        "name": "Lab Docs Teller 5945",
+        "description": "Role created while writing the API guide",
+        "disabled": false
       }
     ],
     "selectedRoles": [
@@ -38,5 +44,5 @@
       }
     ]
   },
-  "url": "https://localhost:8444/fineract-provider/api/v1/users/10"
+  "url": "https://localhost:8444/fineract-provider/api/v1/users/11"
 }

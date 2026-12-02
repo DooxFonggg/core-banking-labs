@@ -1,12 +1,12 @@
 {
   "status": 200,
   "body": {
-    "resourceId": 7,
+    "resourceId": 8,
     "changes": {
       "permissions": {
         "ALL_FUNCTIONS": true
       }
     }
   },
-  "url": "https://localhost:8444/fineract-provider/api/v1/roles/7/permissions"
+  "url": "https://localhost:8444/fineract-provider/api/v1/roles/8/permissions"
 }

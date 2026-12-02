@@ -270,24 +270,45 @@ Hai con số phải bằng nhau **luôn luôn**, không chỉ cuối ngày. Nế
 
 ## 14. Số dư từng GL sau ngày hôm đó
 
+Số liệu của **một** luồng (§4–§12). Database seed chạy `core-flow.sh` hai lần, nên tổng thật trong bảng lớn hơn — xem ghi chú dưới bảng.
+
 | GL | Tên | Dr | Cr | Số dư | Loại |
 | :--- | :--- | ---: | ---: | ---: | :--- |
-| 1001 | Cash at Vault | 1.500 | 5.200 | −3.700 | ASSET |
-| 1101 | Loan Portfolio | 5.000 | 403,94 | 4.596,06 | ASSET |
-| 2001 | Customer Savings Control | 0 | 1.000 | 1.000 | LIABILITY |
-| 4001 | Interest Income | 0 | 96,06 | 96,06 | INCOME |
+| 1001 | Cash at Vault | 1.500 | 5.200 | **−3.700** | ASSET |
+| 1101 | Loan Portfolio | 5.000 | 403,94 | **4.596,06** | ASSET |
+| 2001 | Customer Savings Control | 200 | 1.000 | **800** | LIABILITY |
+| 4001 | Interest Income | 0 | 96,06 | **96,06** | INCOME |
 | 5001 | Interest Expense | 0 | 0 | 0 | EXPENSE |
 
-Kiểm tra cân đối kế toán: `ASSET = LIABILITY + EQUITY + INCOME − EXPENSE`
+Kiểm tra bằng phương trình kế toán: `ASSET = LIABILITY + INCOME`
 
 ```text
-(−3.700 + 4.596,06) = 896,06
-(1.000 + 96,06 − 0)  = 1.096,06
+ASSET : −3.700 + 4.596,06 = 896,06
+Nợ+Thu:     800 +   96,06 = 896,06   ✓
 ```
 
-Hai vế không bằng nhau vì bảng trên **thiếu** tài khoản vốn/đầu tư ban đầu — trong một hệ thật, tiền mặt âm được bù bởi `EQUITY`. Đây chính là bài học: bút toán cân từng cặp, nhưng bảng cân đối chỉ cân khi **đủ** tài khoản.
+Bảng cân đối **khớp**, kể cả khi tiền mặt âm. Đó là điều đáng học: hai vế cân vì mỗi giao dịch đã ghi đúng một cặp Dr/Cr, không phải vì tiền mặt dương. Tiền mặt âm ở đây nghĩa là khoản vay đã giải ngân bằng tiền chưa được nạp vào hệ thống — trong một ngân hàng thật, số dư đó sẽ được bù bởi tài khoản **EQUITY** (vốn điều lệ) qua một bút toán `Dr 1001 / Cr 3001` lúc mở sổ.
 
-> Muốn thấy cân đối đầy đủ: chạy `POST /glaccounts` thêm một tài khoản `3001 Equity` và `POST /journalentries` ghi Dr `1001` / Cr `3001` số tiền ban đầu. Sau đó bảng cân đối sẽ khớp tuyệt đối.
+Đối chiếu trên database thật (hai luồng + 1 bút toán tay 10 USD):
+
+```sql
+SELECT a.gl_code, a.name,
+       SUM(CASE WHEN e.type_enum = 2 THEN e.amount ELSE 0 END) AS debit,
+       SUM(CASE WHEN e.type_enum = 1 THEN e.amount ELSE 0 END) AS credit
+FROM acc_gl_account a
+JOIN acc_gl_journal_entry e ON e.account_id = a.id AND e.reversed = false
+GROUP BY 1, 2 ORDER BY 1;
+```
+
+```text
+gl_code | name                          | debit     | credit
+1001    | 1001 Cash at Vault            |   3010.00 |  10400.00
+1101    | 1101 Loan Portfolio           |  10000.00 |    807.88
+2001    | 2001 Customer Savings Control |    400.00 |   2000.00
+4001    | 4001 Interest Income          |      0.00 |    202.12
+```
+
+`type_enum` trong Fineract là **1 = CREDIT, 2 = DEBIT** (ngược với thứ tự thường gặp) — đây là chỗ dễ viết sai công thức nhất.
 
 ## 15. Chạy lại chương này bằng script
 

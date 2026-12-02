@@ -88,8 +88,8 @@
   {
     "name": "products-generic",
     "method": "GET",
-    "path": "/v1/products/loans",
+    "path": "/v1/products/loan",
     "verify": true,
-    "expect": 404
+    "expect": 500
   }
 ]

@@ -189,8 +189,8 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsaccounts/13"
 
 | Field trong `summary` | Nghĩa | Suy ra từ |
 | :--- | :--- | :--- |
-| `totalDeposits` | tổng nạp | tổng transaction type 2 |
-| `totalWithdrawals` | tổng rút | tổng transaction type 3 |
+| `totalDeposits` | tổng nạp | tổng `transaction_type_enum = 1` |
+| `totalWithdrawals` | tổng rút | tổng `transaction_type_enum = 2` |
 | `accountBalance` | **số dư hiện tại** | nạp − rút + lãi đã post |
 | `totalInterestEarned` | lãi đã tính | job `Post Interest` |
 | `interestNotPosted` | lãi chưa post | tính tạm |

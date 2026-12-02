@@ -1,8 +1,8 @@
 {
   "status": 200,
   "body": {
-    "id": 7,
-    "name": "Lab Docs Teller 5945",
+    "id": 8,
+    "name": "Lab Docs Teller 16359",
     "description": "Role created while writing the API guide",
     "disabled": false,
     "permissionUsageData": [
@@ -7117,5 +7117,5 @@
       }
     ]
   },
-  "url": "https://localhost:8444/fineract-provider/api/v1/roles/7/permissions"
+  "url": "https://localhost:8444/fineract-provider/api/v1/roles/8/permissions"
 }

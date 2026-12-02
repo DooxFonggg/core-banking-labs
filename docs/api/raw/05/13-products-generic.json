@@ -1,23 +1,10 @@
 {
-  "status": 404,
+  "status": 500,
   "body": {
-    "developerMessage": "The requested resource is not available.",
-    "httpStatusCode": "404",
-    "defaultUserMessage": "The requested resource is not available.",
-    "userMessageGlobalisationCode": "error.msg.resource.not.found",
-    "errors": [
-      {
-        "developerMessage": "",
-        "defaultUserMessage": "",
-        "userMessageGlobalisationCode": "",
-        "parameterName": "id",
-        "args": [
-          {
-            "value": ""
-          }
-        ]
-      }
-    ]
+    "timestamp": "2026-12-02T13:04:23.101Z",
+    "status": 500,
+    "error": "Internal Server Error",
+    "path": "/fineract-provider/api/v1/products/loan"
   },
-  "url": "https://localhost:8444/fineract-provider/api/v1/products/loans"
+  "url": "https://localhost:8444/fineract-provider/api/v1/products/loan"
 }

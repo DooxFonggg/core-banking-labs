@@ -1,7 +1,7 @@
 {
   "status": 500,
   "body": {
-    "timestamp": "2026-12-02T10:11:47.404Z",
+    "timestamp": "2026-12-02T13:04:23.071Z",
     "status": 500,
     "error": "Internal Server Error",
     "path": "/fineract-provider/api/v1/interestratecharts"

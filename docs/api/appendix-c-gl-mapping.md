@@ -97,7 +97,7 @@ Với product của `core-flow.sh`:
 | 5 | trả nợ lãi | 96,06 | 1001 | 4001 |
 | | **tổng** | | **7.900,00** | **7.900,00** |
 
-Đúng output của `bash infra/scripts/core-journal.sh`:
+Bảng trên là **một** luồng. `core-flow.sh` có thể đã chạy nhiều lần — tổng thật trong DB lớn hơn, nhưng vẫn bằng nhau ở hai vế. Output của `bash infra/scripts/core-journal.sh` khi chạy một lần:
 
 ```text
 Total DEBIT : 7900.0
@@ -126,17 +126,17 @@ curl -k -s -u mifos:password -H "$TENANT" \
 ## 6. Kiểm tra bằng SQL
 
 ```sql
--- cân đối toàn hệ thống
-SELECT SUM(CASE WHEN entry_type = 'DEBIT' THEN amount ELSE 0 END) AS total_debit,
-       SUM(CASE WHEN entry_type = 'CREDIT' THEN amount ELSE 0 END) AS total_credit
+-- cân đối toàn hệ thống; type_enum 1 = CREDIT, 2 = DEBIT
+SELECT SUM(CASE WHEN type_enum = 2 THEN amount ELSE 0 END) AS total_debit,
+       SUM(CASE WHEN type_enum = 1 THEN amount ELSE 0 END) AS total_credit
 FROM acc_gl_journal_entry
-WHERE is_reversed = false;
+WHERE reversed = false;
 
--- số dư từng tài khoản
+-- số dư tự nhiên: ASSET/EXPENSE = Dr - Cr, còn LIABILITY/EQUITY/INCOME = Cr - Dr
 SELECT a.gl_code, a.name, a.classification_enum,
-       SUM(CASE WHEN e.entry_type = 'DEBIT' THEN e.amount ELSE -e.amount END) AS balance
+       SUM(CASE WHEN e.type_enum = 2 THEN e.amount ELSE -e.amount END) AS debit_minus_credit
 FROM acc_gl_account a
-JOIN acc_gl_journal_entry e ON e.gl_account_id = a.id AND e.is_reversed = false
+JOIN acc_gl_journal_entry e ON e.account_id = a.id AND e.reversed = false
 GROUP BY a.gl_code, a.name, a.classification_enum
 ORDER BY a.gl_code;
 
@@ -144,7 +144,7 @@ ORDER BY a.gl_code;
 SELECT m.financial_account_type, a.gl_code, a.name
 FROM acc_product_mapping m
 JOIN acc_gl_account a ON a.id = m.gl_account_id
-WHERE m.product_id = 13;
+WHERE m.product_id = 1;
 ```
 
 ## 7. Bẫy

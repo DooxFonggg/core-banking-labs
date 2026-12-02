@@ -2,6 +2,56 @@
   "status": 200,
   "body": [
     {
+      "id": 77,
+      "actionName": "PERMISSIONS",
+      "entityName": "ROLE",
+      "resourceId": 8,
+      "maker": "mifos",
+      "madeOnDate": 1796216602802,
+      "processingResult": "Processed",
+      "url": "/roles/8/permissions",
+      "ip": "",
+      "submittedResourceId": 8
+    },
+    {
+      "id": 76,
+      "actionName": "CREATE",
+      "entityName": "ROLE",
+      "resourceId": 8,
+      "maker": "mifos",
+      "madeOnDate": 1796216602329,
+      "processingResult": "Processed",
+      "url": "/roles/template",
+      "ip": ""
+    },
+    {
+      "id": 75,
+      "actionName": "CHANGEPWD",
+      "entityName": "USER",
+      "resourceId": 11,
+      "maker": "mifos",
+      "madeOnDate": 1796216601356,
+      "processingResult": "Processed",
+      "officeName": "Head Office",
+      "url": "/users/11/pwd",
+      "ip": "",
+      "officeId": 1,
+      "submittedResourceId": 11
+    },
+    {
+      "id": 74,
+      "actionName": "CREATE",
+      "entityName": "USER",
+      "resourceId": 11,
+      "maker": "mifos",
+      "madeOnDate": 1796216600301,
+      "processingResult": "Processed",
+      "officeName": "Head Office",
+      "url": "/users/template",
+      "ip": "",
+      "officeId": 1
+    },
+    {
       "id": 73,
       "actionName": "CREATE",
       "entityName": "JOURNALENTRY",

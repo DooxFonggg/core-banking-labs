@@ -93,7 +93,24 @@ Ba field đáng chú ý:
 | `authenticated` | `true`/`false`; sai mật khẩu vẫn trả `200` với `false` |
 | `permissions` | mảng quyền phẳng, đúng thứ web-app dùng để ẩn/hiện menu |
 
-> Điểm dễ nhầm: sai mật khẩu ở endpoint này trả **200** với `authenticated: false`, còn sai mật khẩu ở bất kỳ endpoint khác (qua Basic auth) trả **401**. `core-test.sh` kiểm cả hai.
+### Sai mật khẩu trả 401, không phải 200
+
+```bash
+curl -k -s -H "$TENANT" -H "Content-Type: application/json" \
+  -d '{"username":"mifos","password":"not-the-password"}' \
+  "$API/authentication"
+```
+
+**Response thật.** ```json
+{
+  "developerMessage": "Invalid authentication details were passed in api request.",
+  "httpStatusCode": "401",
+  "defaultUserMessage": "Unauthenticated. Please login.",
+  "userMessageGlobalisationCode": "error.msg.not.authenticated"
+}
+```
+
+Đo trên bản này: `401`, **không** phải `200` kèm `authenticated: false`. Điều này đúng cho mọi endpoint dùng Basic auth — `core-test.sh` kiểm đúng một trong hai là đủ.
 
 ## 4. `GET /userdetails` — không mount trên bản này
 

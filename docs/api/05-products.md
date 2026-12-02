@@ -14,7 +14,7 @@ Product là **khuôn** cho tài khoản. Một product khai: loại tiền, lãi
 - [8. Charges — phí](#8-charges-phí)
 - [9. Thuế, product mix, lãi thả nổi](#9-thuế-product-mix-lãi-thả-nổi)
 - [10. Tiền gửi có kỳ hạn](#10-tiền-gửi-có-kỳ-hạn)
-- [11. Endpoint `products/{type}` — một API cho mọi product](#11-endpoint-productstype-một-api-cho-mọi-product)
+- [11. Endpoint `products/{type}` — chưa dùng được trên lab này](#11-endpoint-productstype-chưa-dùng-được-trên-lab-này)
 - [12. UI: bấm ở đâu](#12-ui-bấm-ở-đâu)
 - [13. Bảng API ↔ UI ↔ DB](#13-bảng-api-ui-db)
 
@@ -517,35 +517,36 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/recurringdepositproducts"
 []
 ```
 
-## 11. Endpoint `products/{type}` — một API cho mọi product
+## 11. Endpoint `products/{type}` — chưa dùng được trên lab này
+
+Spec khai một lớp generic cho mọi loại product. Trên bản này, các giá trị `type` mà spec mô tả đều `404`, còn `loan` chạm được handler và lỗi:
+
+| `GET /v1/products/{type}` | HTTP |
+| :--- | :-: |
+| `loans`, `savings`, `shares`, `fixeddeposits`, `recurringdeposits` | `404` |
+| `loan` | `500` |
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/products/loans"
+curl -k -s -u mifos:password -H "$TENANT" "$API/products/loan"
 ```
 
 **Response thật.** ```json
 {
-  "developerMessage": "The requested resource is not available.",
-  "httpStatusCode": "404",
-  "defaultUserMessage": "The requested resource is not available.",
-  "userMessageGlobalisationCode": "error.msg.resource.not.found",
-  "errors": [
-    {
-      "developerMessage": "",
-      "defaultUserMessage": "",
-      "userMessageGlobalisationCode": "",
-      "parameterName": "id",
-      "args": [
-        {
-          "value": ""
-        }
-      ]
-    }
-  ]
+  "timestamp": "2026-12-02T13:04:23.101Z",
+  "status": 500,
+  "error": "Internal Server Error",
+  "path": "/fineract-provider/api/v1/products/loan"
 }
 ```
 
-`{type}` nhận `loans`, `savings`, `shares`, `fixeddeposits`, `recurringdeposits`. Đây là lớp generic mà web-app dùng ở màn hình danh sách sản phẩm; các endpoint riêng (`/loanproducts`, `/savingsproducts`) là bản đặc thù có thêm field.
+**Điều này không ảnh hưởng UI.** Web-app gọi endpoint đặc thù, không gọi lớp generic:
+
+```ts
+// products/products.service.ts
+getLoanProducts() { return this.http.get('/loanproducts'); }
+```
+
+Vì vậy tài liệu này dùng `/loanproducts`, `/savingsproducts`, `/fixeddepositproducts`, `/recurringdepositproducts` (mục 3–10) — đó là những gì chạy được, và cũng là những gì giao diện gọi.
 
 ## 12. UI: bấm ở đâu
 

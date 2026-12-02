@@ -226,6 +226,25 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 
 Chỉ có **một** batch endpoint: `POST /v1/batches`. Đây là lý do tag `Batch API` chỉ có 1 operation.
 
+### Trạng thái trên lab này: 500
+
+```bash
+curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
+  -d '{"requests":[{"requestId":1,"method":"GET","relativeUrl":"offices"}]}' \
+  "$API/batches"
+```
+
+**Response thật.** ```json
+{
+  "timestamp": "2026-12-02T13:03:24.260Z",
+  "status": 500,
+  "error": "Internal Server Error",
+  "path": "/fineract-provider/api/v1/batches"
+}
+```
+
+Đo trên bản này: `500 Internal Server Error`, không có body lỗi — endpoint được mount nhưng lỗi trước khi trả về. Vì vậy mục này chỉ **mô tả** batch API, không chứng minh nó chạy được trên lab. Dùng khi cần biết hình dạng request đi tới một bản Fineract có batch hoạt động.
+
 ## 5. Data tables — field tuỳ biến
 
 **Nghiệp vụ.** Ngân hàng luôn cần thêm field mà Fineract không có (nghề nghiệp, điểm tín dụng nội bộ). Data table là cơ chế thêm cột mà không sửa schema lõi.

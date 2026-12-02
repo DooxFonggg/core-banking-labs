@@ -16,6 +16,17 @@
     ]
   },
   {
+    "name": "authentication-wrong-password",
+    "method": "POST",
+    "path": "/v1/authentication",
+    "body": {
+      "username": "mifos",
+      "password": "not-the-password"
+    },
+    "once": true,
+    "expect": 401
+  },
+  {
     "name": "userdetails",
     "method": "GET",
     "path": "/v1/userdetails",
