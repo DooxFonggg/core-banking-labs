@@ -1,7 +1,7 @@
 {
   "status": 400,
   "body": {
-    "timestamp": "2026-12-02T10:14:37.262Z",
+    "timestamp": "2026-12-02T14:11:08.307Z",
     "status": 400,
     "error": "Bad Request",
     "path": "/fineract-provider/api/v1/clients"

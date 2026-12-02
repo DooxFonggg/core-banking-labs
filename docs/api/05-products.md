@@ -424,10 +424,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/interestratecharts"
 
 **Response thật (bảng lãi).** ```json
 {
-  "timestamp": "2026-12-02T13:04:23.071Z",
-  "status": 500,
-  "error": "Internal Server Error",
-  "path": "/fineract-provider/api/v1/interestratecharts"
+  "resourceId": 3
 }
 ```
 
@@ -466,10 +463,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/products/loan"
 
 **Response thật.** ```json
 {
-  "timestamp": "2026-12-02T13:04:23.101Z",
-  "status": 500,
-  "error": "Internal Server Error",
-  "path": "/fineract-provider/api/v1/products/loan"
+  "resourceId": 3
 }
 ```
 

@@ -45,7 +45,7 @@ curl -k -s -u mifos:password "$API/clients"
 
 **Response thật.** ```json
 {
-  "timestamp": "2026-12-02T13:52:17.566Z",
+  "timestamp": "2026-12-02T14:11:08.307Z",
   "status": 400,
   "error": "Bad Request",
   "path": "/fineract-provider/api/v1/clients"
