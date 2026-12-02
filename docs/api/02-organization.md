@@ -45,7 +45,9 @@ TENANT='Fineract-Platform-TenantId: default'
 curl -k -s -u mifos:password -H "$TENANT" "$API/offices"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "id": 1,
@@ -93,7 +95,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 | `openingDate` | date | ✓ | theo `dateFormat`/`locale` |
 | `externalId` | string | | khoá tra cứu từ hệ thống ngoài |
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "officeId": 2,
   "resourceId": 2
@@ -108,7 +112,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/offices/2"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "id": 2,
   "name": "Lab Branch Docs 5956",
@@ -132,7 +138,9 @@ Fineract seed sẵn ~160 loại tiền nhưng chỉ **bật** những cái trong
 curl -k -s -u mifos:password -H "$TENANT" "$API/currencies"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "selectedCurrencyOptions": [
     {
@@ -184,7 +192,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -X PUT -d '{"currencies":["USD"]}' "$API/currencies"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "currencies": [
     "USD"
@@ -207,7 +217,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/codes" | head -40
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "id": 29,
@@ -257,7 +269,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"name":"LabDocsPurpose"}' "$API/codes"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "resourceId": 50
 }
@@ -269,7 +283,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/codes/50/codevalues"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "resourceId": 50,
   "subResourceId": 23
@@ -286,7 +302,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/paymenttypes"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "id": 1,
@@ -328,7 +346,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/staff"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "officeId": 1,
   "resourceId": 1
@@ -346,7 +366,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/holidays"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "timestamp": "2026-12-02T10:06:17.842Z",
   "status": 500,
@@ -365,7 +387,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/configurations" | head -30
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "globalConfiguration": [
     {
@@ -415,7 +439,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -X PUT -d '{"enabled":true}' "$API/configurations/name/enable-business-date"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "resourceId": 44,
   "changes": {
@@ -439,7 +465,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/businessdate"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -449,7 +477,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/businessdate"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "description": "Business Date",
   "type": "BUSINESS_DATE",
@@ -481,7 +511,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/jobs"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "jobId": 2,
@@ -547,7 +579,9 @@ Chi tiết COB và cách chạy tay: chương 09.
 curl -k -s -u mifos:password -H "$TENANT" "$API/workingdays"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "id": 1,
   "recurrence": "FREQ=WEEKLY;INTERVAL=1;BYDAY=MO,TU,WE,TH,FR,SA,SU",

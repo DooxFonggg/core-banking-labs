@@ -306,6 +306,13 @@ def _login_once(devtools):
     time.sleep(0.6)
 
 
+def audit(plan, images):
+    """Report plan entries whose file is missing, and files no plan names."""
+    planned = {f"{entry['out']}.webp" for entry in plan}
+    present = {path.name for path in images.glob("*.webp")}
+    return sorted(planned - present), sorted(present - planned)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("chapter")
@@ -328,9 +335,13 @@ def main():
         for entry in plan:
             if entry.get("url"):
                 devtools.call("Page.navigate", {"url": entry["url"]})
-                time.sleep(entry.get("settle", 2.5))
             else:
-                devtools.evaluate(f"location.hash = {json.dumps(entry['hash'])}")
+                devtools.call("Page.navigate", {"url": BASE_URL + "/" + entry["hash"]})
+            # The shell renders before the resolver finishes; wait for it, then
+            # for the data the shot is supposed to prove.
+            wait_selector(devtools, "mat-sidenav, .app-user", 25000)
+            if entry.get("expectRows"):
+                wait_selector(devtools, "tbody tr", 25000)
             if entry.get("waitFor"):
                 if not wait_selector(devtools, entry["waitFor"]):
                     print(f"FAIL  {entry['out']}: selector {entry['waitFor']!r} never appeared")
@@ -346,6 +357,12 @@ def main():
                     failures.append(entry["out"])
                     continue
                 time.sleep(entry.get("settle", 1.5))
+            if entry.get("expectRows"):
+                rows = devtools.evaluate("document.querySelectorAll('tbody tr').length")
+                if not rows:
+                    print(f"FAIL  {entry['out']}: no data rows rendered")
+                    failures.append(entry["out"])
+                    continue
             if entry.get("expect"):
                 verdict = devtools.evaluate(f"Boolean({entry['expect']})")
                 if not verdict:
@@ -362,8 +379,12 @@ def main():
     finally:
         devtools.close()
         process.kill()
-    if failures:
-        print(f"\n{len(failures)} image(s) not produced: {', '.join(failures)}")
+    missing, orphans = audit(plan, IMAGES)
+    if orphans:
+        print(f"note: {len(orphans)} image(s) in {IMAGES.name}/ not named by this plan: {', '.join(orphans[:4])}")
+    if failures or missing:
+        print(f"\n{len(failures) or len(missing)} image(s) not produced: "
+              f"{', '.join(failures or missing)}")
         return 1
     return 0
 

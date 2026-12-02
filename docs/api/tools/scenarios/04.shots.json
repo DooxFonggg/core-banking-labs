@@ -2,13 +2,13 @@
   {
     "out": "04-groups-list",
     "hash": "#/groups",
-    "waitFor": "table",
-    "settle": 2.5
+    "expectRows": true,
+    "settle": 2.0
   },
   {
     "out": "04-centers-list",
     "hash": "#/centers",
-    "waitFor": "table",
-    "settle": 2.5
+    "expectRows": true,
+    "settle": 2.0
   }
 ]

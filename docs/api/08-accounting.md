@@ -55,7 +55,9 @@ TENANT='Fineract-Platform-TenantId: default'
 curl -k -s -u mifos:password -H "$TENANT" "$API/glaccounts"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "id": 1,
@@ -116,7 +118,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/glaccounts"
 curl -k -s -u mifos:password -H "$TENANT" "$API/glaccounts/1"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "id": 1,
   "name": "1001 Cash at Vault",
@@ -172,7 +176,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/journalentries?limit=5"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "totalFilteredRecords": 20,
   "pageItems": [
@@ -235,7 +241,9 @@ curl -k -s -u mifos:password -H "$TENANT" \
   "$API/journalentries?fromDate=01%20November%202026&toDate=02%20December%202026&dateFormat=dd%20MMMM%20yyyy&locale=en-US"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "developerMessage": "The request was invalid. This typically will happen due to validation errors which are provided.",
   "httpStatusCode": "400",
@@ -262,7 +270,9 @@ curl -k -s -u mifos:password -H "$TENANT" \
   "$API/journalentries?transactionId=S4&transactionDetails=true"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "totalFilteredRecords": 2,
   "pageItems": [
@@ -331,7 +341,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 | `currencyCode` | ✓ | |
 | `comments`, `referenceNumber` | | |
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "officeId": 1,
   "transactionId": "a35d308d04e3"
@@ -355,7 +367,9 @@ Không xoá dòng cũ — sinh cặp Dr/Cr ngược lại. Đây là lý do khô
 curl -k -s -u mifos:password -H "$TENANT" "$API/accountingrules"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -367,7 +381,9 @@ Rule gắn một `officeId` + `accountToCredit`/`accountToDebit` với một s�
 curl -k -s -u mifos:password -H "$TENANT" "$API/financialactivityaccounts"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -377,7 +393,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/financialactivityaccounts"
 curl -k -s -u mifos:password -H "$TENANT" "$API/financialactivityaccounts/template"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "glAccountOptions": {
     "liabilityAccountOptions": [
@@ -428,7 +446,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/financialactivityaccounts/templa
 curl -k -s -u mifos:password -H "$TENANT" "$API/glclosures"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -447,7 +467,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/glclosures"
 curl -k -s -u mifos:password -H "$TENANT" "$API/provisioningcriteria"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -455,7 +477,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/provisioningcriteria"
 curl -k -s -u mifos:password -H "$TENANT" "$API/provisioningentries"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "pageItems": [],
   "totalFilteredRecords": 0
@@ -515,11 +539,8 @@ Script assert `Σ Dr == Σ Cr` và `exit 1` nếu lệch — một cổng kiểm
 
 <img src="images/ui/08-journal-create.webp" width="820" alt="Form tạo bút toán tay">
 
-<img src="images/ui/08-accounting-rules.webp" width="820" alt="Quy tắc kế toán">
+<img src="images/ui/08-financial-activity.webp" width="820" alt="Mapping hoạt động tài chính sang GL">
 
-<img src="images/ui/08-closures.webp" width="820" alt="Chốt sổ">
-
-<img src="images/ui/08-provisioning.webp" width="820" alt="Dự phòng">
 
 > Màn hình **Tìm kiếm các mục tạp chí** gọi `GET /journalentries` với bộ lọc mặc định `fromDate` = một tháng trước, `toDate` = hôm nay. Ảnh trên chụp từ image `1.15`, bản đã đăng ký `localeVI` trong `web-app.component.ts`. Bản `1.14` ném `NG02100` ngay trong constructor vì `new DatePipe('vi')` chưa có locale → trang trắng, không có request nào. Chi tiết cơ chế ở mục 6.
 

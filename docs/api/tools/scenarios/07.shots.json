@@ -1,14 +1,26 @@
 [
   {
-    "out": "07-loans-list",
-    "hash": "#/clients/3/loans-accounts",
-    "waitFor": "table",
+    "out": "07-loan-detail",
+    "hash": "#/clients/4/loans-accounts/2/general",
+    "expectRows": true,
+    "settle": 3.0
+  },
+  {
+    "out": "07-loan-schedule",
+    "hash": "#/clients/4/loans-accounts/2/repayment-schedule",
+    "expectRows": true,
+    "settle": 3.0
+  },
+  {
+    "out": "07-loan-transactions",
+    "hash": "#/clients/4/loans-accounts/2/transactions",
+    "expectRows": true,
     "settle": 3.0
   },
   {
     "out": "07-loan-create",
-    "hash": "#/clients/3/loans-accounts/create",
-    "waitFor": "form",
+    "hash": "#/clients/4/loans-accounts/create",
+    "waitFor": "form mat-form-field",
     "settle": 3.5
   }
 ]

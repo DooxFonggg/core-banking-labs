@@ -2,13 +2,25 @@
   {
     "out": "03-clients-list",
     "hash": "#/clients",
-    "waitFor": "table",
-    "settle": 3.0
+    "expectRows": true,
+    "settle": 2.5
   },
   {
     "out": "03-client-create",
     "hash": "#/clients/create",
-    "waitFor": "form",
-    "settle": 3.0
+    "waitFor": "form mat-form-field",
+    "settle": 2.5
+  },
+  {
+    "out": "03-client-detail",
+    "hash": "#/clients/8/general",
+    "expectRows": true,
+    "settle": 2.5
+  },
+  {
+    "out": "03-client-identities",
+    "hash": "#/clients/8/identities",
+    "expectRows": true,
+    "settle": 2.5
   }
 ]

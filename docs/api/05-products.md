@@ -48,7 +48,9 @@ TENANT='Fineract-Platform-TenantId: default'
 curl -k -s -u mifos:password -H "$TENANT" "$API/loanproducts"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "id": 1,
@@ -99,7 +101,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loanproducts"
 curl -k -s -u mifos:password -H "$TENANT" "$API/savingsproducts"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "id": 2,
@@ -150,7 +154,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsproducts"
 curl -k -s -u mifos:password -H "$TENANT" "$API/savingsproducts/template"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "currency": {
     "code": "USD",
@@ -199,7 +205,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsproducts/template"
 curl -k -s -u mifos:password -H "$TENANT" "$API/loanproducts/template"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "includeInBorrowerCycle": false,
   "useBorrowerCycle": false,
@@ -278,7 +286,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 
 > Bẫy đã gặp: `savingsReferenceAccountId ... expected account type was one among ASSET`. Nhầm loại GL giữa `reference` (ASSET) và `control` (LIABILITY) là lỗi phổ biến nhất khi tạo product.
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "resourceId": 3
 }
@@ -316,7 +326,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 
 `mifos-standard-strategy` là lý do một khoản trả 500 trên dư nợ 5.000 làm gốc giảm **403,94** chứ không phải 500 — 96,06 đi vào lãi trước.
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "resourceId": 3
 }
@@ -328,7 +340,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/charges"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "id": 1,
@@ -383,7 +397,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/charges"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "resourceId": 1
 }
@@ -414,15 +430,21 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/floatingrates"
 curl -k -s -u mifos:password -H "$TENANT" "$API/interestratecharts"
 ```
 
-**Response thật (thuế).** ```json
+**Response thật (thuế).**
+
+```json
 []
 ```
 
-**Response thật (lãi thả nổi).** ```json
+**Response thật (lãi thả nổi).**
+
+```json
 []
 ```
 
-**Response thật (bảng lãi).** ```json
+**Response thật (bảng lãi).**
+
+```json
 {
   "resourceId": 3
 }
@@ -440,11 +462,15 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/fixeddepositproducts"
 curl -k -s -u mifos:password -H "$TENANT" "$API/recurringdepositproducts"
 ```
 
-**Response thật (FD).** ```json
+**Response thật (FD).**
+
+```json
 []
 ```
 
-**Response thật (RD).** ```json
+**Response thật (RD).**
+
+```json
 []
 ```
 
@@ -461,7 +487,9 @@ Spec khai một lớp generic cho mọi loại product. Trên bản này, các g
 curl -k -s -u mifos:password -H "$TENANT" "$API/products/loan"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "resourceId": 3
 }
@@ -496,7 +524,6 @@ Vì vậy tài liệu này dùng `/loanproducts`, `/savingsproducts`, `/fixeddep
 
 <img src="images/ui/05-charges.webp" width="820" alt="Danh sách phí">
 
-<img src="images/ui/05-tax-components.webp" width="820" alt="Thành phần thuế">
 
 > Trong form tạo product, phần **Accounting** chính là `acc_product_mapping`. Bật `accountingRule = 2` rồi chọn đủ 6–10 tài khoản GL là điều kiện để chương 06/07 sinh được bút toán.
 

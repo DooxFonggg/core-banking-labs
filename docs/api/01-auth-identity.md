@@ -58,7 +58,9 @@ curl -k -s -H "$TENANT" -H "Content-Type: application/json" \
   "$API/authentication"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "username": "mifos",
   "userId": 1,
@@ -101,7 +103,9 @@ curl -k -s -H "$TENANT" -H "Content-Type: application/json" \
   "$API/authentication"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "developerMessage": "Invalid authentication details were passed in api request.",
   "httpStatusCode": "401",
@@ -120,7 +124,9 @@ Spec khai endpoint này, nhưng stack **trả `404`**:
 curl -k -s -u mifos:password -H "$TENANT" "$API/userdetails"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "timestamp": "2026-12-02T13:03:20.217Z",
   "status": 404,
@@ -153,7 +159,9 @@ Với Basic auth, **`POST /authentication` đã trả sẵn `roles` và `permiss
 curl -k -s -u mifos:password -H "$TENANT" "$API/users"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "id": 3,
@@ -220,7 +228,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 | `password`, `repeatPassword` | string | ✓ | phải khớp policy của `passwordpreferences` |
 | `sendPasswordToEmail` | boolean | | `false` = không gửi mail |
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "officeId": 1,
   "resourceId": 11
@@ -237,7 +247,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/roles"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "id": 1,
@@ -288,7 +300,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/roles/8/permissions"
 ```
 
-**Response thật (đọc).** ```json
+**Response thật (đọc).**
+
+```json
 {
   "id": 8,
   "name": "Lab Docs Teller 16359",
@@ -333,7 +347,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/roles/8/permissions"
 
 *Còn 7077 dòng — đọc đầy đủ ở `docs/api/raw/01/10-role-permissions-read.json`.*
 
-**Response thật (ghi).** ```json
+**Response thật (ghi).**
+
+```json
 {
   "resourceId": 8,
   "changes": {

@@ -41,7 +41,9 @@ TENANT='Fineract-Platform-TenantId: default'
 curl -k -s -u mifos:password -H "$TENANT" "$API/tellers"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -61,7 +63,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/tellers"
 curl -k -s -u mifos:password -H "$TENANT" "$API/reports"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "id": 1,
@@ -119,7 +123,9 @@ curl -k -s -u mifos:password -H "$TENANT" \
   "$API/runreports/Client%20Listing?R_officeId=1"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "columnHeaders": [
     {
@@ -196,7 +202,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/batches"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "timestamp": "2026-12-02T13:03:24.260Z",
   "status": 500,
@@ -215,7 +223,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/datatables"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -235,7 +245,9 @@ Bảng vật lý sinh ra có tiền tố `x_`: `x_client_extra`. Đó là lý do
 curl -k -s -u mifos:password -H "$TENANT" "$API/hooks"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -255,18 +267,24 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/sms"
 curl -k -s -u mifos:password -H "$TENANT" "$API/email"
 ```
 
-**Response thật (notification).** ```json
+**Response thật (notification).**
+
+```json
 {
   "totalFilteredRecords": 0,
   "pageItems": []
 }
 ```
 
-**Response thật (sms).** ```json
+**Response thật (sms).**
+
+```json
 []
 ```
 
-**Response thật (email).** ```json
+**Response thật (email).**
+
+```json
 []
 ```
 
@@ -280,7 +298,9 @@ Cả ba cần provider cấu hình (`/system/external-services`, `/system/sms`, 
 curl -k -s -u mifos:password -H "$TENANT" "$API/makercheckers"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -299,7 +319,9 @@ Khi bật, một `POST /clients` **không** tạo client ngay: nó tạo một d
 curl -k -s -u mifos:password -H "$TENANT" "$API/scheduler"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "active": true
 }
@@ -333,7 +355,9 @@ curl -k -s -u mifos:password -H "$TENANT" -X POST \
 curl -k -s -u mifos:password -H "$TENANT" "$API/audits?limit=5"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "id": 77,
@@ -414,7 +438,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/audits?limit=5"
 
 <img src="images/ui/09-data-tables.webp" width="820" alt="Bảng dữ liệu">
 
-<img src="images/ui/09-hooks.webp" width="820" alt="Hooks">
+<img src="images/ui/09-audit-trails.webp" width="820" alt="Audit Trails: mọi thao tác ghi">
 
 <img src="images/ui/09-external-services.webp" width="820" alt="Dịch vụ bên ngoài">
 

@@ -72,7 +72,9 @@ TENANT='Fineract-Platform-TenantId: default'
 curl -k -s -u mifos:password -H "$TENANT" "$API/working-capital-loan-products"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -82,7 +84,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/working-capital-loan-products"
 curl -k -s -u mifos:password -H "$TENANT" "$API/working-capital-loans"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "content": [],
   "pageable": {
@@ -144,7 +148,9 @@ stateDiagram-v2
 curl -k -s -u mifos:password -H "$TENANT" "$API/external-asset-owners"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -161,7 +167,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/external-asset-owners"
 curl -k -s -u mifos:password -H "$TENANT" "$API/CreditBureauConfiguration"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "creditBureauId": 1,
@@ -191,11 +199,15 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/delinquency/ranges"
 curl -k -s -u mifos:password -H "$TENANT" "$API/delinquency/buckets"
 ```
 
-**Response thật (ranges).** ```json
+**Response thật (ranges).**
+
+```json
 []
 ```
 
-**Response thật (buckets).** ```json
+**Response thật (buckets).**
+
+```json
 []
 ```
 
@@ -214,7 +226,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/delinquency/buckets"
 curl -k -s -u mifos:password -H "$TENANT" "$API/interoperation/accounts/1/transactions"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "timestamp": "2026-12-02T13:51:50.793Z",
   "status": 404,

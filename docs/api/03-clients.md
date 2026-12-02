@@ -58,7 +58,9 @@ TENANT='Fineract-Platform-TenantId: default'
 curl -k -s -u mifos:password -H "$TENANT" "$API/clients?offset=0&limit=5&orderBy=id&sortOrder=DESC"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "pageItems": [
     {
@@ -133,7 +135,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 | `externalId` | string | | khoá từ hệ thống ngoài, unique |
 | `mobileNo`, `emailAddress` | string | | |
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "officeId": 1,
   "clientId": 8,
@@ -149,7 +153,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/clients/8"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "id": 8,
   "accountNo": "000000008",
@@ -208,7 +214,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/clients/8"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "officeId": 1,
   "clientId": 8,
@@ -229,7 +237,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/clients/8?command=activate"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "officeId": 1,
   "clientId": 8,
@@ -245,7 +255,9 @@ Các command khác trên cùng path: `close`, `reject`, `withdrawByClient`, `pro
 curl -k -s -u mifos:password -H "$TENANT" "$API/clients/8/accounts"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "groupLoanIndividualMonitoringAccounts": [],
   "guarantorAccounts": [],
@@ -261,7 +273,9 @@ Trả 4 mảng: `loanAccounts`, `savingsAccounts`, `shareAccounts`, `recurringDe
 curl -k -s -u mifos:password -H "$TENANT" "$API/clients/template"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "activationDate": [
     2026,
@@ -319,7 +333,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/clients/8/identifiers"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "clientId": 8,
   "officeId": 1,
@@ -338,7 +354,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/client/8/addresses"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "developerMessage": "The request was invalid. This typically will happen due to validation errors which are provided.",
   "httpStatusCode": "400",
@@ -368,7 +386,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/clients/8/notes"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "entityId": 5,
   "officeId": 1,
@@ -392,7 +412,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/search?query=Lab&resource=clients"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "entityId": 8,
@@ -451,7 +473,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/search?query=Lab&resource=client
 curl -k -s -u mifos:password -H "$TENANT" -X DELETE "$API/clients/8"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "developerMessage": "Request was understood but caused a domain rule violation.",
   "httpStatusCode": "403",
@@ -507,6 +531,10 @@ curl -k -s -u mifos:password -H "$TENANT" -X DELETE "$API/clients/8"
 <img src="images/ui/03-clients-list.webp" width="820" alt="Danh sách khách hàng">
 
 <img src="images/ui/03-client-create.webp" width="820" alt="Form tạo khách hàng">
+
+<img src="images/ui/03-client-detail.webp" width="820" alt="Hồ sơ khách hàng, tab General">
+
+<img src="images/ui/03-client-identities.webp" width="820" alt="Tab Identities của khách hàng">
 
 ## 17. Bảng API ↔ UI ↔ DB
 

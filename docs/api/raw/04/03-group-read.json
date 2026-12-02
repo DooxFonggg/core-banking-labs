@@ -5,11 +5,16 @@
     "accountNo": "000000005",
     "name": "Lab Docs Group 6277",
     "status": {
-      "id": 100,
-      "code": "clientStatusType.pending",
-      "value": "Pending"
+      "id": 300,
+      "code": "clientStatusType.active",
+      "value": "Active"
     },
-    "active": false,
+    "active": true,
+    "activationDate": [
+      2026,
+      12,
+      2
+    ],
     "officeId": 1,
     "officeName": "Head Office",
     "hierarchy": ".5.",
@@ -22,7 +27,15 @@
       ],
       "submittedByUsername": "mifos",
       "submittedByFirstname": "App",
-      "submittedByLastname": "Administrator"
+      "submittedByLastname": "Administrator",
+      "activatedOnDate": [
+        2026,
+        12,
+        2
+      ],
+      "activatedByUsername": "mifos",
+      "activatedByFirstname": "App",
+      "activatedByLastname": "Administrator"
     },
     "childGroup": false
   },

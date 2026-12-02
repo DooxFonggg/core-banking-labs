@@ -1,32 +1,38 @@
 [
   {
-    "out": "06-savings-list",
-    "hash": "#/clients/3/savings-accounts",
-    "waitFor": "table",
+    "out": "06-savings-detail",
+    "hash": "#/clients/3/savings-accounts/2/general",
+    "waitFor": "mat-card",
+    "settle": 3.0
+  },
+  {
+    "out": "06-savings-transactions",
+    "hash": "#/clients/3/savings-accounts/2/transactions",
+    "expectRows": true,
     "settle": 3.0
   },
   {
     "out": "06-savings-create",
     "hash": "#/clients/3/savings-accounts/create",
-    "waitFor": "form",
+    "waitFor": "form mat-form-field",
     "settle": 3.0
   },
   {
     "out": "06-fixed-deposits",
-    "hash": "#/clients/3/fixed-deposits-accounts",
-    "waitFor": "mat-sidenav",
+    "hash": "#/clients/3/fixed-deposits-accounts/create",
+    "waitFor": "form mat-form-field",
     "settle": 3.0
   },
   {
     "out": "06-recurring-deposits",
-    "hash": "#/clients/3/recurring-deposits-accounts",
-    "waitFor": "mat-sidenav",
+    "hash": "#/clients/3/recurring-deposits-accounts/create",
+    "waitFor": "form mat-form-field",
     "settle": 3.0
   },
   {
     "out": "06-share-accounts",
-    "hash": "#/clients/3/shares-accounts",
-    "waitFor": "mat-sidenav",
+    "hash": "#/clients/3/shares-accounts/create",
+    "waitFor": "form mat-form-field",
     "settle": 3.0
   }
 ]

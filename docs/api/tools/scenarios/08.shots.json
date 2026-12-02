@@ -2,38 +2,25 @@
   {
     "out": "08-chart-of-accounts",
     "hash": "#/accounting/chart-of-accounts",
-    "waitFor": "table",
+    "expectRows": true,
     "settle": 2.5
   },
   {
     "out": "08-journal-entries",
     "hash": "#/accounting/journal-entries",
-    "waitFor": "table",
-    "settle": 4.0,
-    "expect": "document.querySelectorAll('tr.mat-mdc-row, tr[mat-row]').length > 0"
+    "expectRows": true,
+    "settle": 4.0
   },
   {
     "out": "08-journal-create",
     "hash": "#/accounting/journal-entries/create",
-    "waitFor": "form",
+    "waitFor": "form mat-form-field",
     "settle": 3.0
   },
   {
-    "out": "08-accounting-rules",
-    "hash": "#/accounting/accounting-rules",
-    "waitFor": "table",
-    "settle": 2.5
-  },
-  {
-    "out": "08-closures",
-    "hash": "#/accounting/closing-entries",
-    "waitFor": "table",
-    "settle": 2.5
-  },
-  {
-    "out": "08-provisioning",
-    "hash": "#/accounting/provisioning-entries",
-    "waitFor": "table",
-    "settle": 2.5
+    "out": "08-financial-activity",
+    "hash": "#/accounting/financial-activity-mappings",
+    "waitFor": "mat-card, mat-toolbar",
+    "settle": 3.0
   }
 ]

@@ -2,25 +2,25 @@
   {
     "out": "09-reports",
     "hash": "#/reports",
-    "waitFor": "table",
+    "expectRows": true,
+    "settle": 2.5
+  },
+  {
+    "out": "09-audit-trails",
+    "hash": "#/system/audit-trails",
+    "expectRows": true,
     "settle": 2.5
   },
   {
     "out": "09-data-tables",
     "hash": "#/system/data-tables",
-    "waitFor": "table",
-    "settle": 2.5
-  },
-  {
-    "out": "09-hooks",
-    "hash": "#/system/hooks",
-    "waitFor": "table",
+    "waitFor": "mat-card, mat-toolbar",
     "settle": 2.5
   },
   {
     "out": "09-external-services",
-    "hash": "#/system/external-services/sms",
-    "waitFor": "mat-sidenav",
+    "hash": "#/system/external-services",
+    "waitFor": "mat-card, mat-toolbar",
     "settle": 2.5
   }
 ]

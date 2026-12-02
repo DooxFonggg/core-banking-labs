@@ -2,37 +2,31 @@
   {
     "out": "05-loan-products",
     "hash": "#/products/loan-products",
-    "waitFor": "table",
-    "settle": 2.5
+    "expectRows": true,
+    "settle": 2.0
   },
   {
     "out": "05-loan-product-create",
     "hash": "#/products/loan-products/create",
-    "waitFor": "form",
+    "waitFor": "form mat-form-field",
     "settle": 3.0
   },
   {
     "out": "05-savings-products",
     "hash": "#/products/saving-products",
-    "waitFor": "table",
-    "settle": 2.5
+    "expectRows": true,
+    "settle": 2.0
   },
   {
     "out": "05-savings-product-create",
     "hash": "#/products/saving-products/create",
-    "waitFor": "form",
+    "waitFor": "form mat-form-field",
     "settle": 3.0
   },
   {
     "out": "05-charges",
     "hash": "#/products/charges",
-    "waitFor": "table",
-    "settle": 2.5
-  },
-  {
-    "out": "05-tax-components",
-    "hash": "#/products/tax-configurations/tax-components",
-    "waitFor": "table",
-    "settle": 2.5
+    "expectRows": true,
+    "settle": 2.0
   }
 ]

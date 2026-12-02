@@ -53,7 +53,9 @@ TENANT='Fineract-Platform-TenantId: default'
 curl -k -s -u mifos:password -H "$TENANT" "$API/savingsaccounts?limit=5"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "totalFilteredRecords": 2,
   "pageItems": [
@@ -106,7 +108,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsaccounts?limit=5"
 curl -k -s -u mifos:password -H "$TENANT" "$API/savingsaccounts/3"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "id": 2,
   "accountNo": "000000002",
@@ -183,7 +187,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/savingsaccounts/3?command=activate"
 ```
 
-**Response thật (submit).** ```json
+**Response thật (submit).**
+
+```json
 {
   "officeId": 1,
   "clientId": 4,
@@ -211,7 +217,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/savingsaccounts/3/transactions?command=withdrawal"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "officeId": 1,
   "clientId": 4,
@@ -246,7 +254,9 @@ curl -k -s -u mifos:password -H "$TENANT" \
   "$API/savingsaccounts/3/transactions/template?command=deposit"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "accountId": 2,
   "accountNo": "000000002",
@@ -305,7 +315,9 @@ Template trả `paymentTypeOptions` và `accountOptions` — chính là dropdown
 curl -k -s -u mifos:password -H "$TENANT" "$API/accounttransfers"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "pageItems": [],
   "totalFilteredRecords": 0
@@ -337,7 +349,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/standinginstructions"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "pageItems": [],
   "totalFilteredRecords": 0
@@ -349,7 +363,9 @@ curl -k -s -u mifos:password -H "$TENANT" \
   "$API/standinginstructions/template?fromAccountType=2&fromClientId=3"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "fromOffice": {
     "id": 1,
@@ -405,11 +421,15 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/fixeddepositaccounts"
 curl -k -s -u mifos:password -H "$TENANT" "$API/recurringdepositaccounts"
 ```
 
-**Response thật (FD).** ```json
+**Response thật (FD).**
+
+```json
 []
 ```
 
-**Response thật (RD).** ```json
+**Response thật (RD).**
+
+```json
 []
 ```
 
@@ -434,7 +454,9 @@ Khác biệt với savings:
 curl -k -s -u mifos:password -H "$TENANT" "$API/accounts/share"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "pageItems": [],
   "totalFilteredRecords": 0
@@ -466,15 +488,17 @@ On-hold là tiền đã phong toả (cầm cố cho khoản vay) — vẫn nằm
 | Chuyển khoản | **không có màn hình** — module `account-transfers` không được mount trong bản web-app này | — |
 | Lệnh định kỳ | **không có màn hình** — cùng lý do | — |
 
-<img src="images/ui/06-savings-list.webp" width="820" alt="Danh sách tài khoản tiết kiệm của khách">
+<img src="images/ui/06-savings-detail.webp" width="820" alt="Chi tiết tài khoản tiết kiệm: số dư 800">
+
+<img src="images/ui/06-savings-transactions.webp" width="820" alt="Tab Transactions: nạp 1.000 và rút 200">
 
 <img src="images/ui/06-savings-create.webp" width="820" alt="Form mở tài khoản tiết kiệm">
 
-<img src="images/ui/06-fixed-deposits.webp" width="820" alt="Tiền gửi có kỳ hạn">
+<img src="images/ui/06-fixed-deposits.webp" width="820" alt="Form mở tiền gửi có kỳ hạn">
 
-<img src="images/ui/06-recurring-deposits.webp" width="820" alt="Tiền gửi định kỳ">
+<img src="images/ui/06-recurring-deposits.webp" width="820" alt="Form mở tiền gửi định kỳ">
 
-<img src="images/ui/06-share-accounts.webp" width="820" alt="Tài khoản cổ phần">
+<img src="images/ui/06-share-accounts.webp" width="820" alt="Form mở tài khoản cổ phần">
 
 ## 14. Bảng API ↔ UI ↔ DB
 

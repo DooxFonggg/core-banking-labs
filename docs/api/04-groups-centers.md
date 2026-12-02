@@ -45,7 +45,9 @@ TENANT='Fineract-Platform-TenantId: default'
 curl -k -s -u mifos:password -H "$TENANT" "$API/groups"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "id": 1,
@@ -107,7 +109,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 | `activationDate` | khi `active=true` | |
 | `staffId` | | cán bộ phụ trách |
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "resourceId": 5,
   "officeId": 1,
@@ -123,7 +127,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/groups/5"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "id": 5,
   "accountNo": "000000005",
@@ -160,7 +166,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/groups/5?command=activate"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "resourceId": 5,
   "officeId": 1,
@@ -176,7 +184,9 @@ Command khác trên cùng path: `associateClients` (thêm thành viên), `disass
 curl -k -s -u mifos:password -H "$TENANT" "$API/grouplevels"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 [
   {
     "levelId": 1,
@@ -211,7 +221,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/centers"
 ```
 
-**Response thật (danh sách).** ```json
+**Response thật (danh sách).**
+
+```json
 [
   {
     "id": 2,
@@ -240,7 +252,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 ]
 ```
 
-**Response thật (tạo).** ```json
+**Response thật (tạo).**
+
+```json
 {
   "resourceId": 6,
   "officeId": 1,
@@ -274,7 +288,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/collectionsheet?command=generateCollectionSheet"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "dueDate": "2026-12-01",
   "clients": [
@@ -354,6 +370,8 @@ Hai command trên cùng path:
 <img src="images/ui/04-groups-list.webp" width="820" alt="Danh sách nhóm">
 
 <img src="images/ui/04-centers-list.webp" width="820" alt="Danh sách trung tâm">
+
+> Trung tâm vừa tạo ở trên ở trạng thái `Pending`, mà màn hình này **mặc định ẩn trung tâm chưa active** (`centerActive = true` trong `centers.datasource.ts`). Đó là lý do ảnh chỉ có một dòng: phải `?command=activate` thì trung tâm mới hiện.
 
 ## 12. Bảng API ↔ UI ↔ DB
 

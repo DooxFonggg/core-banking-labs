@@ -60,7 +60,9 @@ TENANT='Fineract-Platform-TenantId: default'
 curl -k -s -u mifos:password -H "$TENANT" "$API/loans?limit=5"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "totalFilteredRecords": 2,
   "pageItems": [
@@ -111,7 +113,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans?limit=5"
 curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "id": 2,
   "accountNo": "000000002",
@@ -224,7 +228,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/loans/3/transactions?command=repayment"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "officeId": 1,
   "clientId": 3,
@@ -272,7 +278,9 @@ flowchart LR
 curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/transactions"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "content": [
     {
@@ -324,7 +332,9 @@ curl -k -s -u mifos:password -H "$TENANT" \
   "$API/loans/template?clientId=4&productId=2&templateType=individual"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "clientId": 4,
   "clientAccountNo": "000000004",
@@ -375,7 +385,9 @@ curl -k -s -u mifos:password -H "$TENANT" \
 curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/charges"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -388,11 +400,15 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/guarantors"
 curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/collaterals"
 ```
 
-**Response thật (guarantor).** ```json
+**Response thật (guarantor).**
+
+```json
 []
 ```
 
-**Response thật (collateral).** ```json
+**Response thật (collateral).**
+
+```json
 []
 ```
 
@@ -409,7 +425,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/collaterals"
 curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/delinquencytags"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -427,7 +445,9 @@ Nhãn do job `Add Periodic Accrual Transactions` / COB gắn, dựa trên `delin
 curl -k -s -u mifos:password -H "$TENANT" "$API/rescheduleloans"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -453,7 +473,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/rescheduleloans"
 curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/interest-pauses"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 []
 ```
 
@@ -466,7 +488,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   "$API/payoff-schedule-preview"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "currencyCode": "USD",
   "amount": 5000,
@@ -531,7 +555,7 @@ Endpoint này **không** ghi gì — nó trả số tiền cần để đóng kh
 
 | Việc | Đường click | Route |
 | :--- | :--- | :--- |
-| Danh sách khoản vay của một khách | **Khách hàng** → mở khách → tab **Loans** | `#/clients/{clientId}/loans-accounts` |
+| Danh sách khoản vay của một khách | **Khách hàng** → mở khách → tab **Loans** | `#/clients/{clientId}/loans-accounts` — route con này **render rỗng**; danh sách nằm ở tab **Loans** của trang khách hàng |
 | Tạo khoản vay | tab **Loans** → **Tạo khoản vay** | `#/clients/{clientId}/loans-accounts/create` |
 | Chi tiết | bấm số khoản vay | `#/clients/{clientId}/loans-accounts/{loanId}/general` |
 | Lịch trả nợ | tab **Repayment Schedule** | `#/clients/{clientId}/loans-accounts/{loanId}/repayment-schedule` |
@@ -541,7 +565,11 @@ Endpoint này **không** ghi gì — nó trả số tiền cần để đóng kh
 | Bảo lãnh | tab **Guarantors** | `#/clients/{clientId}/loans-accounts/{loanId}/guarantors` |
 | Tài sản bảo đảm | tab **Loan Collateral** | `#/clients/{clientId}/loans-accounts/{loanId}/loan-collateral` |
 
-<img src="images/ui/07-loans-list.webp" width="820" alt="Danh sách khoản vay">
+<img src="images/ui/07-loan-detail.webp" width="820" alt="Chi tiết khoản vay: dư nợ còn lại">
+
+<img src="images/ui/07-loan-schedule.webp" width="820" alt="Lịch trả nợ 12 kỳ">
+
+<img src="images/ui/07-loan-transactions.webp" width="820" alt="Tab Transactions: giải ngân và trả nợ">
 
 <img src="images/ui/07-loan-create.webp" width="820" alt="Form tạo khoản vay">
 

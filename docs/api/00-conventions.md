@@ -43,7 +43,9 @@ Request đi qua `TenantAwareFilter` **trước** lớp xác thực. Không có t
 curl -k -s -u mifos:password "$API/clients"
 ```
 
-**Response thật.** ```json
+**Response thật.**
+
+```json
 {
   "timestamp": "2026-12-02T14:11:08.307Z",
   "status": 400,

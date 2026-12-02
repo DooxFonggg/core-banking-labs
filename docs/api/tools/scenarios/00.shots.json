@@ -3,6 +3,7 @@
     "out": "00-swagger-ui",
     "url": "https://localhost:8444/fineract-provider/swagger-ui/index.html",
     "waitFor": ".swagger-ui",
-    "settle": 4.0
+    "settle": 4.0,
+    "expect": "document.querySelectorAll('.opblock').length > 50"
   }
 ]
