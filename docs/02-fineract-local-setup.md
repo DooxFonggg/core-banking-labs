@@ -248,7 +248,7 @@ Mỗi dòng là một `m_client`: số tài khoản `000000039`, tên `Lab Custo
 
 <img src="images/ui/06-loan.webp" width="820" alt="Khoản vay với dư nợ còn lại">
 
-`Số dư hiện tại $4,830.93` = gốc còn lại **4.596,06** + lãi chưa trả. Đừng nhầm với `principalOutstanding` (chỉ gốc) — hai con số đo hai thứ khác nhau.
+`Số dư hiện tại $4,830.93` = `principalOutstanding` **4.596,06** + `interestOutstanding` **234,87**. Đừng nhầm với `principalOutstanding` (chỉ gốc) — hai con số đo hai thứ khác nhau.
 
 ### 7.4 Chart of Accounts — 5 tài khoản GL
 

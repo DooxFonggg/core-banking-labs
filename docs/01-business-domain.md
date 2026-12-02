@@ -186,7 +186,7 @@ Hằng đẳng thức: `Asset = Liability + Equity + (Income − Expense)`.
 
 ### 5.2 Chart of Accounts rút gọn
 
-Đây là 5 tài khoản thật trong DB lab — *Kế toán → Biểu đồ tài khoản*:
+Đây là **5 tài khoản thật** trong DB lab — *Kế toán → Biểu đồ tài khoản*:
 
 <img src="images/ui/05-chart-of-accounts.webp" width="820" alt="Chart of Accounts với 5 tài khoản GL">
 
@@ -194,14 +194,15 @@ Hằng đẳng thức: `Asset = Liability + Equity + (Income − Expense)`.
 | :--- | :--- | :--- | :--- |
 | `1001` | Tiền mặt tại quỹ | Asset | tiền thật trong két, dùng được ngay |
 | `1101` | Dư nợ cho vay | Asset | quyền đòi khách vay |
-| `1201` | Lãi dự thu | Asset | lãi đã phát sinh, chưa thu tiền |
 | `2001` | Tiền gửi khách hàng | Liability | tiền khách gửi là **nghĩa vụ trả lại** |
 | `4001` | Thu nhập lãi | Income | doanh thu ngân hàng kiếm được |
 | `5001` | Chi phí lãi | Expense | lãi phải trả khách gửi |
 
+Mục 5.5 dùng thêm `1201 Lãi dự thu` (Asset) để minh hoạ kế toán dồn tích — mã này **không** được tạo trong lab, vì `core-flow.sh` không chạy nghiệp vụ accrual.
+
 Quy ước số hiệu: `1xxx` Asset, `2xxx` Liability, `3xxx` Equity, `4xxx` Income, `5xxx` Expense. Nhìn đầu số là đoán được bản chất.
 
-> Lab chỉ dùng 5 mã. Ngân hàng thật có hàng trăm đến hàng nghìn GL — tách theo sản phẩm, chi nhánh, loại tiền, trạng thái nợ (lãi trong hạn và lãi quá hạn là **hai mã khác nhau**). Fineract sinh mapping GL riêng cho từng product.
+> Ngân hàng thật có hàng trăm đến hàng nghìn GL — tách theo sản phẩm, chi nhánh, loại tiền, trạng thái nợ (lãi trong hạn và lãi quá hạn là **hai mã khác nhau**). Fineract sinh mapping GL riêng cho từng product.
 
 ### 5.3 Ví dụ 0 — khách nộp tiền mặt `10,000,000`
 
