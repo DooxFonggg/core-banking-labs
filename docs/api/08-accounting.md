@@ -116,7 +116,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/glaccounts"
   },
   {
     "id": 5,
-… (37 dòng nữa — xem raw/08/glaccounts-list)
+*Còn 37 dòng — đọc đầy đủ ở `docs/api/raw/08/01-glaccounts-list.json`.*
 ```
 
 | `type` | Nghĩa | Tăng khi |
@@ -252,7 +252,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/journalentries?limit=5"
       "glAccountId": 1,
       "glAccountCode": "1001",
       "glAccountType": {
-… (190 dòng nữa — xem raw/08/journal-list)
+*Còn 190 dòng — đọc đầy đủ ở `docs/api/raw/08/04-journal-list.json`.*
 ```
 
 | Tham số | Nghĩa |
@@ -361,7 +361,7 @@ curl -k -s -u mifos:password -H "$TENANT" \
           "receiptNumber": "",
           "bankNumber": ""
         },
-… (83 dòng nữa — xem raw/08/journal-by-transaction)
+*Còn 83 dòng — đọc đầy đủ ở `docs/api/raw/08/05-journal-by-transaction.json`.*
 ```
 
 Đây là endpoint web-app gọi khi bấm icon sổ cái ở tab **Transactions** của tài khoản tiết kiệm (`#/journal-entry/view/S15`).
@@ -495,7 +495,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/financialactivityaccounts/templa
           "id": 1,
           "code": "accountUsage.detail",
           "value": "DETAIL"
-… (84 dòng nữa — xem raw/08/financial-activity-template)
+*Còn 84 dòng — đọc đầy đủ ở `docs/api/raw/08/08-financial-activity-template.json`.*
 ```
 
 ## 12. Chốt sổ

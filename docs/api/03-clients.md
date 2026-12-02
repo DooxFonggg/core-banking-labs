@@ -119,7 +119,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/clients?offset=0&limit=5&orderBy
     {
       "id": 2,
       "accountNo": "000000002",
-… (221 dòng nữa — xem raw/03/clients-list)
+*Còn 221 dòng — đọc đầy đủ ở `docs/api/raw/03/01-clients-list.json`.*
 ```
 
 | Field | Nghĩa |
@@ -348,7 +348,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/clients/template"
   "clientTypeOptions": [],
   "clientClassificationOptions": [],
   "clientNonPersonConstitutionOptions": [],
-… (24 dòng nữa — xem raw/03/client-template)
+*Còn 24 dòng — đọc đầy đủ ở `docs/api/raw/03/04-client-template.json`.*
 ```
 
 Đây là cách Fineract để UI tự dựng form: template trả `officeOptions`, `staffOptions`, `genderOptions`… Web-app dùng đúng endpoint này ở `#/clients/create`.
@@ -517,7 +517,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/search?query=Lab&resource=client
   },
   {
     "entityId": 2,
-… (27 dòng nữa — xem raw/03/search)
+*Còn 27 dòng — đọc đầy đủ ở `docs/api/raw/03/06-search.json`.*
 ```
 
 | Endpoint | Dùng khi |

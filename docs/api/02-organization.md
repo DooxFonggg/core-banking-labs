@@ -193,7 +193,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/currencies"
       "name": "Aruban Guilder",
       "decimalPlaces": 2,
       "nameCode": "currency.AWG",
-… (1127 dòng nữa — xem raw/02/currencies-read)
+*Còn 1127 dòng — đọc đầy đủ ở `docs/api/raw/02/03-currencies-read.json`.*
 ```
 
 `selectedCurrencyOptions` = đang bật, `currencyOptions` = có thể bật.
@@ -287,7 +287,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/codes" | head -40
     "id": 20,
     "name": "ClientWithdrawReason",
     "systemDefined": true
-… (192 dòng nữa — xem raw/02/codes-list)
+*Còn 192 dòng — đọc đầy đủ ở `docs/api/raw/02/04-codes-list.json`.*
 ```
 
 ```bash
@@ -464,7 +464,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/configurations" | head -30
     },
     {
       "name": "force-password-reset-days",
-… (647 dòng nữa — xem raw/02/configurations-list)
+*Còn 647 dòng — đọc đầy đủ ở `docs/api/raw/02/08-configurations-list.json`.*
 ```
 
 ```bash
@@ -618,7 +618,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/jobs"
     "displayName": "Update Accounting Running Balances",
     "shortName": "ACC_RBAL",
     "nextRunTime": "2026-12-02T18:31:00Z",
-… (337 dòng nữa — xem raw/02/jobs-list)
+*Còn 337 dòng — đọc đầy đủ ở `docs/api/raw/02/10-jobs-list.json`.*
 ```
 
 | Field | Nghĩa |

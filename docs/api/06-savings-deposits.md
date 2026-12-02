@@ -114,7 +114,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsaccounts?limit=5"
         "approvedByUsername": "mifos",
         "approvedByFirstname": "App",
         "approvedByLastname": "Administrator",
-… (209 dòng nữa — xem raw/06/savings-list)
+*Còn 209 dòng — đọc đầy đủ ở `docs/api/raw/06/01-savings-list.json`.*
 ```
 
 ## 4. `GET /v1/savingsaccounts/{accountId}` — số dư đến từ đâu
@@ -184,7 +184,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsaccounts/13"
     "activatedOnDate": [
       2026,
       12,
-… (95 dòng nữa — xem raw/06/savings-read)
+*Còn 95 dòng — đọc đầy đủ ở `docs/api/raw/06/02-savings-read.json`.*
 ```
 
 | Field trong `summary` | Nghĩa | Suy ra từ |
@@ -278,7 +278,7 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
     "activatedOnDate": [
       2026,
       12,
-… (95 dòng nữa — xem raw/06/savings-read)
+*Còn 95 dòng — đọc đầy đủ ở `docs/api/raw/06/02-savings-read.json`.*
 ```
 
 Command hợp lệ trên `POST /savingsaccounts/{id}`: `approve`, `reject`, `activate`, `close`, `postInterest`, `addCharge`, `updateCharge`, `waiveCharge`, `payCharge`, `removeCharge`, `assignStaff`, `block`, `unblock`, `holdAmount`, `releaseAmount`.
@@ -395,7 +395,7 @@ Template trả `paymentTypeOptions` và `accountOptions` — chính là dropdown
 
 ## 8. Chuyển khoản giữa hai tài khoản
 
-**Nghiệp vụ.** Một giao dịch duy nhất ghi 4 dòng journal: rút ở tài khoản nguồn (2 dòng) và nạp ở tài khoản đích (2 dòng).
+**Nghiệp vụ.** Một giao dịch duy nhất ghi 4 dòng journal: rút ở tài khoản nguồn (2 dòng) và nạp ở tài khoản đích (2 dòng). *(suy ra — chưa chạy trên lab; muốn thấy thật thì tạo 2 tài khoản rồi gọi `POST /accounttransfers`)*
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" "$API/accounttransfers"
@@ -506,7 +506,7 @@ curl -k -s -u mifos:password -H "$TENANT" \
   },
   "allowPartialTransfer": false,
   "fromOfficeOptions": [
-… (213 dòng nữa — xem raw/06/standing-instructions-template)
+*Còn 213 dòng — đọc đầy đủ ở `docs/api/raw/06/08-standing-instructions-template.json`.*
 ```
 
 Lệnh định kỳ do job `Execute Standing Instructions` chạy — không phải bởi client. Lịch sử chạy ở `GET /standinginstructionrunhistory`.

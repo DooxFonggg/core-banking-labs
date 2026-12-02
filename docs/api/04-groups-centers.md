@@ -106,7 +106,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/groups"
         12,
         2
       ],
-… (7 dòng nữa — xem raw/04/groups-list)
+*Còn 7 dòng — đọc đầy đủ ở `docs/api/raw/04/01-groups-list.json`.*
 ```
 
 ## 3. `POST /v1/groups`

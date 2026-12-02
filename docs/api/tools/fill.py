@@ -18,6 +18,13 @@ API_DIR = TOOLS.parent
 MARKER = re.compile(r"<!--RESP:([a-z0-9-]+)-->")
 
 
+def matches_name(chapter, name):
+    """The raw file actually on disk, index included, so the reference can be opened."""
+    for path in sorted((API_DIR / "raw" / chapter).glob(f"*-{name}.json")):
+        return f"raw/{chapter}/{path.name}"
+    return f"raw/{chapter}/{name}.json"
+
+
 def captured(chapter, name):
     directory = API_DIR / "raw" / chapter
     matches = sorted(directory.glob(f"*-{name}.json"))
@@ -26,13 +33,14 @@ def captured(chapter, name):
     return json.loads(matches[0].read_text(encoding="utf-8"))
 
 
-def block(payload, limit=60):
+def block(payload, limit=40):
     body = payload.get("body")
     text = json.dumps(body, ensure_ascii=False, indent=2)
     lines = text.splitlines()
     if len(lines) > limit:
         head = "\n".join(lines[:limit])
-        return f"```json\n{head}\n… ({len(lines) - limit} dòng nữa — xem raw/{payload['file']})\n```"
+        return (f"```json\n{head}\n```\n\n"
+                f"*Còn {len(lines) - limit} dòng — đọc đầy đủ ở `docs/api/{payload['file']}`.*")
     return f"```json\n{text}\n```"
 
 
@@ -55,7 +63,7 @@ def main():
         if payload is None:
             missing.append(name)
             return match.group(0)
-        payload["file"] = f"{args.chapter}/{name}"
+        payload["file"] = matches_name(args.chapter, name)
         return block(payload)
 
     filled = MARKER.sub(replace, text)

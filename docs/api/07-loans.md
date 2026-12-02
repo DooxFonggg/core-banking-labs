@@ -121,7 +121,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans?limit=5"
       },
       "interestRatePerPeriod": 1.0,
       "interestRateFrequencyType": {
-… (433 dòng nữa — xem raw/07/loans-list)
+*Còn 433 dòng — đọc đầy đủ ở `docs/api/raw/07/01-loans-list.json`.*
 ```
 
 ## 4. `GET /v1/loans/{loanId}` — lịch trả nợ
@@ -191,7 +191,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7"
   "interestRateFrequencyType": {
     "id": 2,
     "code": "interestRateFrequency.periodFrequencyType.months",
-… (295 dòng nữa — xem raw/07/loan-read)
+*Còn 295 dòng — đọc đầy đủ ở `docs/api/raw/07/02-loan-read.json`.*
 ```
 
 | Field | Nghĩa |
@@ -323,7 +323,7 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
         "repaymentType": false
       },
       "date": "2026-12-02",
-… (212 dòng nữa — xem raw/07/loan-transactions)
+*Còn 212 dòng — đọc đầy đủ ở `docs/api/raw/07/03-loan-transactions.json`.*
 ```
 
 **Phân bổ 500 đồng:**
@@ -344,13 +344,13 @@ flowchart LR
 | :--- | :--- | :--- |
 | `repayment` | `transactionAmount`, `transactionDate` | Dr Cash / Cr Portfolio + Interest |
 | `disburse` | `actualDisbursementDate`, `transactionAmount` | Dr Portfolio / Cr Cash |
-| `writeoff` | `transactionDate` | Dr Write-off expense / Cr Portfolio |
+| `writeoff` | `transactionDate` | Dr Write-off expense / Cr Portfolio *(suy ra)* |
 | `close` (as repaid) | `transactionDate` | xoá dư nợ |
 | `reject` | `rejectedOnDate` | — |
 | `withdrawByClient` | `withdrawnOnDate` | — |
-| `foreclosure` | `transactionDate`, `transactionAmount` | tất toán |
-| `charge-off` | `transactionDate` | chuyển nợ xấu |
-| `refundByCash` | `transactionAmount` | hoàn tiền khách trả dư |
+| `foreclosure` | `transactionDate`, `transactionAmount` | tất toán, bút toán như `repayment` *(suy ra)* |
+| `charge-off` | `transactionDate` | chuyển nợ xấu, Dr Write-off / Cr Portfolio *(suy ra)* |
+| `refundByCash` | `transactionAmount` | hoàn tiền khách trả dư, Dr Portfolio / Cr Cash *(suy ra)* |
 
 ## 9. Đọc lịch trả nợ và giao dịch
 
@@ -419,7 +419,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7/transactions"
         "repaymentType": false
       },
       "date": "2026-12-02",
-… (212 dòng nữa — xem raw/07/loan-transactions)
+*Còn 212 dòng — đọc đầy đủ ở `docs/api/raw/07/03-loan-transactions.json`.*
 ```
 
 Template giao dịch (dropdown payment type, ngày hợp lệ):
@@ -490,7 +490,7 @@ curl -k -s -u mifos:password -H "$TENANT" \
   "allowPartialPeriodInterestCalculation": false,
   "transactionProcessingStrategyCode": "mifos-standard-strategy",
   "disallowExpectedDisbursements": false,
-… (1387 dòng nữa — xem raw/07/loan-template)
+*Còn 1387 dòng — đọc đầy đủ ở `docs/api/raw/07/04-loan-template.json`.*
 ```
 
 ## 10. Phí trên khoản vay
@@ -651,7 +651,7 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
     },
     {
       "installmentNumber": 6,
-… (63 dòng nữa — xem raw/07/payoff-preview)
+*Còn 63 dòng — đọc đầy đủ ở `docs/api/raw/07/12-payoff-preview.json`.*
 ```
 
 Endpoint này **không** ghi gì — nó trả số tiền cần để đóng khoản vay hôm nay, gồm gốc còn lại + lãi đến hạn + phí + lãi phạt.

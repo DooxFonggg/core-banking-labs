@@ -53,7 +53,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/tellers"
 | `POST /tellers/{id}/cashiers/{cid}/settle` | kiểm quỹ cuối ngày |
 | `GET /tellers/{id}/cashiers/{cid}/summaryandtransactions` | tổng hợp và chi tiết |
 
-`allocate` và `settle` đều ghi vào `acc_gl_journal_entry` — tiền rời kho là một bút toán thật, không phải ghi chú.
+`allocate` và `settle` đều ghi vào `acc_gl_journal_entry` — tiền rời kho là một bút toán thật, không phải ghi chú. *(suy ra: lab chưa tạo teller nên chưa chụp được; bảng `m_teller_transaction` là nơi lưu trước khi kết chuyển.)*
 
 ## 3. Báo cáo
 
@@ -122,7 +122,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/reports"
   },
   {
     "id": 5,
-… (2293 dòng nữa — xem raw/09/reports-list)
+*Còn 2293 dòng — đọc đầy đủ ở `docs/api/raw/09/02-reports-list.json`.*
 ```
 
 Seed có 87 báo cáo có sẵn (`m_report`). Ba nhóm:
@@ -199,7 +199,7 @@ curl -k -s -u mifos:password -H "$TENANT" \
       "isColumnPrimaryKey": false,
       "isColumnUnique": false,
       "isColumnIndexed": false,
-… (90 dòng nữa — xem raw/09/runreports-client)
+*Còn 90 dòng — đọc đầy đủ ở `docs/api/raw/09/13-runreports-client.json`.*
 ```
 
 Tham số báo cáo có tiền tố `R_` (`R_officeId`, `R_fromDate`…). `GET /runreports/availableExports/{name}` trả các định dạng xuất được (`CSV`, `PDF`, `XLS`).
@@ -431,7 +431,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/audits?limit=5"
     "maker": "mifos",
     "madeOnDate": 1796206074206,
     "processingResult": "Processed",
-… (961 dòng nữa — xem raw/09/audits-list)
+*Còn 961 dòng — đọc đầy đủ ở `docs/api/raw/09/04-audits-list.json`.*
 ```
 
 `m_audit` ghi mọi thao tác ghi: ai, khi nào, `processingResult`, và `commandAsJson` (body gốc). Đây là nguồn của màn hình **Audit Trails** và của maker-checker.

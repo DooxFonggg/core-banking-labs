@@ -184,6 +184,10 @@ Hệ quả thực dụng: **entity chỉ xoá được khi còn `Pending`**. Cli
 
 Tầng `T2` chỉ có 3 khối đầu. Tầng `T3` là một dòng trong bảng — xem [phụ lục A](appendix-a-endpoint-index.md).
 
+### Dấu "(suy ra)"
+
+Một số bảng bút toán ghi **"(suy ra)"** ở cạnh: đó là cặp Dr/Cr rút ra từ `acc_product_mapping` của product, **chưa** chạy trên lab (ví dụ chuyển khoản, xoá nợ, bàn giao quỹ teller). Những dòng **không** có dấu này đều đã được chụp từ stack — chạy `docs/api/tools/capture.py <chương>` là ra lại đúng những con số đó.
+
 ## 8. Swagger UI
 
 Mọi operation trong tài liệu này cũng có trong Swagger của chính stack:

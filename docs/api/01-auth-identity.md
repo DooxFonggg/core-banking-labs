@@ -214,7 +214,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/users"
     "username": "labdocs5919",
     "officeId": 1,
     "officeName": "Head Office",
-… (61 dòng nữa — xem raw/01/users-list)
+*Còn 61 dòng — đọc đầy đủ ở `docs/api/raw/01/04-users-list.json`.*
 ```
 
 ## 6. `POST /users` — tạo người dùng
@@ -368,7 +368,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/roles/3/permissions"
       "code": "UPDATE_PROVISIONCRITERIA",
       "entityName": "PROVISIONINGCRITERIA",
       "actionName": "UPDATE",
-… (7057 dòng nữa — xem raw/01/role-permissions-read)
+*Còn 7057 dòng — đọc đầy đủ ở `docs/api/raw/01/10-role-permissions-read.json`.*
 ```
 
 **Response thật (ghi).** ```json

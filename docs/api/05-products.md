@@ -109,7 +109,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loanproducts"
     "daysInMonthType": {
       "id": 30,
       "code": "DaysInMonthType.days360",
-… (770 dòng nữa — xem raw/05/loan-products-list)
+*Còn 770 dòng — đọc đầy đủ ở `docs/api/raw/05/03-loan-products-list.json`.*
 ```
 
 ## 4. `GET /v1/savingsproducts`
@@ -179,7 +179,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsproducts"
     "description": "Lesson 03 lab",
     "currency": {
       "code": "USD",
-… (46 dòng nữa — xem raw/05/savings-products-list)
+*Còn 46 dòng — đọc đầy đủ ở `docs/api/raw/05/04-savings-products-list.json`.*
 ```
 
 ## 5. Template — schema để dựng form
@@ -249,7 +249,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsproducts/template"
       "id": 4,
       "code": "savings.interest.period.savingsCompoundingInterestPeriodType.monthly",
       "value": "Monthly"
-… (280 dòng nữa — xem raw/05/savings-product-template)
+*Còn 280 dòng — đọc đầy đủ ở `docs/api/raw/05/05-savings-product-template.json`.*
 ```
 
 ```bash
@@ -317,7 +317,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loanproducts/template"
     "rescheduleStrategyType": {
       "id": 3,
       "code": "loanRescheduleStrategyMethod.reduce.emi.amount",
-… (889 dòng nữa — xem raw/05/loan-product-template)
+*Còn 889 dòng — đọc đầy đủ ở `docs/api/raw/05/06-loan-product-template.json`.*
 ```
 
 Template là nguồn của mọi dropdown trong form tạo product: `currencyOptions`, `accountingRuleOptions`, `amortizationTypeOptions`, `interestTypeOptions`, `repaymentFrequencyTypeOptions`, và `accountingMappingOptions` (danh sách GL account được phép map theo từng loại).
