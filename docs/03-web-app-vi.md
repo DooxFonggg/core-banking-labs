@@ -7,7 +7,8 @@ UI chạy ở `http://localhost:4200`, gọi thẳng Fineract local (`https://lo
 | Thứ | Ở đâu |
 | :--- | :--- |
 | Repo UI | `D:/learn very/core-banking-roadmap/web-app` (clone `openMF/web-app`, nhánh `main`, ngoài repo lab) |
-| Image | `banking-web-app:vi` (15,5 MB, nginx + Angular build) |
+| Image local | `banking-web-app:vi` (15,5 MB, nginx + Angular build) |
+| Image Docker Hub | `dohoangphong/mifosx-web-app-vi:1.14` / `:latest` (16,1 MB, bản dịch đã bake sẵn) |
 | Bản dịch | `web-app/src/assets/translations/vi-VN.json` + `vi-VI.json` (script sinh cả hai), mount read-only vào container |
 | Script dịch | `infra/scripts/translate_web_app.py` (cache `.translate-cache.json`, chạy lại thì bỏ qua chuỗi đã dịch) |
 | Smoke check | `infra/scripts/smoke_web_app_ui.py` |
@@ -26,6 +27,21 @@ docker run -d --name banking-web-app -p 4200:80 \
   -e MIFOS_DISPLAY_TENANT_SELECTOR=false \
   banking-web-app:vi
 ```
+
+## Chạy từ Docker Hub
+
+```bash
+docker run -d --name banking-web-app -p 4200:80 \
+  -e FINERACT_API_URL=https://localhost:8444 \
+  -e FINERACT_API_PROVIDER=/fineract-provider/api \
+  -e FINERACT_API_VERSION=/v1 \
+  -e FINERACT_PLATFORM_TENANT_IDENTIFIER=default \
+  -e MIFOS_SUPPORTED_LANGUAGES=vi-VI,en-US \
+  -e MIFOS_DEFAULT_LANGUAGE=vi-VI \
+  dohoangphong/mifosx-web-app-vi:1.14
+```
+
+Khác bản local ở trên: không cần mount thư mục translations — `vi-VN.json` và `vi-VI.json` đã nằm trong image.
 
 Mở `http://localhost:4200`, đăng nhập `mifos` / `password`. Lần đầu phải mở `https://localhost:8444/fineract-provider/actuator/health` và accept cert tự ký, nếu không browser chặn mọi request API.
 
