@@ -44,7 +44,7 @@ docker run -d --name banking-web-app -p 4200:80 \
   banking-web-app:vi
 ```
 
-Mở `http://localhost:4200`, đăng nhập `mifos` / `password`. Lần đầu phải mở `https://localhost:8444/fineract-provider/actuator/health` và accept cert tự ký, nếu không browser chặn mọi request API.
+Mở `http://localhost:4200`, đăng nhập `mifos` / `password`. Hướng dẫn từng bước kèm ảnh chụp màn hình: [README, mục “Đăng nhập và kiểm tra giao diện”](../README.md). Lần đầu phải mở `https://localhost:8444/fineract-provider/actuator/health` và accept cert tự ký, nếu không browser chặn mọi request API.
 
 ## Vì sao có cả `vi-VI.json`
 

@@ -146,6 +146,71 @@ Không có `make` thì gọi trực tiếp `bash infra/scripts/core-up.sh` (v.v.
 
 **Yêu cầu:** Docker + Compose v2, `python3`, `curl`.
 
+---
+
+## 🖥️ Đăng nhập và kiểm tra giao diện (theo bước)
+
+Kiểm tra nhanh rằng cả 3 service đã lên:
+
+```bash
+docker compose -f core/fineract/docker-compose.yml --env-file .env ps
+```
+
+Cả `banking-postgres`, `banking-fineract`, `banking-web-app` phải ở trạng thái `Up ... (healthy)`.
+
+### Bước 1 — Chấp nhận cert tự ký của Fineract
+
+Mở trước một lần: **https://localhost:8444/fineract-provider/actuator/health**
+
+Bấm *Advanced → Proceed to localhost (unsafe)*. Phải thấy `{"status":"UP"}`.
+
+> Browser gọi thẳng Fineract, không qua proxy. Bỏ qua bước này thì UI vẫn hiện nhưng **mọi request API bị chặn** — trang trắng, không có dữ liệu.
+
+### Bước 2 — Mở UI và đăng nhập
+
+**http://localhost:4200**
+
+| Trường | Giá trị |
+| :--- | :--- |
+| Tên người dùng | `mifos` |
+| Mật khẩu | `password` |
+
+<img src="docs/images/ui/01-login.webp" width="820" alt="Trang đăng nhập tiếng Việt">
+
+### Bước 3 — Vào trang tổng quan
+
+Đăng nhập xong phải thấy menu bên trái, lời chào **"Chào mừng, mifos!"**, và footer `Fineract 1.17.0 - SNAPSHOT` + `Mifos X bởi Mifos`.
+
+<img src="docs/images/ui/02-home.webp" width="820" alt="Trang tổng quan sau khi đăng nhập">
+
+### Bước 4 — Kiểm tra dữ liệu thật: Khách hàng
+
+Menu **Khách hàng** → phải thấy danh sách client do `core-flow.sh` tạo (`Lab Customer A/B`, trạng thái `Active`).
+
+<img src="docs/images/ui/03-clients.webp" width="820" alt="Danh sách khách hàng">
+
+### Bước 5 — Kiểm tra số dư: tài khoản tiết kiệm
+
+Mở **Lab Customer A → Tiết kiệm → Lab Savings**, kiểm tra **Số dư hiện tại `$800.00`** (kết quả của nạp 1.000 và rút 200 trong `core-flow.sh`).
+
+<img src="docs/images/ui/04-savings.webp" width="820" alt="Chi tiết tài khoản tiết kiệm">
+
+### Nếu không đăng nhập được
+
+| Hiện tượng | Nguyên nhân | Cách sửa |
+| :--- | :--- | :--- |
+| Trang login trắng, Console báo `ERR_CERT_AUTHORITY_INVALID` | chưa accept cert | làm Bước 1 |
+| Console báo lỗi CORS | gọi sai origin/port | kiểm tra `FINERACT_API_URL` trong `docker compose config` |
+| `401` khi bấm Đăng nhập | sai mật khẩu, hoặc Fineract vừa reset volume | chạy `make core-flow` rồi thử lại `mifos` / `password` |
+| UI hiện tiếng Anh | thiếu `vi-VI.json` | chạy `python3 infra/scripts/smoke_web_app_ui.py` |
+| `502`/`404` khi mở 4200 | container UI chưa healthy | `docker logs banking-web-app` |
+
+Kiểm tra tự động toàn bộ luồng trên:
+
+```bash
+python3 infra/scripts/smoke_web_app_ui.py
+```
+
 > ⏱️ **Lần chạy đầu mất 10–25 phút**: Liquibase apply ~2200 changelog vào `fineract_default`. Trên Windows (fsync qua WSL2) đây là điểm chậm nhất. Theo dõi tiến độ:
 > ```bash
 > docker exec banking-postgres psql -U postgres -d fineract_default -tAc "select count(*) from databasechangelog"
