@@ -1,0 +1,20 @@
+[
+  {
+    "out": "11-savings-detail",
+    "hash": "#/clients/3/savings-accounts/2/general",
+    "waitFor": "table",
+    "settle": 3.0
+  },
+  {
+    "out": "11-loan-detail",
+    "hash": "#/clients/4/loans-accounts/2/general",
+    "waitFor": "mat-tab-group, table",
+    "settle": 3.5
+  },
+  {
+    "out": "11-loan-transactions",
+    "hash": "#/clients/4/loans-accounts/2/transactions",
+    "waitFor": "table",
+    "settle": 3.5
+  }
+]

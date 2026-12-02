@@ -1,7 +1,7 @@
 {
   "status": 404,
   "body": {
-    "timestamp": "2026-12-02T12:56:15.575Z",
+    "timestamp": "2026-12-02T12:59:28.901Z",
     "status": 404,
     "error": "Not Found",
     "path": "/fineract-provider/api/v1/creditbureau-configurations"

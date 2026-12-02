@@ -1,7 +1,7 @@
 {
   "status": 404,
   "body": {
-    "timestamp": "2026-12-02T12:55:54.141Z",
+    "timestamp": "2026-12-02T12:59:19.129Z",
     "status": 404,
     "error": "Not Found",
     "path": "/fineract-provider/api/v1/userdetails"

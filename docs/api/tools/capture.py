@@ -115,12 +115,57 @@ def load_scenario(chapter):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def restore_run(out_dir, entries, run):
+    """Rebuild `$run.*` values from the captures already on disk.
+
+    The run file is git-ignored bookkeeping (ids change on every reset); the
+    answers themselves are committed, so a fresh clone can still resolve
+    `$run.userId` without replaying the writes that produced it.
+    """
+    for entry in entries:
+        key = entry.get("save")
+        if not key or key in run:
+            continue
+        for path in sorted(out_dir.glob(f"*-{entry['name']}.json")):
+            payload = json.loads(path.read_text(encoding="utf-8")).get("body")
+            if not isinstance(payload, dict):
+                continue
+            wanted = entry.get("saveField")
+            for field in [wanted] if wanted else [
+                    "resourceId", "clientId", "loanId", "savingsId", "accountId",
+                    "officeId", "subResourceId"]:
+                if field and field in payload:
+                    run[key] = payload[field]
+                    break
+            break
+    return run
+
+
+def prune(out_dir, entries):
+    """Keep one raw file per entry: the one at the entry's current index.
+
+    Running a scenario after editing it renumbers entries, so an older file can
+    linger under the same name at a different index and `fill.py` would pick the
+    wrong one. Deleting the strays makes the stored response the current one.
+    """
+    wanted = {f"{index:02d}-{entry['name']}.json" for index, entry in enumerate(entries, 1)}
+    removed = []
+    for path in out_dir.glob("*.json"):
+        if path.name.startswith("."):
+            continue
+        if path.name not in wanted:
+            path.unlink()
+            removed.append(path.name)
+    return removed
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("chapter")
     parser.add_argument("--verify", action="store_true",
                         help="re-check read-only entries only")
     parser.add_argument("--force", action="store_true", help="replay once entries too")
+    parser.add_argument("--prune", action="store_true", help="only drop strays left by earlier runs")
     args = parser.parse_args()
 
     values = seed()
@@ -128,10 +173,16 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     run_file = out_dir / ".run.json"
     run = json.loads(run_file.read_text(encoding="utf-8")) if run_file.exists() else {}
+    scenario = load_scenario(args.chapter)
+    run = restore_run(out_dir, scenario, run)
     if "ts" not in run:
         run["ts"] = int(time.time()) % 100000
         run_file.write_text(json.dumps(run, indent=2), encoding="utf-8")
-    scenario = load_scenario(args.chapter)
+    strays = prune(out_dir, scenario)
+    if strays:
+        print(f"pruned {len(strays)} stale capture(s): {', '.join(sorted(strays)[:5])}")
+    if args.prune:
+        return 0
 
     if args.verify:
         scenario = [e for e in scenario if e.get("verify")]
