@@ -15,6 +15,23 @@ UI chạy ở `http://localhost:4200`, gọi thẳng Fineract local (`https://lo
 
 ## Chạy
 
+UI là service thứ ba trong `core/fineract/docker-compose.yml`, dựng cùng stack:
+
+```bash
+make core-up          # postgres + fineract + web-app
+make core-down        # dừng, giữ volume banking_postgres_data
+```
+
+| Service | Container | Cổng |
+| :--- | :--- | :--- |
+| `postgres` | `banking-postgres` | 5432 |
+| `fineract` | `banking-fineract` | 8444 |
+| `web-app` | `banking-web-app` | 4200 |
+
+Bật/tắt riêng UI: `docker compose -f core/fineract/docker-compose.yml --env-file .env up -d web-app`.
+
+Chạy tay không qua compose (dùng bản mount để sửa bản dịch không cần build lại):
+
 ```bash
 docker run -d --name banking-web-app -p 4200:80 \
   -v "D:/learn very/core-banking-roadmap/web-app/src/assets/translations:/usr/share/nginx/html/assets/translations:ro" \
@@ -24,24 +41,8 @@ docker run -d --name banking-web-app -p 4200:80 \
   -e FINERACT_PLATFORM_TENANT_IDENTIFIER=default \
   -e MIFOS_SUPPORTED_LANGUAGES=vi-VI,en-US \
   -e MIFOS_DEFAULT_LANGUAGE=vi-VI \
-  -e MIFOS_DISPLAY_TENANT_SELECTOR=false \
   banking-web-app:vi
 ```
-
-## Chạy từ Docker Hub
-
-```bash
-docker run -d --name banking-web-app -p 4200:80 \
-  -e FINERACT_API_URL=https://localhost:8444 \
-  -e FINERACT_API_PROVIDER=/fineract-provider/api \
-  -e FINERACT_API_VERSION=/v1 \
-  -e FINERACT_PLATFORM_TENANT_IDENTIFIER=default \
-  -e MIFOS_SUPPORTED_LANGUAGES=vi-VI,en-US \
-  -e MIFOS_DEFAULT_LANGUAGE=vi-VI \
-  dohoangphong/mifosx-web-app-vi:1.14
-```
-
-Khác bản local ở trên: không cần mount thư mục translations — `vi-VN.json` và `vi-VI.json` đã nằm trong image.
 
 Mở `http://localhost:4200`, đăng nhập `mifos` / `password`. Lần đầu phải mở `https://localhost:8444/fineract-provider/actuator/health` và accept cert tự ký, nếu không browser chặn mọi request API.
 

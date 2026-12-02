@@ -63,6 +63,36 @@ services:
       retries: 60
       start_period: 60s
 
+  web-app:
+    image: ${WEB_APP_IMAGE:-dohoangphong/mifosx-web-app-vi:1.14}
+    container_name: banking-web-app
+    restart: unless-stopped
+    depends_on:
+      fineract:
+        condition: service_healthy
+    environment:
+      # The browser calls Fineract directly, so this must be reachable from the
+      # host, not the compose network. Three parts are concatenated by the app:
+      # FINERACT_API_URL + FINERACT_API_PROVIDER + FINERACT_API_VERSION.
+      FINERACT_API_URL: https://localhost:${FINERACT_HTTPS_PORT:-8443}
+      FINERACT_API_URLS: https://localhost:${FINERACT_HTTPS_PORT:-8443}
+      FINERACT_API_PROVIDER: /fineract-provider/api
+      FINERACT_API_VERSION: /v1
+      FINERACT_PLATFORM_TENANT_IDENTIFIER: ${FINERACT_TENANT_ID:-default}
+      MIFOS_SUPPORTED_LANGUAGES: vi-VI,en-US
+      MIFOS_DEFAULT_LANGUAGE: vi-VI
+      MIFOS_DISPLAY_TENANT_SELECTOR: "false"
+    ports:
+      - "${WEB_APP_HOST_PORT:-4200}:80"
+    healthcheck:
+      # 127.0.0.1, not localhost: nginx binds IPv4 only and `localhost` can
+      # resolve to ::1 inside the container.
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
 volumes:
   postgres_data:
     name: banking_postgres_data

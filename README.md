@@ -133,14 +133,16 @@ core-banking-devops-lab/
 
 ```bash
 cp .env.example .env     # đổi FINERACT_HTTPS_PORT nếu 8443 đã bị chiếm
-make core-up             # dựng Postgres + Fineract, chờ health
+make core-up             # dựng Postgres + Fineract + UI, chờ health
 make core-test           # health gate: GET /offices → 200
 make core-flow           # GL → Client → Savings → Loan → kiểm tra bút toán cân đối
 make core-journal        # in bảng Debit/Credit
-make core-down           # dừng, giữ data
+make core-down           # dừng, giữ data volume
 ```
 
-Không có `make` thì gọi trực tiếp `bash infra/scripts/core-up.sh` (v.v.) — Makefile chỉ là wrapper.
+UI tiếng Việt chạy cùng stack tại **http://localhost:4200** (`mifos` / `password`). Lần đầu mở, accept cert tự ký ở `https://localhost:8444/fineract-provider/actuator/health`, nếu không browser chặn request API. Chi tiết: [docs/03-web-app-vi.md](docs/03-web-app-vi.md).
+
+Không có `make` thì gọi trực tiếp `bash infra/scripts/core-up.sh` (v.v.) — Makefile chỉ là wrapper. Gọi `docker compose` tay thì phải kèm `--env-file .env`, nếu không port rơi về mặc định `8443` và dễ đụng stack khác.
 
 **Yêu cầu:** Docker + Compose v2, `python3`, `curl`.
 
