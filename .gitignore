@@ -10,3 +10,7 @@ worktrees/
 # Runtime artifacts
 *.log
 .docker/
+
+# Python
+__pycache__/
+*.pyc

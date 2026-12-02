@@ -15,6 +15,8 @@ Exit 0 when every check passes.
 import argparse
 import base64
 import json
+import os
+import re
 import ssl
 import subprocess
 import sys
@@ -22,7 +24,7 @@ import urllib.request
 
 TLS = ssl.create_default_context()
 TLS.check_hostname = False
-TLS.verify_mode = ssl.CERT_NONE
+TLS.verify_mode = ssl.CERT_NONE  # localhost uses a self-signed lab cert
 
 failures = []
 
@@ -37,6 +39,28 @@ def get(url, headers=None):
     request = urllib.request.Request(url, headers=headers or {})
     with urllib.request.urlopen(request, context=TLS, timeout=15) as response:
         return response.status, response.read().decode("utf-8")
+
+
+def env_value(env_js, key):
+    match = re.search(rf"\['{key}'\] = '([^']*)'", env_js)
+    return match.group(1) if match else None
+
+
+def placeholders(text):
+    return sorted(re.findall(r"\{\{[^}]+\}\}", text))
+
+
+def flatten(node, path="", out=None):
+    out = {} if out is None else out
+    if isinstance(node, dict):
+        for key, value in node.items():
+            flatten(value, f"{path}.{key}" if path else key, out)
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            flatten(value, f"{path}[{index}]", out)
+    else:
+        out[path] = node
+    return out
 
 
 def main():
@@ -58,23 +82,50 @@ def main():
         ("defaultLanguage", "vi-VI"),
         ("supportedLanguages", "vi-VI,en-US"),
     ]:
-        check(f"env.js {key}", f"'{expected}'" in env_js, expected)
+        actual = env_value(env_js, key)
+        check(f"env.js {key}", actual == expected, f"{actual!r}")
 
     status, body = get(f"{args.ui}/")
     check("SPA index served", status == 200 and "<mifosx-web-app>" in body, str(status))
 
+    status, bundle = get(f"{args.ui}/")
+    scripts = re.findall(r'src="(main\.[^"]+\.js)"', bundle)
+    check("main bundle referenced", bool(scripts), str(scripts))
+    if scripts:
+        status, _ = get(f"{args.ui}/{scripts[0]}")
+        check("main bundle served", status == 200, str(status))
+
+    translations = {}
     for name in ("vi-VI.json", "vi-VN.json"):
         status, body = get(f"{args.ui}/assets/translations/{name}")
-        check(f"{name} served", status == 200, str(status))
+        try:
+            translations[name] = json.loads(body)
+        except json.JSONDecodeError:
+            translations[name] = None
+        check(f"{name} served", status == 200 and translations[name] is not None,
+              str(status))
 
-    _, body = get(f"{args.ui}/assets/translations/vi-VI.json")
-    translation = json.loads(body)
-    check("button translated", translation["labels"]["buttons"]["Submit"] == "Nộp",
-          translation["labels"]["buttons"]["Submit"])
-    check("language label present", translation["languages"].get("vi-VI") == "Tiếng Việt")
-    check("placeholders intact", "{{params[0].value}}" in json.dumps(translation))
+    _, en_body = get(f"{args.ui}/assets/translations/en-US.json")
+    en_flat = flatten(json.loads(en_body))
+    for name, translation in translations.items():
+        if translation is None:
+            continue
+        flat = flatten(translation)
+        check(f"{name} translated",
+              flat.get("labels.buttons.Submit") not in (None, "Submit"),
+              str(flat.get("labels.buttons.Submit")))
+        check(f"{name} language label",
+              translation.get("languages", {}).get(name.split(".")[0]) == "Tiếng Việt")
+        broken = [
+            key for key, value in en_flat.items()
+            if isinstance(value, str)
+            and placeholders(value) != placeholders(str(flat.get(key, "")))
+        ]
+        check(f"{name} placeholders match en-US", not broken, str(broken[:3]))
 
-    token = base64.b64encode(b"mifos:password").decode()
+    user = os.environ.get("FINERACT_API_USER", "mifos")
+    password = os.environ.get("FINERACT_API_PASSWORD", "password")
+    token = base64.b64encode(f"{user}:{password}".encode()).decode()
     status, body = get(f"{args.api}/offices", {
         "Authorization": f"Basic {token}",
         "Fineract-Platform-TenantId": "default",

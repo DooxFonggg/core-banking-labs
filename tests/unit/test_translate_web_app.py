@@ -83,9 +83,6 @@ class TranslateTreeTests(unittest.TestCase):
         json.dumps(out)  # must stay JSON-serialisable
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class FallbackTests(unittest.TestCase):
     def test_empty_translation_falls_back_to_source_text(self):
@@ -136,3 +133,77 @@ class ValidateTests(unittest.TestCase):
         self.assertTrue(report["placeholders_ok"])
         self.assertTrue(report["keys_ok"])
         self.assertEqual(report["empty"], 0)
+
+
+class BuildTranslationTests(unittest.TestCase):
+    def test_placeholders_are_protected_before_leaving_for_translation(self):
+        from translate_web_app import build_translation
+
+        seen = []
+
+        def fake_batch(texts):
+            seen.extend(texts)
+            return [f"vi:{text}" for text in texts]
+
+        cache = {}
+        build_translation(
+            ["Rate {{params[0].value}} invalid"], cache, None,
+            batch_size=10, translator=fake_batch,
+        )
+        self.assertEqual(seen, ["Rate [[PH0]] invalid"])
+        self.assertEqual(cache["Rate {{params[0].value}} invalid"], "vi:Rate {{params[0].value}} invalid")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class LanguageLabelTests(unittest.TestCase):
+    def test_adds_both_locale_labels_without_touching_others(self):
+        from translate_web_app import ensure_language_labels
+
+        doc = {"languages": {"en-US": "English"}}
+        ensure_language_labels(doc)
+        self.assertEqual(doc["languages"]["vi-VN"], "Tiếng Việt")
+        self.assertEqual(doc["languages"]["vi-VI"], "Tiếng Việt")
+        self.assertEqual(doc["languages"]["en-US"], "English")
+
+
+class BatchFailureTests(unittest.TestCase):
+    def test_batch_failure_costs_one_attempt_per_batch_not_per_string(self):
+        import translate_web_app as module
+
+        batch_calls, single_calls = [], []
+
+        def boom_batch(texts):
+            batch_calls.append(list(texts))
+            raise OSError("429")
+
+        def boom_single(text):
+            single_calls.append(text)
+            raise OSError("429")
+
+        originals = (module._request_batch, module._request_single, module.time.sleep)
+        module._request_batch, module._request_single = boom_batch, boom_single
+        module.time.sleep = lambda seconds: None
+        try:
+            result = module.translate_batch(["a", "b", "c"], attempts=2)
+        finally:
+            module._request_batch, module._request_single, module.time.sleep = originals
+        self.assertEqual(result, [None, None, None])
+        self.assertEqual(len(batch_calls), 2)
+        self.assertEqual(single_calls, ["a", "a", "b", "b", "c", "c"])
+
+
+class WriteTests(unittest.TestCase):
+    def test_write_json_replaces_atomically_and_leaves_no_tmp(self):
+        import json
+        import os
+        import tempfile
+        from translate_web_app import write_json
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "vi-VN.json")
+            write_json(path, {"a": "Nộp"})
+            self.assertEqual(json.load(open(path, encoding="utf-8")), {"a": "Nộp"})
+            self.assertFalse(os.path.exists(path + ".tmp"))

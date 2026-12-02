@@ -8,7 +8,7 @@ UI chạy ở `http://localhost:4200`, gọi thẳng Fineract local (`https://lo
 | :--- | :--- |
 | Repo UI | `D:/learn very/core-banking-roadmap/web-app` (clone `openMF/web-app`, nhánh `main`, ngoài repo lab) |
 | Image | `banking-web-app:vi` (15,5 MB, nginx + Angular build) |
-| Bản dịch | `web-app/src/assets/translations/vi-VN.json` + `vi-VI.json`, mount read-only vào container |
+| Bản dịch | `web-app/src/assets/translations/vi-VN.json` + `vi-VI.json` (script sinh cả hai), mount read-only vào container |
 | Script dịch | `infra/scripts/translate_web_app.py` (cache `.translate-cache.json`, chạy lại thì bỏ qua chuỗi đã dịch) |
 | Smoke check | `infra/scripts/smoke_web_app_ui.py` |
 
