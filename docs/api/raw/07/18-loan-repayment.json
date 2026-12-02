@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "body": {
+    "officeId": 1,
+    "clientId": 3,
+    "loanId": 3,
+    "resourceId": 9,
+    "changes": {
+      "transactionDate": "02 December 2026",
+      "transactionAmount": "500.0",
+      "locale": "en",
+      "dateFormat": "dd MMMM yyyy",
+      "paymentTypeId": 1
+    }
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/loans/3/transactions?command=repayment"
+}

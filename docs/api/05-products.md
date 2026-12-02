@@ -89,28 +89,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loanproducts"
     "minimumGap": 0,
     "maximumGap": 0,
     "amortizationType": {
-      "id": 1,
-      "code": "amortizationType.equal.installments",
-      "value": "Equal installments"
-    },
-    "interestType": {
-      "id": 0,
-      "code": "interestType.declining.balance",
-      "value": "Declining Balance"
-    },
-    "interestCalculationPeriodType": {
-      "id": 1,
-      "code": "interestCalculationPeriodType.same.as.repayment.period",
-      "value": "Same as repayment period"
-    },
-    "allowPartialPeriodInterestCalculation": false,
-    "transactionProcessingStrategyCode": "mifos-standard-strategy",
-    "transactionProcessingStrategyName": "Penalties, Fees, Interest, Principal order",
-    "daysInMonthType": {
-      "id": 30,
-      "code": "DaysInMonthType.days360",
-*Còn 770 dòng — đọc đầy đủ ở `docs/api/raw/05/03-loan-products-list.json`.*
 ```
+
+*Còn 790 dòng — đọc đầy đủ ở `docs/api/raw/05/03-loan-products-list.json`.*
 
 ## 4. `GET /v1/savingsproducts`
 
@@ -159,28 +140,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsproducts"
     "allowOverdraft": false,
     "overdraftLimit": 0.0,
     "minRequiredBalance": 0.0,
-    "enforceMinRequiredBalance": false,
-    "maxAllowedLienLimit": 0.0,
-    "lienAllowed": false,
-    "nominalAnnualInterestRateOverdraft": 0.0,
-    "minOverdraftForInterestCalculation": 0.0,
-    "withHoldTax": false,
-    "accountingRule": {
-      "id": 2,
-      "code": "accountingRuleType.cash",
-      "value": "CASH BASED"
-    },
-    "isDormancyTrackingActive": false
-  },
-  {
-    "id": 1,
-    "name": "Lab Savings 05612",
-    "shortName": "SV41",
-    "description": "Lesson 03 lab",
-    "currency": {
-      "code": "USD",
-*Còn 46 dòng — đọc đầy đủ ở `docs/api/raw/05/04-savings-products-list.json`.*
 ```
+
+*Còn 66 dòng — đọc đầy đủ ở `docs/api/raw/05/04-savings-products-list.json`.*
 
 ## 5. Template — schema để dựng form
 
@@ -229,28 +191,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsproducts/template"
     "code": "accountingRuleType.none",
     "value": "NONE"
   },
-  "currencyOptions": [
-    {
-      "code": "USD",
-      "name": "US Dollar",
-      "decimalPlaces": 2,
-      "displaySymbol": "$",
-      "nameCode": "currency.USD",
-      "displayLabel": "US Dollar ($)"
-    }
-  ],
-  "interestCompoundingPeriodTypeOptions": [
-    {
-      "id": 1,
-      "code": "savings.interest.period.savingsCompoundingInterestPeriodType.daily",
-      "value": "Daily"
-    },
-    {
-      "id": 4,
-      "code": "savings.interest.period.savingsCompoundingInterestPeriodType.monthly",
-      "value": "Monthly"
-*Còn 280 dòng — đọc đầy đủ ở `docs/api/raw/05/05-savings-product-template.json`.*
 ```
+
+*Còn 300 dòng — đọc đầy đủ ở `docs/api/raw/05/05-savings-product-template.json`.*
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" "$API/loanproducts/template"
@@ -297,28 +240,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loanproducts/template"
     "code": "interestCalculationPeriodType.same.as.repayment.period",
     "value": "Same as repayment period"
   },
-  "daysInMonthType": {
-    "id": 1,
-    "code": "DaysInMonthType.actual",
-    "value": "Actual"
-  },
-  "daysInYearType": {
-    "id": 1,
-    "code": "DaysInYearType.actual",
-    "value": "Actual"
-  },
-  "isInterestRecalculationEnabled": false,
-  "interestRecalculationData": {
-    "interestRecalculationCompoundingType": {
-      "id": 0,
-      "code": "interestRecalculationCompoundingMethod.none",
-      "value": "None"
-    },
-    "rescheduleStrategyType": {
-      "id": 3,
-      "code": "loanRescheduleStrategyMethod.reduce.emi.amount",
-*Còn 889 dòng — đọc đầy đủ ở `docs/api/raw/05/06-loan-product-template.json`.*
 ```
+
+*Còn 909 dòng — đọc đầy đủ ở `docs/api/raw/05/06-loan-product-template.json`.*
 
 Template là nguồn của mọi dropdown trong form tạo product: `currencyOptions`, `accountingRuleOptions`, `amortizationTypeOptions`, `interestTypeOptions`, `repaymentFrequencyTypeOptions`, và `accountingMappingOptions` (danh sách GL account được phép map theo từng loại).
 
@@ -354,6 +278,14 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 
 > Bẫy đã gặp: `savingsReferenceAccountId ... expected account type was one among ASSET`. Nhầm loại GL giữa `reference` (ASSET) và `control` (LIABILITY) là lỗi phổ biến nhất khi tạo product.
 
+**Response thật.** ```json
+{
+  "resourceId": 3
+}
+```
+
+> `shortName` **tối đa 4 ký tự** và unique toàn hệ thống — gửi 5 ký tự là `400 validation.msg.savingsproduct.shortName.exceeds.max.length`.
+
 ## 7. Tạo loan product
 
 ```bash
@@ -383,6 +315,12 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 | `daysInYearType` / `daysInMonthType` | cách quy đổi lãi theo ngày |
 
 `mifos-standard-strategy` là lý do một khoản trả 500 trên dư nợ 5.000 làm gốc giảm **403,94** chứ không phải 500 — 96,06 đi vào lãi trước.
+
+**Response thật.** ```json
+{
+  "resourceId": 3
+}
+```
 
 ## 8. Charges — phí
 
@@ -431,15 +369,11 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/charges"
       "code": "chargepaymentmode.regular",
       "value": "Regular"
     },
-    "amortizationPeriodType": {
-      "id": "NONE",
-      "code": "chargeAmortizationPeriodType.none",
-      "value": "None"
-    },
-    "overdueInstallmentCharge": false
-  }
-]
 ```
+
+*Còn 8 dòng — đọc đầy đủ ở `docs/api/raw/05/01-charges-list.json`.*
+
+*Còn 8 dòng — đọc đầy đủ ở `docs/api/raw/05/01-charges-list.json`.*
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
@@ -490,7 +424,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/interestratecharts"
 
 **Response thật (bảng lãi).** ```json
 {
-  "timestamp": "2026-12-02T10:14:01.253Z",
+  "timestamp": "2026-12-02T13:04:23.071Z",
   "status": 500,
   "error": "Internal Server Error",
   "path": "/fineract-provider/api/v1/interestratecharts"

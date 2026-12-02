@@ -324,6 +324,7 @@ def main():
         devtools.call("Runtime.enable")
         devtools.call("Emulation.setDeviceMetricsOverride", {**VIEWPORT, "deviceScaleFactor": 1, "mobile": False})
         login(devtools)
+        failures = []
         for entry in plan:
             if entry.get("url"):
                 devtools.call("Page.navigate", {"url": entry["url"]})
@@ -333,6 +334,7 @@ def main():
             if entry.get("waitFor"):
                 if not wait_selector(devtools, entry["waitFor"]):
                     print(f"FAIL  {entry['out']}: selector {entry['waitFor']!r} never appeared")
+                    failures.append(entry["out"])
                     continue
             else:
                 devtools.evaluate(WAIT_JS % 8000)
@@ -341,12 +343,14 @@ def main():
                 result = devtools.evaluate(CLICK_JS % json.dumps(entry["click"]))
                 if result != "clicked":
                     print(f"FAIL  {entry['out']}: could not click {entry['click']!r}")
+                    failures.append(entry["out"])
                     continue
                 time.sleep(entry.get("settle", 1.5))
             if entry.get("expect"):
                 verdict = devtools.evaluate(f"Boolean({entry['expect']})")
                 if not verdict:
                     print(f"FAIL  {entry['out']}: expectation failed — {entry['expect']}")
+                    failures.append(entry["out"])
                     continue
             shot = devtools.call("Page.captureScreenshot", {
                 "format": "webp", "quality": 82,
@@ -358,6 +362,9 @@ def main():
     finally:
         devtools.close()
         process.kill()
+    if failures:
+        print(f"\n{len(failures)} image(s) not produced: {', '.join(failures)}")
+        return 1
     return 0
 
 

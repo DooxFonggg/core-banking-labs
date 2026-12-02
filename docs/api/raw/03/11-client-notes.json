@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "body": {
+    "entityId": 5,
+    "officeId": 1,
+    "resourceId": 5
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/clients/8/notes"
+}

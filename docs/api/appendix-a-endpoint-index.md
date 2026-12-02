@@ -41,8 +41,7 @@
 | 17 | `POST` | `/v1/twofactor` | Two Factor | — | 01 | `T2` | ok |
 | 18 | `POST` | `/v1/twofactor/invalidate` | Two Factor | — | 01 | `T2` | ok |
 | 19 | `POST` | `/v1/twofactor/validate` | Two Factor | — | 01 | `T2` | ok |
-| 20 | `GET` | `/v1/userdetails` | Fetch authenticated user details | Fetch authenticated user details
- | 01 | `T1` | ok |
+| 20 | `GET` | `/v1/userdetails` | Fetch authenticated user details | Fetch authenticated user details | 01 | `T1` | ok |
 | 21 | `GET` | `/v1/users` | Users | Retrieve list of users | 01 | `T1` | ok |
 | 22 | `POST` | `/v1/users` | Users | Create a User | 01 | `T1` | ok |
 | 23 | `GET` | `/v1/users/downloadtemplate` | Users | Download users template | 01 | `T3-bulk` | ok |
@@ -609,8 +608,7 @@
 | 584 | `POST` | `/v1/financialactivityaccounts` | Mapping Financial Activities to Accounts | Create a new Financial Activity to Accounts Mapping | 08 | `T2` | ok |
 | 585 | `GET` | `/v1/financialactivityaccounts/template` | Mapping Financial Activities to Accounts | — | 08 | `T2-template` | ok |
 | 586 | `DELETE` | `/v1/financialactivityaccounts/{mappingId}` | Mapping Financial Activities to Accounts | Delete a Financial Activity to Account Mapping | 08 | `T2` | ok |
-| 587 | `GET` | `/v1/financialactivityaccounts/{mappingId}` | Mapping Financial Activities to Accounts | Retrieve a Financial Activity to Account Mapping
- | 08 | `T2` | ok |
+| 587 | `GET` | `/v1/financialactivityaccounts/{mappingId}` | Mapping Financial Activities to Accounts | Retrieve a Financial Activity to Account Mapping | 08 | `T2` | ok |
 | 588 | `PUT` | `/v1/financialactivityaccounts/{mappingId}` | Mapping Financial Activities to Accounts | Update a Financial Activity to Account Mapping | 08 | `T2` | ok |
 | 589 | `GET` | `/v1/glaccounts` | General Ledger Account | List General Ledger Account | 08 | `T1` | ok |
 | 590 | `POST` | `/v1/glaccounts` | General Ledger Account | Create a General Ledger Account | 08 | `T1` | ok |
@@ -743,17 +741,15 @@
 | 717 | `GET` | `/v1/reportmailingjobs/template` | Report Mailing Jobs | Retrieve Report Mailing Job Details Template | 09 | `T2-template` | ok |
 | 718 | `DELETE` | `/v1/reportmailingjobs/{entityId}` | Report Mailing Jobs | Delete a Report Mailing Job | 09 | `T2` | ok |
 | 719 | `GET` | `/v1/reportmailingjobs/{entityId}` | Report Mailing Jobs | Retrieve a Report Mailing Job | 09 | `T2` | ok |
-| 720 | `PUT` | `/v1/reportmailingjobs/{entityId}` | Report Mailing Jobs | Update a Report Mailing Job
- | 09 | `T2` | ok |
+| 720 | `PUT` | `/v1/reportmailingjobs/{entityId}` | Report Mailing Jobs | Update a Report Mailing Job | 09 | `T2` | ok |
 | 721 | `GET` | `/v1/reports` | Reports | List Reports | 09 | `T1` | ok |
 | 722 | `POST` | `/v1/reports` | Reports | Create a Report | 09 | `T2` | ok |
 | 723 | `GET` | `/v1/reports/template` | Reports | Retrieve Report Template | 09 | `T2-template` | ok |
 | 724 | `DELETE` | `/v1/reports/{id}` | Reports | Delete a Report | 09 | `T2` | ok |
-| 725 | `GET` | `/v1/reports/{id}` | Reports | Retrieve a Report
- | 09 | `T2` | ok |
+| 725 | `GET` | `/v1/reports/{id}` | Reports | Retrieve a Report | 09 | `T2` | ok |
 | 726 | `PUT` | `/v1/reports/{id}` | Reports | Update a Report | 09 | `T2` | ok |
-| 727 | `GET` | `/v1/runreports/availableExports/{reportName}` | Run Reports | Return all available export types for the specific report | 09 | `T2` | cần cấu hình |
-| 728 | `GET` | `/v1/runreports/{reportName}` | Run Reports | Run a predefined report | 09 | `T1` | cần cấu hình |
+| 727 | `GET` | `/v1/runreports/availableExports/{reportName}` | Run Reports | Return all available export types for the specific report | 09 | `T2` | ok |
+| 728 | `GET` | `/v1/runreports/{reportName}` | Run Reports | Run a predefined report | 09 | `T1` | ok |
 | 729 | `GET` | `/v1/sms` | SMS | List all SMS messages | 09 | `T1` | cần cấu hình |
 | 730 | `POST` | `/v1/sms` | SMS | Create a SMS message | 09 | `T2` | cần cấu hình |
 | 731 | `GET` | `/v1/sms/{campaignId}/messageByStatus` | SMS | Retrieve SMS messages by status | 09 | `T2` | cần cấu hình |
@@ -957,7 +953,7 @@
 | 929 | `POST` | `/v1/working-capital-loans/{loanId}/breach-actions` | Working Capital Loan Breach Actions | Create Breach Action | 10 | `T2` | ok |
 | 930 | `GET` | `/v1/working-capital-loans/{loanId}/breach-schedule` | Working Capital Loan Breach Schedule | Retrieve Breach Schedule | 10 | `T2` | ok |
 | 931 | `GET` | `/v1/working-capital-loans/{loanId}/charges` | Working Capital Loan Charges | List Loan Charges | 10 | `T2` | ok |
-| 932 | `POST` | `/v1/working-capital-loans/{loanId}/charges` | Working Capital Loan Charges | Create a Loan Charge  | 10 | `T2` | ok |
+| 932 | `POST` | `/v1/working-capital-loans/{loanId}/charges` | Working Capital Loan Charges | Create a Loan Charge | 10 | `T2` | ok |
 | 933 | `GET` | `/v1/working-capital-loans/{loanId}/charges/external-id/{loanChargeExternalId}` | Working Capital Loan Charges | Retrieve a Loan Charge | 10 | `T3-mirror` | ok |
 | 934 | `POST` | `/v1/working-capital-loans/{loanId}/charges/external-id/{loanChargeExternalId}` | Working Capital Loan Charges | Adjust or Waive a Working Capital Loan Charge by Charge External Id | 10 | `T3-mirror` | ok |
 | 935 | `GET` | `/v1/working-capital-loans/{loanId}/charges/template` | Working Capital Loan Charges | Retrieve Working Capital Loan Charges Template | 10 | `T2-template` | ok |

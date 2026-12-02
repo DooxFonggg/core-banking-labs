@@ -37,21 +37,24 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/offices"
 
 ### Vì sao thiếu tenant header là 400, không phải 401
 
-Request đi qua `TenantAwareFilter` **trước** lớp xác thực. Không có tenant thì filter không biết nối database nào, nên nó từ chối ngay — mã lỗi là `400`, và thông điệp nói về tenant chứ không nói về mật khẩu.
+Request đi qua `TenantAwareFilter` **trước** lớp xác thực. Không có tenant thì filter không biết nối database nào, nên nó từ chối ngay — mã lỗi là `400`.
 
 ```bash
 curl -k -s -u mifos:password "$API/clients"
 ```
 
-```json
+**Response thật.** ```json
 {
-  "developerMessage": "The tenant identifier must be provided in the request header 'Fineract-Platform-TenantId'",
-  "httpStatusCode": "400",
-  "defaultUserMessage": "The tenant identifier must be provided in the request header 'Fineract-Platform-TenantId'"
+  "timestamp": "2026-12-02T13:52:17.566Z",
+  "status": 400,
+  "error": "Bad Request",
+  "path": "/fineract-provider/api/v1/clients"
 }
 ```
 
-> Đây là lý do một "health check" chỉ gọi `/actuator/health` không chứng minh được API dùng được: actuator nằm ngoài tenant resolver. `core-test.sh` gọi `GET /offices` **kèm** tenant header đúng vì vậy.
+Bản này trả envelope **mặc định của Spring**, không phải envelope Fineract: không có `developerMessage`, không câu nào nhắc tới tenant. Đó là điểm quan trọng — bạn không đọc được nguyên nhân từ body, chỉ đọc được `400` và phải biết rằng mọi `400` **trước** khi có tenant đều là lỗi header.
+
+> Đây cũng là lý do một "health check" chỉ gọi `/actuator/health` không chứng minh được API dùng được: actuator nằm ngoài tenant resolver. `core-test.sh` gọi `GET /offices` **kèm** tenant header đúng vì vậy.
 
 ### Vì sao 401 chỉ xuất hiện sau khi đã có tenant
 
@@ -92,9 +95,11 @@ Lỗi trả về nói rõ nó đang so với định dạng nào:
   "userMessageGlobalisationCode": "validation.msg.validation.errors.exist",
   "errors": [
     {
-      "developerMessage": "The parameter `fromDate` is invalid based on the dateFormat: `dd MMMM uuuu` and locale: `en` provided:",
-      "userMessageGlobalisationCode": "validation.msg.invalid.dateFormat.format",
-      "parameterName": "fromDate"
+      "developerMessage": "The parameter `locale` has an invalid language value en-US .",
+      "defaultUserMessage": "locale",
+      "userMessageGlobalisationCode": "validation.msg.invalid.locale.format",
+      "parameterName": "en-US",
+      "args": []
     }
   ]
 }

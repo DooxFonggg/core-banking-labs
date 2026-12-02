@@ -40,17 +40,22 @@ Mỗi bước dưới đây ghi rõ: **API → UI → sổ cái**.
 
 ## 2. Id trong chương này
 
-Các `curl` dưới đây dùng id của **một lần chạy thật**, ghi trong [`raw/seed.json`](raw/seed.json):
+Các `curl` dưới đây dùng biến, không dùng số viết cứng — id đổi sau mỗi `core-reset`:
 
-| | id |
-| :--- | ---: |
-| khách A (mở tiết kiệm) | `3` |
-| khách B (vay) | `4` |
-| tài khoản tiết kiệm | `2` |
-| khoản vay | `2` |
-| sản phẩm tiết kiệm / vay | `1` / `2` |
+```bash
+CLIENT_A=3    # khách mở tiết kiệm
+CLIENT_B=4    # khách vay
+SAVINGS=2     # tài khoản tiết kiệm của CLIENT_A
+LOAN=2        # khoản vay của CLIENT_B
+```
 
-Id của bạn sẽ khác sau mỗi `core-reset`. Đọc `raw/seed.json` (hoặc chạy `python3 docs/api/tools/write_seed.py`) để lấy đúng bộ id trước khi dán lệnh.
+Đó là id của lần chạy đã sinh ra số liệu ở §14, ghi trong [`raw/seed.json`](raw/seed.json). Lấy bộ id của bạn:
+
+```bash
+python3 docs/api/tools/write_seed.py
+```
+
+> Chạy lại §5–§9 trên một stack đang chạy sẽ `400` vì tài khoản đã `Active` / khoản vay đã giải ngân — những command đó là **thứ đã tạo ra** trạng thái hiện tại, không phải thao tác lặp lại được. Muốn đi lại từ đầu: `core-reset` → `core-flow` → đọc `seed.json` mới.
 
 ## 3. 08:00 — mở sổ
 
@@ -89,16 +94,16 @@ UI: **Khách hàng → Tạo khách hàng** (`#/clients/create`).
 ```bash
 # submit
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"clientId":3,"productId":1,"locale":"en","dateFormat":"dd MMMM yyyy",
+  -d '{"clientId":$CLIENT_A,"productId":1,"locale":"en","dateFormat":"dd MMMM yyyy",
        "submittedOnDate":"01 December 2026"}' "$API/savingsaccounts"
 # approve
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"approvedOnDate":"01 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/savingsaccounts/3?command=approve"
+  "$API/savingsaccounts/$SAVINGS?command=approve"
 # activate
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"activatedOnDate":"01 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/savingsaccounts/3?command=activate"
+  "$API/savingsaccounts/$SAVINGS?command=activate"
 ```
 
 UI: khách hàng → tab **Savings** → **Create**.
@@ -111,7 +116,7 @@ Sổ cái: **không**. Mở tài khoản chưa có tiền.
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"transactionDate":"01 December 2026","transactionAmount":1000.00,
        "paymentTypeId":1,"locale":"en","dateFormat":"dd MMMM yyyy"}' \
-  "$API/savingsaccounts/3/transactions?command=deposit"
+  "$API/savingsaccounts/$SAVINGS/transactions?command=deposit"
 ```
 
 UI: trang tài khoản → **Nạp tiền**.
@@ -139,7 +144,7 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"approvedOnDate":"01 December 2026","approvedLoanAmount":5000.00,
        "dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/loans/3?command=approve"
+  "$API/loans/$LOAN?command=approve"
 ```
 
 UI: **Khoản vay → Tạo khoản vay**, rồi nút **Approve**.
@@ -158,7 +163,7 @@ UI: **Khoản vay → Tạo khoản vay**, rồi nút **Approve**.
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"actualDisbursementDate":"01 December 2026","transactionAmount":5000.00,
        "paymentTypeId":1,"dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/loans/3?command=disburse"
+  "$API/loans/$LOAN?command=disburse"
 ```
 
 UI: nút **Disburse** trên trang khoản vay.
@@ -182,7 +187,7 @@ UI: nút **Disburse** trên trang khoản vay.
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"transactionDate":"01 December 2026","transactionAmount":500.00,
        "paymentTypeId":1,"dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/loans/3/transactions?command=repayment"
+  "$API/loans/$LOAN/transactions?command=repayment"
 ```
 
 UI: tab **Transactions** → **Make Repayment**.
@@ -218,10 +223,11 @@ UI: **Tổ chức → Quỹ** (`#/organization/tellers`).
 
 ```bash
 # chạy các job chính
+# shortName là khoá ổn định; jobId đổi sau mỗi core-reset
 curl -k -s -u mifos:password -H "$TENANT" -X POST -H "Content-Type: application/json" \
-  -d '{}' "$API/jobs/1?command=executeJob"   # Post Interest
+  -d '{}' "$API/jobs/short-name/SA_PINT?command=executeJob"   # Post Interest
 curl -k -s -u mifos:password -H "$TENANT" -X POST -H "Content-Type: application/json" \
-  -d '{}' "$API/jobs/2?command=executeJob"   # Update NPA
+  -d '{}' "$API/jobs/short-name/LA_UNPA?command=executeJob"   # Update NPA
 ```
 
 UI: **Quản trị viên → Công việc theo lịch**.
@@ -270,7 +276,7 @@ Hai con số phải bằng nhau **luôn luôn**, không chỉ cuối ngày. Nế
 | 10:30 | giải ngân | `?command=disburse` | 2 dòng |
 | 14:00 | trả 500 | `?command=repayment` | 3 dòng |
 | 16:00 | kiểm quỹ | `GET …/summaryandtransactions` | 2 dòng khi `settle` *(suy ra)* |
-| 17:00 | COB | `POST /jobs/{id}?command=executeJob` | 2 dòng/job *(suy ra)* |
+| 17:00 | COB | `POST /jobs/short-name/{shortName}?command=executeJob` | 2 dòng/job *(suy ra)* |
 | 17:30 | đối chiếu | `GET /journalentries` | Dr = Cr |
 
 ## 14. Số dư từng GL sau ngày hôm đó

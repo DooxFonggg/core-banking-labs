@@ -41,7 +41,7 @@ Không phải 971 operation đều đáng viết dài. Mỗi dòng trong [phụ 
 | `T3-bulk` | 36 | `uploadtemplate` / `downloadtemplate` — Excel |
 | `T3-internal` | 23 | `/v1/internal/*` — máy móc nội bộ |
 
-51 operation cần provider ngoài (SMS, hook, credit bureau, interop, OIDC) không chạy được trên lab; phụ lục A đánh dấu cột `Lab` là `cần cấu hình` và mục của chúng ghi lại lỗi thật kèm điều kiện thiếu.
+49 operation cần provider ngoài (SMS, hook, interop, OIDC) không chạy được trên lab; phụ lục A đánh dấu cột `Lab` là `cần cấu hình` và mục của chúng ghi lại lỗi thật kèm điều kiện thiếu. Con số này đọc từ `gen_index.py --json`, không viết tay.
 
 ## Chạy lại tài liệu
 
@@ -52,7 +52,7 @@ bash infra/scripts/core-down.sh -v      # volume rỗng
 bash infra/scripts/core-up.sh           # Liquibase dựng 284 bảng, 10–25 phút
 bash infra/scripts/core-flow.sh         # seed dữ liệu nghiệp vụ
 
-python3 docs/api/tools/fetch_spec.sh    # tải fineract.json + ảnh Swagger
+bash docs/api/tools/fetch_spec.sh       # tải fineract.json từ stack
 python3 docs/api/tools/gen_index.py      # dựng lại phụ lục A
 python3 docs/api/tools/capture.py 08     # ghi response thật của chương 08
 python3 docs/api/tools/shots.py 08       # chụp ảnh UI của chương 08
@@ -61,10 +61,11 @@ python3 docs/api/tools/check_docs.py     # link/ảnh chết
 
 | Script | Việc |
 | :--- | :--- |
-| `tools/fetch_spec.sh` | tải OpenAPI + ảnh Swagger vào `raw/` và `images/swagger/` |
+| `tools/fetch_spec.sh` | tải `fineract.json` vào `raw/` (ảnh Swagger do `shots.py 00` chụp) |
 | `tools/gen_index.py` | sinh [phụ lục A](appendix-a-endpoint-index.md); `--check` là cổng kiểm |
 | `tools/capture.py` | chạy `scenarios/<chương>.json`, ghi `raw/<chương>/*.json` |
 | `tools/shots.py` | lái Chrome qua CDP, ghi `images/ui/*.webp` |
+| `tools/fill.py` | dán response đã chụp vào chương; `--refresh` đồng bộ lại khối response |
 | `tools/check_docs.py` | fail nếu có link hoặc `<img>` trỏ tới file không tồn tại |
 | `tools/tiers.json` | nguồn sự thật: tag nào thuộc chương nào, op nào là `T1` |
 

@@ -1,7 +1,0 @@
-{
-  "status": 200,
-  "body": {
-    "resourceId": 51
-  },
-  "url": "https://localhost:8444/fineract-provider/api/v1/codes"
-}

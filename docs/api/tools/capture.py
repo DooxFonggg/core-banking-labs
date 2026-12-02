@@ -184,12 +184,25 @@ def main():
     if args.prune:
         return 0
 
-    if args.verify:
-        scenario = [e for e in scenario if e.get("verify")]
-
     failures = 0
-    for index, entry in enumerate(scenario, 1):
+    # Verify is a gate, not a capture: it must not touch raw/, and it must not
+    # renumber entries (filtering before enumerate() wrote wrong indices).
+    checked = [(index, entry) for index, entry in enumerate(scenario, 1) if entry.get("verify")]
+    for index, entry in (checked if args.verify else enumerate(scenario, 1)):
         target = out_dir / f"{index:02d}-{entry['name']}.json"
+        if args.verify:
+            resolved = substitute(entry, values, run)
+            status, body = call(resolved["method"], resolved["path"], resolved.get("body"))
+            expected = entry.get("expect", 200)
+            ok = status == expected
+            print(f"{'ok  ' if ok else 'FAIL'}  {entry['method']:6} {entry['path']} -> {status}")
+            if not ok:
+                failures += 1
+            for key in entry.get("keys", []):
+                if not isinstance(body, dict) or key not in body:
+                    print(f"      missing key {key!r}")
+                    failures += 1
+            continue
         if entry.get("once") and target.exists() and not args.force:
             print(f"skip  {entry['name']} (already captured)")
             continue
@@ -211,14 +224,7 @@ def main():
         expected = entry.get("expect", 200)
         ok = status == expected
         print(f"{'ok  ' if ok else 'FAIL'}  {resolved['method']:6} {resolved['path']} -> {status}")
-        if args.verify:
-            if not ok:
-                failures += 1
-            for key in entry.get("keys", []):
-                if not isinstance(body, dict) or key not in body:
-                    print(f"      missing key {key!r}")
-                    failures += 1
-    print(f"\n{len(scenario)} entries, {failures} failure(s)")
+    print(f"\n{len(checked) if args.verify else len(scenario)} entries, {failures} failure(s)")
     return 1 if failures else 0
 
 

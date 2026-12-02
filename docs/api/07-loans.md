@@ -101,33 +101,14 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans?limit=5"
         "displaySymbol": "$",
         "nameCode": "currency.USD",
         "displayLabel": "US Dollar ($)"
-      },
-      "principal": 5000.0,
-      "approvedPrincipal": 5000.0,
-      "proposedPrincipal": 5000.0,
-      "netDisbursalAmount": 5000.0,
-      "termFrequency": 12,
-      "termPeriodFrequencyType": {
-        "id": 2,
-        "code": "termFrequency.periodFrequencyType.months",
-        "value": "Months"
-      },
-      "numberOfRepayments": 12,
-      "repaymentEvery": 1,
-      "repaymentFrequencyType": {
-        "id": 2,
-        "code": "repaymentFrequency.periodFrequencyType.months",
-        "value": "Months"
-      },
-      "interestRatePerPeriod": 1.0,
-      "interestRateFrequencyType": {
-*Còn 433 dòng — đọc đầy đủ ở `docs/api/raw/07/01-loans-list.json`.*
 ```
+
+*Còn 453 dòng — đọc đầy đủ ở `docs/api/raw/07/01-loans-list.json`.*
 
 ## 4. `GET /v1/loans/{loanId}` — lịch trả nợ
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7"
+curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2"
 ```
 
 **Response thật.** ```json
@@ -171,28 +152,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7"
   },
   "principal": 5000.0,
   "approvedPrincipal": 5000.0,
-  "proposedPrincipal": 5000.0,
-  "netDisbursalAmount": 5000.0,
-  "termFrequency": 12,
-  "termPeriodFrequencyType": {
-    "id": 2,
-    "code": "termFrequency.periodFrequencyType.months",
-    "value": "Months"
-  },
-  "numberOfRepayments": 12,
-  "actualNoTerm": 12,
-  "repaymentEvery": 1,
-  "repaymentFrequencyType": {
-    "id": 2,
-    "code": "repaymentFrequency.periodFrequencyType.months",
-    "value": "Months"
-  },
-  "interestRatePerPeriod": 1.0,
-  "interestRateFrequencyType": {
-    "id": 2,
-    "code": "interestRateFrequency.periodFrequencyType.months",
-*Còn 295 dòng — đọc đầy đủ ở `docs/api/raw/07/02-loan-read.json`.*
 ```
+
+*Còn 315 dòng — đọc đầy đủ ở `docs/api/raw/07/02-loan-read.json`.*
 
 | Field | Nghĩa |
 | :--- | :--- |
@@ -208,12 +170,12 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7"
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"clientId":40,"productId":9,"principal":5000.00,
+  -d '{"clientId":3,"productId":2,"principal":5000.00,
        "loanTermFrequency":12,"loanTermFrequencyType":2,"numberOfRepayments":12,
        "repaymentEvery":1,"repaymentFrequencyType":2,"interestRatePerPeriod":1,
        "amortizationType":1,"interestType":0,"interestCalculationPeriodType":1,
        "transactionProcessingStrategyCode":"mifos-standard-strategy",
-       "expectedDisbursementDate":"01 December 2026","submittedOnDate":"01 December 2026",
+       "expectedDisbursementDate":"02 December 2026","submittedOnDate":"02 December 2026",
        "loanType":"individual","locale":"en","dateFormat":"dd MMMM yyyy"}' \
   "$API/loans"
 ```
@@ -235,14 +197,14 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"approvedOnDate":"01 December 2026","approvedLoanAmount":5000.00,
+  -d '{"approvedOnDate":"02 December 2026","approvedLoanAmount":5000.00,
        "dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/loans/7?command=approve"
+  "$API/loans/3?command=approve"
 
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"actualDisbursementDate":"01 December 2026","transactionAmount":5000.00,
+  -d '{"actualDisbursementDate":"02 December 2026","transactionAmount":5000.00,
        "paymentTypeId":1,"dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/loans/7?command=disburse"
+  "$API/loans/3?command=disburse"
 ```
 
 > Bẫy đã gặp: field là `actualDisbursementDate`, không phải `disbursementDate`. Gửi sai tên trả `400 disbursementDate is not supported`.
@@ -257,73 +219,25 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"transactionDate":"01 December 2026","transactionAmount":500.00,
+  -d '{"transactionDate":"02 December 2026","transactionAmount":500.00,
        "paymentTypeId":1,"dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/loans/7/transactions?command=repayment"
+  "$API/loans/3/transactions?command=repayment"
 ```
 
 **Response thật.** ```json
 {
-  "content": [
-    {
-      "id": 4,
-      "loanId": 2,
-      "externalLoanId": null,
-      "officeId": 1,
-      "officeName": "Head Office",
-      "type": {
-        "id": 1,
-        "code": "loanTransactionType.disbursement",
-        "value": "Disbursement",
-        "disbursement": true,
-        "repaymentAtDisbursement": false,
-        "repayment": false,
-        "merchantIssuedRefund": false,
-        "payoutRefund": false,
-        "goodwillCredit": false,
-        "interestPaymentWaiver": false,
-        "chargeRefund": false,
-        "contra": false,
-        "waiveInterest": false,
-        "waiveCharges": false,
-        "accrual": false,
-        "writeOff": false,
-        "recoveryRepayment": false,
-        "initiateTransfer": false,
-        "approveTransfer": false,
-        "withdrawTransfer": false,
-        "rejectTransfer": false,
-        "chargePayment": false,
-        "refund": false,
-        "refundForActiveLoans": false,
-        "creditBalanceRefund": false,
-        "chargeAdjustment": false,
-        "chargeback": false,
-        "chargeoff": false,
-        "downPayment": false,
-        "reAge": false,
-        "reAmortize": false,
-        "accrualActivity": false,
-        "interestRefund": false,
-        "feeRefund": false,
-        "accrualAdjustment": false,
-        "capitalizedIncome": false,
-        "capitalizedIncomeAmortization": false,
-        "capitalizedIncomeAdjustment": false,
-        "capitalizedIncomeAmortizationAdjustment": false,
-        "contractTermination": false,
-        "loanWithdrawal": false,
-        "buyDownFee": false,
-        "buyDownFeeAdjustment": false,
-        "buyDownFeeAmortization": false,
-        "buyDownFeeAmortizationAdjustment": false,
-        "deferredCharge": false,
-        "deferredChargeAmortization": false,
-        "deferredChargeAmortizationAdjustment": false,
-        "repaymentType": false
-      },
-      "date": "2026-12-02",
-*Còn 212 dòng — đọc đầy đủ ở `docs/api/raw/07/03-loan-transactions.json`.*
+  "officeId": 1,
+  "clientId": 3,
+  "loanId": 3,
+  "resourceId": 9,
+  "changes": {
+    "transactionDate": "02 December 2026",
+    "transactionAmount": "500.0",
+    "locale": "en",
+    "dateFormat": "dd MMMM yyyy",
+    "paymentTypeId": 1
+  }
+}
 ```
 
 **Phân bổ 500 đồng:**
@@ -355,7 +269,7 @@ flowchart LR
 ## 9. Đọc lịch trả nợ và giao dịch
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7/transactions"
+curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/transactions"
 ```
 
 **Response thật.** ```json
@@ -399,34 +313,15 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7/transactions"
         "downPayment": false,
         "reAge": false,
         "reAmortize": false,
-        "accrualActivity": false,
-        "interestRefund": false,
-        "feeRefund": false,
-        "accrualAdjustment": false,
-        "capitalizedIncome": false,
-        "capitalizedIncomeAmortization": false,
-        "capitalizedIncomeAdjustment": false,
-        "capitalizedIncomeAmortizationAdjustment": false,
-        "contractTermination": false,
-        "loanWithdrawal": false,
-        "buyDownFee": false,
-        "buyDownFeeAdjustment": false,
-        "buyDownFeeAmortization": false,
-        "buyDownFeeAmortizationAdjustment": false,
-        "deferredCharge": false,
-        "deferredChargeAmortization": false,
-        "deferredChargeAmortizationAdjustment": false,
-        "repaymentType": false
-      },
-      "date": "2026-12-02",
-*Còn 212 dòng — đọc đầy đủ ở `docs/api/raw/07/03-loan-transactions.json`.*
 ```
+
+*Còn 232 dòng — đọc đầy đủ ở `docs/api/raw/07/03-loan-transactions.json`.*
 
 Template giao dịch (dropdown payment type, ngày hợp lệ):
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" \
-  "$API/loans/template?clientId=40&productId=9&templateType=individual"
+  "$API/loans/template?clientId=4&productId=2&templateType=individual"
 ```
 
 **Response thật.** ```json
@@ -470,33 +365,14 @@ curl -k -s -u mifos:password -H "$TENANT" \
     "code": "interestRateFrequency.periodFrequencyType.months",
     "value": "Per month"
   },
-  "annualInterestRate": 12.0,
-  "isFloatingInterestRate": false,
-  "amortizationType": {
-    "id": 1,
-    "code": "amortizationType.equal.installments",
-    "value": "Equal installments"
-  },
-  "interestType": {
-    "id": 0,
-    "code": "interestType.declining.balance",
-    "value": "Declining Balance"
-  },
-  "interestCalculationPeriodType": {
-    "id": 1,
-    "code": "interestCalculationPeriodType.same.as.repayment.period",
-    "value": "Same as repayment period"
-  },
-  "allowPartialPeriodInterestCalculation": false,
-  "transactionProcessingStrategyCode": "mifos-standard-strategy",
-  "disallowExpectedDisbursements": false,
-*Còn 1387 dòng — đọc đầy đủ ở `docs/api/raw/07/04-loan-template.json`.*
 ```
+
+*Còn 1426 dòng — đọc đầy đủ ở `docs/api/raw/07/04-loan-template.json`.*
 
 ## 10. Phí trên khoản vay
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7/charges"
+curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/charges"
 ```
 
 **Response thật.** ```json
@@ -508,8 +384,8 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7/charges"
 ## 11. Bảo lãnh và tài sản bảo đảm
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7/guarantors"
-curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7/collaterals"
+curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/guarantors"
+curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/collaterals"
 ```
 
 **Response thật (guarantor).** ```json
@@ -530,7 +406,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7/collaterals"
 ## 12. Trạng thái nợ và xếp hạng
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7/delinquencytags"
+curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/delinquencytags"
 ```
 
 **Response thật.** ```json
@@ -574,7 +450,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/rescheduleloans"
 | Originators | `GET/POST/DELETE /loans/{id}/originators`, `/loan-originators` | người giới thiệu, phục vụ hoa hồng |
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7/interest-pauses"
+curl -k -s -u mifos:password -H "$TENANT" "$API/loans/2/interest-pauses"
 ```
 
 **Response thật.** ```json
@@ -585,7 +461,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/loans/7/interest-pauses"
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"clientId":40,"loanId":7,"transactionDate":"01 December 2026",
+  -d '{"clientId":3,"loanId":2,"transactionDate":"02 December 2026",
        "dateFormat":"dd MMMM yyyy","locale":"en"}' \
   "$API/payoff-schedule-preview"
 ```
@@ -631,28 +507,9 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
       "totalDue": 443.86,
       "outstandingPrincipalBalance": 3804.65
     },
-    {
-      "installmentNumber": 4,
-      "fromDate": "2027-03-01",
-      "dueDate": "2027-04-01",
-      "principalDue": 406.33,
-      "interestDue": 37.53,
-      "totalDue": 443.86,
-      "outstandingPrincipalBalance": 3398.32
-    },
-    {
-      "installmentNumber": 5,
-      "fromDate": "2027-04-01",
-      "dueDate": "2027-05-01",
-      "principalDue": 410.34,
-      "interestDue": 33.52,
-      "totalDue": 443.86,
-      "outstandingPrincipalBalance": 2987.98
-    },
-    {
-      "installmentNumber": 6,
-*Còn 63 dòng — đọc đầy đủ ở `docs/api/raw/07/12-payoff-preview.json`.*
 ```
+
+*Còn 83 dòng — đọc đầy đủ ở `docs/api/raw/07/12-payoff-preview.json`.*
 
 Endpoint này **không** ghi gì — nó trả số tiền cần để đóng khoản vay hôm nay, gồm gốc còn lại + lãi đến hạn + phí + lãi phạt.
 

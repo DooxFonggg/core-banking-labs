@@ -2,8 +2,8 @@
   "status": 200,
   "body": {
     "officeId": 1,
-    "clientId": 7,
-    "resourceId": 7
+    "clientId": 8,
+    "resourceId": 8
   },
-  "url": "https://localhost:8444/fineract-provider/api/v1/clients/7?command=activate"
+  "url": "https://localhost:8444/fineract-provider/api/v1/clients/8?command=activate"
 }

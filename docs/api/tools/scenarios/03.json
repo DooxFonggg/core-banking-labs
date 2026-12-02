@@ -19,7 +19,7 @@
       "officeId": 1,
       "legalFormId": 1,
       "firstname": "Lab",
-      "lastname": "Docs Customer",
+      "lastname": "Docs Customer $ts",
       "active": false,
       "dateFormat": "dd MMMM yyyy",
       "locale": "en",
@@ -43,7 +43,7 @@
     "path": "/v1/clients/$run.clientId",
     "once": true,
     "body": {
-      "mobileNo": "+84900000001",
+      "mobileNo": "+8490000$ts",
       "dateFormat": "dd MMMM yyyy",
       "locale": "en"
     }
@@ -78,7 +78,7 @@
     "once": true,
     "body": {
       "documentTypeId": 1,
-      "documentKey": "079123456789",
+      "documentKey": "0791234$ts",
       "status": "Active",
       "description": "CCCD",
       "dateFormat": "dd MMMM yyyy",
@@ -86,39 +86,15 @@
     }
   },
   {
-    "name": "address-type-code",
-    "method": "POST",
-    "path": "/v1/codes",
-    "body": {
-      "name": "AddressType"
-    },
-    "once": true,
-    "save": "addressTypeCode"
-  },
-  {
-    "name": "address-type-value",
-    "method": "POST",
-    "path": "/v1/codes/$run.addressTypeCode/codevalues",
-    "body": {
-      "name": "Home",
-      "position": 1,
-      "isActive": true
-    },
-    "once": true,
-    "save": "addressTypeId",
-    "saveField": "subResourceId"
-  },
-  {
     "name": "client-address",
     "method": "POST",
     "path": "/v1/client/$run.clientId/addresses",
     "once": true,
     "body": {
-      "addressTypeId": "$run.addressTypeId",
+      "addressTypeId": 1,
       "street": "12 Nguyen Hue",
       "townVillage": "District 1",
       "city": "Ho Chi Minh",
-      "postalCode": "700000",
       "isActive": true
     },
     "expect": 400

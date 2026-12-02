@@ -2,6 +2,21 @@
   "status": 200,
   "body": [
     {
+      "entityId": 8,
+      "entityAccountNo": "000000008",
+      "entityName": "Lab Docs Customer 19316",
+      "entityType": "CLIENT",
+      "parentId": 1,
+      "parentName": "Head Office",
+      "entityMobileNo": "+849000019316",
+      "entityStatus": {
+        "id": 300,
+        "code": "clientStatusType.active",
+        "value": "Active"
+      },
+      "subEntityType": "depositAccountType.invalid"
+    },
+    {
       "entityId": 7,
       "entityAccountNo": "000000007",
       "entityName": "Lab Docs Customer",

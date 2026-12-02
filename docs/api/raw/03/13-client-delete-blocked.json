@@ -7,17 +7,17 @@
     "userMessageGlobalisationCode": "validation.msg.domain.rule.violation",
     "errors": [
       {
-        "developerMessage": "Client with identifier 7 cannot be deleted as it is not in Pending state.",
-        "defaultUserMessage": "Client with identifier 7 cannot be deleted as it is not in Pending state.",
+        "developerMessage": "Client with identifier 8 cannot be deleted as it is not in Pending state.",
+        "defaultUserMessage": "Client with identifier 8 cannot be deleted as it is not in Pending state.",
         "userMessageGlobalisationCode": "error.msg.clients.cannot.be.deleted",
         "parameterName": "id",
         "args": [
           {
-            "value": 7
+            "value": 8
           }
         ]
       }
     ]
   },
-  "url": "https://localhost:8444/fineract-provider/api/v1/clients/7"
+  "url": "https://localhost:8444/fineract-provider/api/v1/clients/8"
 }

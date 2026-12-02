@@ -1,0 +1,30 @@
+{
+  "status": 200,
+  "body": {
+    "officeId": 1,
+    "clientId": 4,
+    "savingsId": 3,
+    "resourceId": 3,
+    "changes": {
+      "status": {
+        "id": 200,
+        "code": "savingsAccountStatusType.approved",
+        "value": "Approved",
+        "submittedAndPendingApproval": false,
+        "approved": true,
+        "rejected": false,
+        "withdrawnByApplicant": false,
+        "active": false,
+        "closed": false,
+        "prematureClosed": false,
+        "transferInProgress": false,
+        "transferOnHold": false,
+        "matured": false
+      },
+      "locale": "en",
+      "dateFormat": "dd MMMM yyyy",
+      "approvedOnDate": "02 December 2026"
+    }
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/savingsaccounts/3?command=approve"
+}

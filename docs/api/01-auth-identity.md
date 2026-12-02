@@ -90,7 +90,7 @@ Ba field đáng chú ý:
 | Field | Nghĩa |
 | :--- | :--- |
 | `base64EncodedAuthenticationKey` | `base64("mifos:password")` — dùng làm `Authorization: Basic <key>` |
-| `authenticated` | `true`/`false`; sai mật khẩu vẫn trả `200` với `false` |
+| `authenticated` | `true` khi đúng; sai mật khẩu trả **401**, không phải `200` |
 | `permissions` | mảng quyền phẳng, đúng thứ web-app dùng để ẩn/hiện menu |
 
 ### Sai mật khẩu trả 401, không phải 200
@@ -122,7 +122,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/userdetails"
 
 **Response thật.** ```json
 {
-  "timestamp": "2026-12-02T10:14:24.406Z",
+  "timestamp": "2026-12-02T13:03:20.217Z",
   "status": 404,
   "error": "Not Found",
   "path": "/fineract-provider/api/v1/userdetails"
@@ -194,28 +194,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/users"
   {
     "id": 6,
     "username": "labdocs2",
-    "officeId": 1,
-    "officeName": "Head Office",
-    "firstname": "Lab",
-    "lastname": "Docs",
-    "email": "l@example.com",
-    "passwordNeverExpires": false,
-    "selectedRoles": [
-      {
-        "id": 1,
-        "name": "Super user",
-        "description": "This role provides all application permissions.",
-        "disabled": false
-      }
-    ]
-  },
-  {
-    "id": 9,
-    "username": "labdocs5919",
-    "officeId": 1,
-    "officeName": "Head Office",
-*Còn 61 dòng — đọc đầy đủ ở `docs/api/raw/01/04-users-list.json`.*
 ```
+
+*Còn 81 dòng — đọc đầy đủ ở `docs/api/raw/01/04-users-list.json`.*
 
 ## 6. `POST /users` — tạo người dùng
 
@@ -242,7 +223,7 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 **Response thật.** ```json
 {
   "officeId": 1,
-  "resourceId": 10
+  "resourceId": 11
 }
 ```
 
@@ -298,19 +279,19 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/roles"
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -X PUT -d '{"permissions":{"ALL_FUNCTIONS":true}}' \
-  "$API/roles/3/permissions"
+  "$API/roles/8/permissions"
 ```
 
 **Đọc quyền hiện tại trước khi ghi:**
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/roles/3/permissions"
+curl -k -s -u mifos:password -H "$TENANT" "$API/roles/8/permissions"
 ```
 
 **Response thật (đọc).** ```json
 {
-  "id": 7,
-  "name": "Lab Docs Teller 5945",
+  "id": 8,
+  "name": "Lab Docs Teller 16359",
   "description": "Role created while writing the API guide",
   "disabled": false,
   "permissionUsageData": [
@@ -348,32 +329,13 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/roles/3/permissions"
       "entityName": "PROVISIONINGCRITERIA",
       "actionName": "CREATE",
       "selected": false
-    },
-    {
-      "grouping": "LOAN_PROVISIONING",
-      "code": "DELETE_PROVISIONCRITERIA",
-      "entityName": "PROVISIONINGCRITERIA",
-      "actionName": "DELETE",
-      "selected": false
-    },
-    {
-      "grouping": "LOAN_PROVISIONING",
-      "code": "READ_PROVISIONCRITERIA",
-      "entityName": "PROVISIONINGCRITERIA",
-      "actionName": "READ",
-      "selected": false
-    },
-    {
-      "grouping": "LOAN_PROVISIONING",
-      "code": "UPDATE_PROVISIONCRITERIA",
-      "entityName": "PROVISIONINGCRITERIA",
-      "actionName": "UPDATE",
-*Còn 7057 dòng — đọc đầy đủ ở `docs/api/raw/01/10-role-permissions-read.json`.*
 ```
+
+*Còn 7077 dòng — đọc đầy đủ ở `docs/api/raw/01/10-role-permissions-read.json`.*
 
 **Response thật (ghi).** ```json
 {
-  "resourceId": 7,
+  "resourceId": 8,
   "changes": {
     "permissions": {
       "ALL_FUNCTIONS": true
@@ -400,7 +362,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/roles/3/permissions"
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"password":"Password@123","repeatPassword":"Password@123"}' \
-  "$API/users/4/pwd"
+  "$API/users/11/pwd"
 ```
 
 ### 9.2 Role

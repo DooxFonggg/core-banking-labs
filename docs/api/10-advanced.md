@@ -97,8 +97,8 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/working-capital-loans"
     "unpaged": false,
     "paged": true
   },
-  "totalElements": 0,
   "totalPages": 0,
+  "totalElements": 0,
   "last": true,
   "size": 50,
   "number": 0,
@@ -154,23 +154,27 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/external-asset-owners"
 
 | Nhóm | Endpoint |
 | :--- | :--- |
-| Cấu hình | `GET/POST/PUT/DELETE /creditbureau-configurations` |
+| Cấu hình | `GET/POST/PUT/DELETE /CreditBureauConfiguration` |
 | Tích hợp | `POST /creditBureauIntegration/creditReport`, `POST …/addCreditReport`, `POST …/saveCreditReport`, `GET …/creditReport/{id}`, `DELETE …/deleteCreditReport/{id}` |
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/creditbureau-configurations"
+curl -k -s -u mifos:password -H "$TENANT" "$API/CreditBureauConfiguration"
 ```
 
 **Response thật.** ```json
-{
-  "timestamp": "2026-12-02T10:13:50.906Z",
-  "status": 404,
-  "error": "Not Found",
-  "path": "/fineract-provider/api/v1/creditbureau-configurations"
-}
+[
+  {
+    "creditBureauId": 1,
+    "creditBureauName": "THITSAWORKS",
+    "country": "Myanmar",
+    "productName": "1",
+    "creditBureauSummary": "1 - THITSAWORKS - Myanmar",
+    "implementationKey": 1
+  }
+]
 ```
 
-> Cần URL + credential của bureau. Trên lab: `[]` nếu chưa cấu hình. Đây là nhóm `cần cấu hình` — mục đích của nó là cho bạn thấy đúng hình dạng API, không phải chạy được ngay.
+> Khác với dự đoán thường gặp: tenant này **đã** seed sẵn một bureau (`THITSAWORKS`, Myanmar). Endpoint đọc chạy được ngay; chỉ các thao tác *gọi* bureau ra ngoài (`/creditBureauIntegration/creditReport`) mới cần URL + credential thật.
 
 ## 5. Delinquency — phân loại nợ quá hạn (16 operation)
 
@@ -201,33 +205,33 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/delinquency/buckets"
 
 | Endpoint | Việc |
 | :--- | :--- |
-| `GET/POST /interoperation/transactions` | giao dịch liên hệ thống |
-| `GET/POST /interoperation/parties` | định danh đối tác |
-| `GET/POST /interoperation/quotes` | báo giá trước khi chuyển |
-| `GET/POST /interoperation/transfers` | thực hiện chuyển |
+| `GET/POST /v1/interoperation/accounts/{accountId}/transactions` | giao dịch liên hệ thống |
+| `GET /v1/interoperation/parties/{idType}/{idValue}` | định danh đối tác |
+| `POST /v1/interoperation/quotes` | báo giá trước khi chuyển |
+| `POST /v1/interoperation/transfers` | thực hiện chuyển |
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/interoperation/transactions"
+curl -k -s -u mifos:password -H "$TENANT" "$API/interoperation/accounts/1/transactions"
 ```
 
 **Response thật.** ```json
 {
-  "timestamp": "2026-12-02T10:13:51.020Z",
+  "timestamp": "2026-12-02T13:51:50.793Z",
   "status": 404,
   "error": "Not Found",
   "path": "/fineract-provider/api/v1/interoperation/transactions"
 }
 ```
 
-Cần một "switch" Mojaloop thật. Trên lab trả lỗi cấu hình — đó là nội dung của mục này.
+Cần một "switch" Mojaloop thật: trên lab các path này trả `404` vì không có account/party nào được đăng ký với hệ thống liên ngân hàng. Đây là nhóm `cần cấu hình` — mục đích của mục này là hình dạng API, không phải chạy được.
 
 ## 7. OIDC — SSO cho tenant (4 operation)
 
 | Endpoint | Việc |
 | :--- | :--- |
-| `GET/PUT /tenant/oidc-config` | cấu hình OIDC của tenant |
-| `POST /tenant/oidc-config/validate` | kiểm cấu hình |
-| `DELETE /tenant/oidc-config` | xoá |
+| `GET/PUT /v1/tenants/{tenantId}/oidc-config` | cấu hình OIDC của tenant |
+| `POST /v1/tenants/{tenantId}/oidc-config/validate` | kiểm cấu hình |
+| `DELETE /v1/tenants/{tenantId}/oidc-config` | xoá |
 
 Bảng `m_tenant_oidc_config` nằm ở `fineract_tenants` (không phải `fineract_default`) — đây là cấu hình **nền tảng**, không phải nghiệp vụ.
 
@@ -237,9 +241,9 @@ Ba module đo lường xã hội, dùng trong tài chính vi mô:
 
 | Module | Endpoint | Đo gì |
 | :--- | :--- | :--- |
-| Score Card | `/v1/scores/{surveyId}` | điểm từ bảng hỏi |
-| Likelihood | `/v1/likelihood` | khả năng trả nợ ước tính |
-| Poverty Line | `/v1/povertyline/{surveyId}` | xếp hạng nghèo |
+| Score Card | `/v1/surveys/scorecards/{surveyId}` | điểm từ bảng hỏi |
+| Likelihood | `/v1/likelihood/{ppiName}` | khả năng trả nợ ước tính |
+| Poverty Line | `/v1/povertyLine/{ppiName}` | xếp hạng nghèo |
 
 Cả ba dựa trên `Survey` (chương 09) — phải có bảng hỏi trước.
 
@@ -271,7 +275,7 @@ Cả ba dựa trên `Survey` (chương 09) — phải có bảng hỏi trước.
 | :--- | :--- |
 | `/working-capital-loans` | `m_wc_loan`, `m_wc_loan_product`, `m_wc_loan_transaction` |
 | `/external-asset-owners` | `m_external_asset_owner`, `m_loan_external_asset_owner_transfer` |
-| `/creditbureau-configurations` | `m_creditbureau_configuration` |
+| `/CreditBureauConfiguration` | `m_creditbureau_configuration` |
 | `/delinquency/ranges`, `/buckets` | `m_delinquency_range`, `m_delinquency_bucket` |
 | `/interoperation/*` | `m_interop_identifier`, `m_interop_transaction` |
 | `/tenant/oidc-config` | `m_tenant_oidc_config` (DB `fineract_tenants`) |

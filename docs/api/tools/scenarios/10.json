@@ -20,9 +20,8 @@
   {
     "name": "credit-bureau-config",
     "method": "GET",
-    "path": "/v1/creditbureau-configurations",
-    "verify": true,
-    "expect": 404
+    "path": "/v1/CreditBureauConfiguration",
+    "verify": true
   },
   {
     "name": "delinquency-buckets",

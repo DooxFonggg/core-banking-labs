@@ -94,33 +94,16 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsaccounts?limit=5"
         "dormant": false,
         "escheat": false,
         "block": false,
-        "blockCredit": false,
-        "blockDebit": false
-      },
-      "timeline": {
-        "submittedOnDate": [
-          2026,
-          12,
-          2
-        ],
-        "submittedByUsername": "mifos",
-        "submittedByFirstname": "App",
-        "submittedByLastname": "Administrator",
-        "approvedOnDate": [
-          2026,
-          12,
-          2
-        ],
-        "approvedByUsername": "mifos",
-        "approvedByFirstname": "App",
-        "approvedByLastname": "Administrator",
-*Còn 209 dòng — đọc đầy đủ ở `docs/api/raw/06/01-savings-list.json`.*
 ```
+
+*Còn 229 dòng — đọc đầy đủ ở `docs/api/raw/06/01-savings-list.json`.*
+
+*Còn 229 dòng — đọc đầy đủ ở `docs/api/raw/06/01-savings-list.json`.*
 
 ## 4. `GET /v1/savingsaccounts/{accountId}` — số dư đến từ đâu
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/savingsaccounts/13"
+curl -k -s -u mifos:password -H "$TENANT" "$API/savingsaccounts/3"
 ```
 
 **Response thật.** ```json
@@ -164,28 +147,11 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsaccounts/13"
     "blockCredit": false,
     "blockDebit": false
   },
-  "timeline": {
-    "submittedOnDate": [
-      2026,
-      12,
-      2
-    ],
-    "submittedByUsername": "mifos",
-    "submittedByFirstname": "App",
-    "submittedByLastname": "Administrator",
-    "approvedOnDate": [
-      2026,
-      12,
-      2
-    ],
-    "approvedByUsername": "mifos",
-    "approvedByFirstname": "App",
-    "approvedByLastname": "Administrator",
-    "activatedOnDate": [
-      2026,
-      12,
-*Còn 95 dòng — đọc đầy đủ ở `docs/api/raw/06/02-savings-read.json`.*
 ```
+
+*Còn 115 dòng — đọc đầy đủ ở `docs/api/raw/06/02-savings-read.json`.*
+
+*Còn 115 dòng — đọc đầy đủ ở `docs/api/raw/06/02-savings-read.json`.*
 
 | Field trong `summary` | Nghĩa | Suy ra từ |
 | :--- | :--- | :--- |
@@ -202,83 +168,29 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/savingsaccounts/13"
 ```bash
 # 1. submit
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"clientId":39,"productId":13,"locale":"en","dateFormat":"dd MMMM yyyy",
-       "submittedOnDate":"01 December 2026"}' \
+  -d '{"clientId":4,"productId":1,"locale":"en","dateFormat":"dd MMMM yyyy",
+       "submittedOnDate":"02 December 2026"}' \
   "$API/savingsaccounts"
 
 # 2. approve
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"approvedOnDate":"01 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/savingsaccounts/13?command=approve"
+  -d '{"approvedOnDate":"02 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
+  "$API/savingsaccounts/3?command=approve"
 
 # 3. activate
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"activatedOnDate":"01 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/savingsaccounts/13?command=activate"
+  -d '{"activatedOnDate":"02 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
+  "$API/savingsaccounts/3?command=activate"
 ```
 
 **Response thật (submit).** ```json
 {
-  "id": 2,
-  "accountNo": "000000002",
-  "depositType": {
-    "id": 100,
-    "code": "depositAccountType.savingsDeposit",
-    "value": "Savings"
-  },
-  "clientId": 3,
-  "clientName": "Lab Customer A 05648",
-  "savingsProductId": 2,
-  "savingsProductName": "Lab Savings 05648",
-  "fieldOfficerId": 0,
-  "status": {
-    "id": 300,
-    "code": "savingsAccountStatusType.active",
-    "value": "Active",
-    "submittedAndPendingApproval": false,
-    "approved": false,
-    "rejected": false,
-    "withdrawnByApplicant": false,
-    "active": true,
-    "closed": false,
-    "prematureClosed": false,
-    "transferInProgress": false,
-    "transferOnHold": false,
-    "matured": false
-  },
-  "subStatus": {
-    "id": 0,
-    "code": "SavingsAccountSubStatusEnum.none",
-    "value": "None",
-    "none": true,
-    "inactive": false,
-    "dormant": false,
-    "escheat": false,
-    "block": false,
-    "blockCredit": false,
-    "blockDebit": false
-  },
-  "timeline": {
-    "submittedOnDate": [
-      2026,
-      12,
-      2
-    ],
-    "submittedByUsername": "mifos",
-    "submittedByFirstname": "App",
-    "submittedByLastname": "Administrator",
-    "approvedOnDate": [
-      2026,
-      12,
-      2
-    ],
-    "approvedByUsername": "mifos",
-    "approvedByFirstname": "App",
-    "approvedByLastname": "Administrator",
-    "activatedOnDate": [
-      2026,
-      12,
-*Còn 95 dòng — đọc đầy đủ ở `docs/api/raw/06/02-savings-read.json`.*
+  "officeId": 1,
+  "clientId": 4,
+  "savingsId": 3,
+  "resourceId": 3,
+  "gsimId": 0
+}
 ```
 
 Command hợp lệ trên `POST /savingsaccounts/{id}`: `approve`, `reject`, `activate`, `close`, `postInterest`, `addCharge`, `updateCharge`, `waiveCharge`, `payCharge`, `removeCharge`, `assignStaff`, `block`, `unblock`, `holdAmount`, `releaseAmount`.
@@ -290,21 +202,24 @@ Command hợp lệ trên `POST /savingsaccounts/{id}`: `approve`, `reject`, `act
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"transactionDate":"01 December 2026","transactionAmount":1000.00,
        "paymentTypeId":1,"locale":"en","dateFormat":"dd MMMM yyyy"}' \
-  "$API/savingsaccounts/13/transactions?command=deposit"
+  "$API/savingsaccounts/3/transactions?command=deposit"
 
 # rút 200
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"transactionDate":"01 December 2026","transactionAmount":200.00,
        "paymentTypeId":1,"locale":"en","dateFormat":"dd MMMM yyyy"}' \
-  "$API/savingsaccounts/13/transactions?command=withdrawal"
+  "$API/savingsaccounts/3/transactions?command=withdrawal"
 ```
 
 **Response thật.** ```json
 {
-  "timestamp": "2026-12-02T10:14:01.799Z",
-  "status": 405,
-  "error": "Method Not Allowed",
-  "path": "/fineract-provider/api/v1/savingsaccounts/2/transactions"
+  "officeId": 1,
+  "clientId": 4,
+  "savingsId": 3,
+  "resourceId": 5,
+  "changes": {
+    "paymentTypeId": 1
+  }
 }
 ```
 
@@ -328,7 +243,7 @@ Command khác: `withdrawal`, `adjustment`, `transfer`, `applyAnnualFees`, `holdA
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" \
-  "$API/savingsaccounts/13/transactions/template?command=deposit"
+  "$API/savingsaccounts/3/transactions/template?command=deposit"
 ```
 
 **Response thật.** ```json
@@ -372,24 +287,13 @@ curl -k -s -u mifos:password -H "$TENANT" \
       "id": 2,
       "name": "Repayment Adjustment Chargeback",
       "description": "Repayment Adjustment Chargeback",
-      "isCashPayment": false,
-      "position": 1,
-      "codeName": "REPAYMENT_ADJUSTMENT_CHARGEBACK",
-      "isSystemDefined": true
-    },
-    {
-      "id": 3,
-      "name": "Repayment Adjustment Refund",
-      "description": "Repayment Adjustment Refund",
-      "isCashPayment": false,
-      "position": 1,
-      "codeName": "REPAYMENT_ADJUSTMENT_REFUND",
-      "isSystemDefined": true
-    }
-  ],
-  "isOverdraft": false
-}
 ```
+
+*Còn 17 dòng — đọc đầy đủ ở `docs/api/raw/06/04-savings-transaction-template.json`.*
+
+*Còn 17 dòng — đọc đầy đủ ở `docs/api/raw/06/04-savings-transaction-template.json`.*
+
+*Còn 17 dòng — đọc đầy đủ ở `docs/api/raw/06/04-savings-transaction-template.json`.*
 
 Template trả `paymentTypeOptions` và `accountOptions` — chính là dropdown trong modal **Nạp tiền** của UI.
 
@@ -410,9 +314,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/accounttransfers"
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"fromOfficeId":1,"fromClientId":39,"fromAccountType":2,"fromAccountId":13,
-       "toOfficeId":1,"toClientId":40,"toAccountType":2,"toAccountId":14,
-       "transferDate":"01 December 2026","transferAmount":100,
+  -d '{"fromOfficeId":1,"fromClientId":3,"fromAccountType":2,"fromAccountId":2,
+       "toOfficeId":1,"toClientId":4,"toAccountType":2,"toAccountId":3,
+       "transferDate":"02 December 2026","transferAmount":100,
        "transferDescription":"API guide","dateFormat":"dd MMMM yyyy","locale":"en"}' \
   "$API/accounttransfers"
 ```
@@ -442,7 +346,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/standinginstructions"
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" \
-  "$API/standinginstructions/template?fromAccountType=2&fromClientId=39"
+  "$API/standinginstructions/template?fromAccountType=2&fromClientId=3"
 ```
 
 **Response thật.** ```json
@@ -486,28 +390,11 @@ curl -k -s -u mifos:password -H "$TENANT" \
         12,
         2
       ],
-      "activatedByUsername": "mifos",
-      "activatedByFirstname": "App",
-      "activatedByLastname": "Administrator"
-    },
-    "savingsProductName": "3",
-    "legalForm": {
-      "id": 1,
-      "code": "legalFormType.person",
-      "value": "Person"
-    },
-    "clientCollateralManagements": [],
-    "groups": []
-  },
-  "fromAccountType": {
-    "id": 2,
-    "code": "accountType.savings",
-    "value": "Savings Account"
-  },
-  "allowPartialTransfer": false,
-  "fromOfficeOptions": [
-*Còn 213 dòng — đọc đầy đủ ở `docs/api/raw/06/08-standing-instructions-template.json`.*
 ```
+
+*Còn 233 dòng — đọc đầy đủ ở `docs/api/raw/06/08-standing-instructions-template.json`.*
+
+*Còn 233 dòng — đọc đầy đủ ở `docs/api/raw/06/08-standing-instructions-template.json`.*
 
 Lệnh định kỳ do job `Execute Standing Instructions` chạy — không phải bởi client. Lịch sử chạy ở `GET /standinginstructionrunhistory`.
 

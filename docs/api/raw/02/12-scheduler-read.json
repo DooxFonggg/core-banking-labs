@@ -1,7 +1,0 @@
-{
-  "status": 200,
-  "body": {
-    "active": true
-  },
-  "url": "https://localhost:8444/fineract-provider/api/v1/scheduler"
-}

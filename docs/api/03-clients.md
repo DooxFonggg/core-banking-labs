@@ -99,28 +99,11 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/clients?offset=0&limit=5&orderBy
         "submittedByLastname": "Administrator",
         "activatedOnDate": [
           2026,
-          12,
-          2
-        ],
-        "activatedByUsername": "mifos",
-        "activatedByFirstname": "App",
-        "activatedByLastname": "Administrator"
-      },
-      "legalForm": {
-        "id": 1,
-        "code": "legalFormType.person",
-        "value": "Person"
-      },
-      "clientNonPersonDetails": {
-        "constitution": {},
-        "mainBusinessLine": {}
-      }
-    },
-    {
-      "id": 2,
-      "accountNo": "000000002",
-*Còn 221 dòng — đọc đầy đủ ở `docs/api/raw/03/01-clients-list.json`.*
 ```
+
+*Còn 241 dòng — đọc đầy đủ ở `docs/api/raw/03/01-clients-list.json`.*
+
+*Còn 241 dòng — đọc đầy đủ ở `docs/api/raw/03/01-clients-list.json`.*
 
 | Field | Nghĩa |
 | :--- | :--- |
@@ -153,8 +136,8 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 **Response thật.** ```json
 {
   "officeId": 1,
-  "clientId": 7,
-  "resourceId": 7
+  "clientId": 8,
+  "resourceId": 8
 }
 ```
 
@@ -163,13 +146,13 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 ## 5. `GET /v1/clients/{clientId}` — chi tiết
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/clients/39"
+curl -k -s -u mifos:password -H "$TENANT" "$API/clients/8"
 ```
 
 **Response thật.** ```json
 {
-  "id": 7,
-  "accountNo": "000000007",
+  "id": 8,
+  "accountNo": "000000008",
   "status": {
     "id": 300,
     "code": "clientStatusType.active",
@@ -182,8 +165,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/clients/39"
     2
   ],
   "firstname": "Lab",
-  "lastname": "Docs Customer",
-  "displayName": "Lab Docs Customer",
+  "lastname": "Docs Customer 19316",
+  "displayName": "Lab Docs Customer 19316",
+  "mobileNo": "+849000019316",
   "isStaff": false,
   "officeId": 1,
   "officeName": "Head Office",
@@ -202,16 +186,17 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/clients/39"
     "activatedByFirstname": "App",
     "activatedByLastname": "Administrator"
   },
-  "savingsProductName": "7",
+  "savingsProductName": "8",
   "legalForm": {
     "id": 1,
     "code": "legalFormType.person",
-    "value": "Person"
-  },
-  "clientCollateralManagements": [],
-  "groups": []
-}
 ```
+
+*Còn 5 dòng — đọc đầy đủ ở `docs/api/raw/03/03-client-read.json`.*
+
+*Còn 4 dòng — đọc đầy đủ ở `docs/api/raw/03/03-client-read.json`.*
+
+*Còn 4 dòng — đọc đầy đủ ở `docs/api/raw/03/03-client-read.json`.*
 
 Response chứa `familyMembers`, `identifiers`, `address`, `clientNonPersonDetails` nếu đã có — web-app dùng chính response này để render tab **General**.
 
@@ -220,28 +205,17 @@ Response chứa `familyMembers`, `identifiers`, `address`, `clientNonPersonDetai
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -X PUT -d '{"mobileNo":"+84900000001","dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/clients/41"
+  "$API/clients/8"
 ```
 
 **Response thật.** ```json
 {
-  "developerMessage": "The request caused a data integrity issue to be fired by the database.",
-  "httpStatusCode": "403",
-  "defaultUserMessage": "Client with mobileNo `+84900000001` already exists",
-  "userMessageGlobalisationCode": "error.msg.client.duplicate.mobileNo",
-  "errors": [
-    {
-      "developerMessage": "The request caused a data integrity issue to be fired by the database.",
-      "defaultUserMessage": "Client with mobileNo `+84900000001` already exists",
-      "userMessageGlobalisationCode": "error.msg.client.duplicate.mobileNo",
-      "parameterName": "mobileNo",
-      "args": [
-        {
-          "value": "+84900000001"
-        }
-      ]
-    }
-  ]
+  "officeId": 1,
+  "clientId": 8,
+  "resourceId": 8,
+  "changes": {
+    "mobileNo": "+849000019316"
+  }
 }
 ```
 
@@ -251,15 +225,15 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"activationDate":"01 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/clients/41?command=activate"
+  -d '{"activationDate":"02 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
+  "$API/clients/8?command=activate"
 ```
 
 **Response thật.** ```json
 {
   "officeId": 1,
-  "clientId": 7,
-  "resourceId": 7
+  "clientId": 8,
+  "resourceId": 8
 }
 ```
 
@@ -328,28 +302,11 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/clients/template"
       "name": "Lab Savings 05612",
       "withdrawalFeeForTransfers": false,
       "allowOverdraft": false,
-      "periodicAccrualAccounting": false,
-      "accrualBasedAccountingEnabled": false,
-      "upfrontAccrualAccounting": false,
-      "cashBasedAccountingEnabled": false
-    },
-    {
-      "id": 2,
-      "name": "Lab Savings 05648",
-      "withdrawalFeeForTransfers": false,
-      "allowOverdraft": false,
-      "periodicAccrualAccounting": false,
-      "accrualBasedAccountingEnabled": false,
-      "upfrontAccrualAccounting": false,
-      "cashBasedAccountingEnabled": false
-    }
-  ],
-  "genderOptions": [],
-  "clientTypeOptions": [],
-  "clientClassificationOptions": [],
-  "clientNonPersonConstitutionOptions": [],
-*Còn 24 dòng — đọc đầy đủ ở `docs/api/raw/03/04-client-template.json`.*
 ```
+
+*Còn 44 dòng — đọc đầy đủ ở `docs/api/raw/03/07-client-template.json`.*
+
+*Còn 44 dòng — đọc đầy đủ ở `docs/api/raw/03/07-client-template.json`.*
 
 Đây là cách Fineract để UI tự dựng form: template trả `officeOptions`, `staffOptions`, `genderOptions`… Web-app dùng đúng endpoint này ở `#/clients/create`.
 
@@ -359,37 +316,14 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/clients/template"
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"documentTypeId":1,"documentKey":"079123456789","status":"Active",
        "description":"CCCD","dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/clients/41/identifiers"
+  "$API/clients/8/identifiers"
 ```
 
 **Response thật.** ```json
 {
-  "developerMessage": "Request was understood but caused a domain rule violation.",
-  "httpStatusCode": "403",
-  "defaultUserMessage": "Errors contain reason for domain rule violation.",
-  "userMessageGlobalisationCode": "validation.msg.domain.rule.violation",
-  "errors": [
-    {
-      "developerMessage": "Client Lab Docs Customerunder Head Office Branch already has a Passport with unique key 079123456789",
-      "defaultUserMessage": "Client Lab Docs Customerunder Head Office Branch already has a Passport with unique key 079123456789",
-      "userMessageGlobalisationCode": "error.msg.clientIdentifier.identityKey.duplicate",
-      "parameterName": "id",
-      "args": [
-        {
-          "value": "Lab Docs Customer"
-        },
-        {
-          "value": "Head Office"
-        },
-        {
-          "value": "Passport"
-        },
-        {
-          "value": "079123456789"
-        }
-      ]
-    }
-  ]
+  "clientId": 8,
+  "officeId": 1,
+  "resourceId": 4
 }
 ```
 
@@ -401,7 +335,7 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"addressTypeId":1,"street":"12 Nguyen Hue","townVillage":"District 1",
        "city":"Ho Chi Minh","countryId":1,"isActive":true}' \
-  "$API/client/41/addresses"
+  "$API/client/8/addresses"
 ```
 
 **Response thật.** ```json
@@ -424,19 +358,21 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 
 > Path là `/client/...` (số ít), không phải `/clients/...`. Đây là chỗ dễ gõ sai nhất của chương này.
 
+**Endpoint này chưa dùng được trên tenant trắng.** `GET /client/addresses/template` trả `addressTypeIdOptions: []`, và tạo mã `AddressType` rồi thêm value cũng không làm dropdown có phần tử — nên mọi `POST` đều `400 addressTypeId is mandatory` dù đã gửi `addressTypeId`. Đó là lỗi cấu hình của bản này, không phải sai body. Tab **Address** trong UI vì thế cũng trống.
+
 ## 12. Ghi chú, gia đình, tài liệu
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"note":"Created while writing the API guide"}' \
-  "$API/clients/41/notes"
+  "$API/clients/8/notes"
 ```
 
 **Response thật.** ```json
 {
-  "entityId": 3,
+  "entityId": 5,
   "officeId": 1,
-  "resourceId": 3
+  "resourceId": 5
 }
 ```
 
@@ -458,6 +394,21 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/search?query=Lab&resource=client
 
 **Response thật.** ```json
 [
+  {
+    "entityId": 8,
+    "entityAccountNo": "000000008",
+    "entityName": "Lab Docs Customer 19316",
+    "entityType": "CLIENT",
+    "parentId": 1,
+    "parentName": "Head Office",
+    "entityMobileNo": "+849000019316",
+    "entityStatus": {
+      "id": 300,
+      "code": "clientStatusType.active",
+      "value": "Active"
+    },
+    "subEntityType": "depositAccountType.invalid"
+  },
   {
     "entityId": 7,
     "entityAccountNo": "000000007",
@@ -482,43 +433,11 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/search?query=Lab&resource=client
     "entityMobileNo": "+84900000001",
     "entityStatus": {
       "id": 300,
-      "code": "clientStatusType.active",
-      "value": "Active"
-    },
-    "subEntityType": "depositAccountType.invalid"
-  },
-  {
-    "entityId": 4,
-    "entityAccountNo": "000000004",
-    "entityName": "Lab Customer B 05648",
-    "entityType": "CLIENT",
-    "parentId": 1,
-    "parentName": "Head Office",
-    "entityStatus": {
-      "id": 300,
-      "code": "clientStatusType.active",
-      "value": "Active"
-    },
-    "subEntityType": "depositAccountType.invalid"
-  },
-  {
-    "entityId": 3,
-    "entityAccountNo": "000000003",
-    "entityName": "Lab Customer A 05648",
-    "entityType": "CLIENT",
-    "parentId": 1,
-    "parentName": "Head Office",
-    "entityStatus": {
-      "id": 300,
-      "code": "clientStatusType.active",
-      "value": "Active"
-    },
-    "subEntityType": "depositAccountType.invalid"
-  },
-  {
-    "entityId": 2,
-*Còn 27 dòng — đọc đầy đủ ở `docs/api/raw/03/06-search.json`.*
 ```
+
+*Còn 62 dòng — đọc đầy đủ ở `docs/api/raw/03/12-search.json`.*
+
+*Còn 47 dòng — đọc đầy đủ ở `docs/api/raw/03/14-search.json`.*
 
 | Endpoint | Dùng khi |
 | :--- | :--- |
@@ -529,7 +448,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/search?query=Lab&resource=client
 ## 14. Vì sao `DELETE` trả 403
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" -X DELETE "$API/clients/41"
+curl -k -s -u mifos:password -H "$TENANT" -X DELETE "$API/clients/8"
 ```
 
 **Response thật.** ```json
@@ -540,13 +459,13 @@ curl -k -s -u mifos:password -H "$TENANT" -X DELETE "$API/clients/41"
   "userMessageGlobalisationCode": "validation.msg.domain.rule.violation",
   "errors": [
     {
-      "developerMessage": "Client with identifier 7 cannot be deleted as it is not in Pending state.",
-      "defaultUserMessage": "Client with identifier 7 cannot be deleted as it is not in Pending state.",
+      "developerMessage": "Client with identifier 8 cannot be deleted as it is not in Pending state.",
+      "defaultUserMessage": "Client with identifier 8 cannot be deleted as it is not in Pending state.",
       "userMessageGlobalisationCode": "error.msg.clients.cannot.be.deleted",
       "parameterName": "id",
       "args": [
         {
-          "value": 7
+          "value": 8
         }
       ]
     }

@@ -102,28 +102,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/reports"
         "id": 4,
         "parameterId": 10,
         "parameterName": "currencyIdSelectAll"
-      },
-      {
-        "id": 5,
-        "parameterId": 20,
-        "parameterName": "fundIdSelectAll"
-      },
-      {
-        "id": 6,
-        "parameterId": 25,
-        "parameterName": "loanProductIdSelectAll"
-      },
-      {
-        "id": 7,
-        "parameterId": 26,
-        "parameterName": "loanPurposeIdSelectAll"
-      }
-    ]
-  },
-  {
-    "id": 5,
-*Còn 2293 dòng — đọc đầy đủ ở `docs/api/raw/09/02-reports-list.json`.*
 ```
+
+*Còn 2313 dòng — đọc đầy đủ ở `docs/api/raw/09/02-reports-list.json`.*
 
 Seed có 87 báo cáo có sẵn (`m_report`). Ba nhóm:
 
@@ -179,28 +160,9 @@ curl -k -s -u mifos:password -H "$TENANT" \
       "isColumnPrimaryKey": false,
       "isColumnUnique": false,
       "isColumnIndexed": false,
-      "columnValues": []
-    },
-    {
-      "columnName": "Activation",
-      "columnType": "DATE",
-      "columnDisplayType": "DATE",
-      "isColumnNullable": false,
-      "isColumnPrimaryKey": false,
-      "isColumnUnique": false,
-      "isColumnIndexed": false,
-      "columnValues": []
-    },
-    {
-      "columnName": "External Id",
-      "columnType": "VARCHAR",
-      "columnDisplayType": "STRING",
-      "isColumnNullable": false,
-      "isColumnPrimaryKey": false,
-      "isColumnUnique": false,
-      "isColumnIndexed": false,
-*Còn 90 dòng — đọc đầy đủ ở `docs/api/raw/09/13-runreports-client.json`.*
 ```
+
+*Còn 110 dòng — đọc đầy đủ ở `docs/api/raw/09/13-runreports-client.json`.*
 
 Tham số báo cáo có tiền tố `R_` (`R_officeId`, `R_fromDate`…). `GET /runreports/availableExports/{name}` trả các định dạng xuất được (`CSV`, `PDF`, `XLS`).
 
@@ -349,19 +311,20 @@ curl -k -s -u mifos:password -H "$TENANT" -X POST \
   -H "Content-Type: application/json" -d '{"command":"stop"}' "$API/scheduler"
 ```
 
-| Job quan trọng | `shortName` | Việc |
-| :--- | :--- | :--- |
-| Post interest | `Post Interest` | tính và post lãi tiết kiệm |
-| Update NPA | `Update Non Performing Assets` | chuyển khoản vay sang nợ xấu |
-| Add accrual | `Add Periodic Accrual Transactions` | bút toán dồn tích |
-| Execute standing instruction | `Execute Standing Instructions` | chạy lệnh định kỳ |
-| Generate report mailing | `Generate Report Mailing Jobs` | gửi báo cáo định kỳ |
+| Job | `shortName` | `jobId` | Việc |
+| :--- | :--- | ---: | :--- |
+| Post Interest For Savings | `SA_PINT` | 6 | tính và post lãi tiết kiệm |
+| Update Non Performing Assets | `LA_UNPA` | 13 | chuyển khoản vay sang nợ xấu |
+| Add Accrual Transactions | `ACC_AATR` | 11 | bút toán dồn tích |
+| Execute Standing Instruction | `STI_EXEC` | 10 | chạy lệnh định kỳ |
+
+`shortName` là khoá ổn định giữa các bản Fineract; `jobId` là id của **lần seed này** và đổi sau mỗi `core-reset`. Tra id thật bằng `GET /v1/jobs` rồi lọc theo `shortName`.
 
 Chạy tay một job:
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -X POST \
-  -H "Content-Type: application/json" -d '{}' "$API/jobs/1?command=executeJob"
+  -H "Content-Type: application/json" -d '{}' "$API/jobs/short-name/SA_PINT?command=executeJob"
 ```
 
 ## 10. Audit
@@ -373,66 +336,47 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/audits?limit=5"
 **Response thật.** ```json
 [
   {
-    "id": 73,
-    "actionName": "CREATE",
-    "entityName": "JOURNALENTRY",
+    "id": 77,
+    "actionName": "PERMISSIONS",
+    "entityName": "ROLE",
+    "resourceId": 8,
     "maker": "mifos",
-    "madeOnDate": 1796206418082,
+    "madeOnDate": 1796216602802,
     "processingResult": "Processed",
-    "officeName": "Head Office",
-    "url": "/journalentries/template",
+    "url": "/roles/8/permissions",
     "ip": "",
-    "officeId": 1,
-    "transactionId": "a35d308d04e3"
+    "submittedResourceId": 8
   },
   {
-    "id": 72,
+    "id": 76,
     "actionName": "CREATE",
-    "entityName": "JOURNALENTRY",
+    "entityName": "ROLE",
+    "resourceId": 8,
     "maker": "mifos",
-    "madeOnDate": 1796206375868,
-    "processingResult": "Error",
-    "url": "/journalentries/template",
+    "madeOnDate": 1796216602329,
+    "processingResult": "Processed",
+    "url": "/roles/template",
     "ip": ""
   },
   {
-    "id": 71,
-    "actionName": "DELETE",
-    "entityName": "CLIENT",
-    "resourceId": 7,
+    "id": 75,
+    "actionName": "CHANGEPWD",
+    "entityName": "USER",
+    "resourceId": 11,
     "maker": "mifos",
-    "madeOnDate": 1796206075954,
-    "processingResult": "Error",
-    "clientName": "Lab Docs Customer",
-    "clientId": 7,
-    "url": "/clients/7",
+    "madeOnDate": 1796216601356,
+    "processingResult": "Processed",
+    "officeName": "Head Office",
+    "url": "/users/11/pwd",
     "ip": "",
-    "submittedClientId": 7,
-    "submittedResourceId": 7
+    "officeId": 1,
+    "submittedResourceId": 11
   },
   {
-    "id": 70,
-    "actionName": "CREATE",
-    "entityName": "CODEVALUE",
-    "resourceId": 51,
-    "subresourceId": 24,
-    "maker": "mifos",
-    "madeOnDate": 1796206074619,
-    "processingResult": "Processed",
-    "url": "/codes/51/codevalues/template",
-    "ip": "",
-    "submittedResourceId": 51
-  },
-  {
-    "id": 69,
-    "actionName": "CREATE",
-    "entityName": "CODE",
-    "resourceId": 51,
-    "maker": "mifos",
-    "madeOnDate": 1796206074206,
-    "processingResult": "Processed",
-*Còn 961 dòng — đọc đầy đủ ở `docs/api/raw/09/04-audits-list.json`.*
+    "id": 74,
 ```
+
+*Còn 1031 dòng — đọc đầy đủ ở `docs/api/raw/09/04-audits-list.json`.*
 
 `m_audit` ghi mọi thao tác ghi: ai, khi nào, `processingResult`, và `commandAsJson` (body gốc). Đây là nguồn của màn hình **Audit Trails** và của maker-checker.
 

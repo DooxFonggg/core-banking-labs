@@ -86,28 +86,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/groups"
     "activationDate": [
       2026,
       12,
-      2
-    ],
-    "officeId": 1,
-    "officeName": "Head Office",
-    "hierarchy": ".5.",
-    "groupLevel": "2",
-    "timeline": {
-      "submittedOnDate": [
-        2026,
-        12,
-        1
-      ],
-      "submittedByUsername": "mifos",
-      "submittedByFirstname": "App",
-      "submittedByLastname": "Administrator",
-      "activatedOnDate": [
-        2026,
-        12,
-        2
-      ],
-*Còn 7 dòng — đọc đầy đủ ở `docs/api/raw/04/01-groups-list.json`.*
 ```
+
+*Còn 27 dòng — đọc đầy đủ ở `docs/api/raw/04/01-groups-list.json`.*
 
 ## 3. `POST /v1/groups`
 
@@ -139,7 +120,7 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 ## 4. `GET /v1/groups/{groupId}`
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/groups/1"
+curl -k -s -u mifos:password -H "$TENANT" "$API/groups/5"
 ```
 
 **Response thật.** ```json
@@ -148,16 +129,11 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/groups/1"
   "accountNo": "000000005",
   "name": "Lab Docs Group 6277",
   "status": {
-    "id": 300,
-    "code": "clientStatusType.active",
-    "value": "Active"
+    "id": 100,
+    "code": "clientStatusType.pending",
+    "value": "Pending"
   },
-  "active": true,
-  "activationDate": [
-    2026,
-    12,
-    2
-  ],
+  "active": false,
   "officeId": 1,
   "officeName": "Head Office",
   "hierarchy": ".5.",
@@ -170,15 +146,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/groups/1"
     ],
     "submittedByUsername": "mifos",
     "submittedByFirstname": "App",
-    "submittedByLastname": "Administrator",
-    "activatedOnDate": [
-      2026,
-      12,
-      2
-    ],
-    "activatedByUsername": "mifos",
-    "activatedByFirstname": "App",
-    "activatedByLastname": "Administrator"
+    "submittedByLastname": "Administrator"
   },
   "childGroup": false
 }
@@ -189,7 +157,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/groups/1"
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"activationDate":"01 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
-  "$API/groups/1?command=activate"
+  "$API/groups/5?command=activate"
 ```
 
 **Response thật.** ```json
@@ -231,7 +199,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/grouplevels"
 ]
 ```
 
-Seed mặc định có 3 level: `Center` (1), `Group` (2), `Sub-Group` (3).
+Bản này có **2** level: `Center` (1) và `Group` (2). Không có `Sub-Group` — bảng `m_group` trong database cũng chỉ chứa hai giá trị `level_id` 1 và 2.
 
 ## 7. Centers
 
@@ -263,30 +231,6 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
         2026,
         12,
         2
-      ],
-      "submittedByUsername": "mifos",
-      "submittedByFirstname": "App",
-      "submittedByLastname": "Administrator"
-    }
-  },
-  {
-    "id": 6,
-    "accountNo": "000000006",
-    "name": "Lab Docs Center 6277",
-    "officeId": 1,
-    "officeName": "Head Office",
-    "hierarchy": ".6.",
-    "status": {
-      "id": 100,
-      "code": "groupingStatusType.pending",
-      "value": "Pending"
-    },
-    "active": false,
-    "timeline": {
-      "submittedOnDate": [
-        2026,
-        12,
-        1
       ],
       "submittedByUsername": "mifos",
       "submittedByFirstname": "App",
@@ -371,18 +315,11 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
       "codeName": "REPAYMENT_ADJUSTMENT_CHARGEBACK",
       "isSystemDefined": true
     },
-    {
-      "id": 3,
-      "name": "Repayment Adjustment Refund",
-      "description": "Repayment Adjustment Refund",
-      "isCashPayment": false,
-      "position": 1,
-      "codeName": "REPAYMENT_ADJUSTMENT_REFUND",
-      "isSystemDefined": true
-    }
-  ]
-}
 ```
+
+*Còn 11 dòng — đọc đầy đủ ở `docs/api/raw/04/08-collection-sheet-template.json`.*
+
+*Còn 11 dòng — đọc đầy đủ ở `docs/api/raw/04/08-collection-sheet-template.json`.*
 
 Hai command trên cùng path:
 

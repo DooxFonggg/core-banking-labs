@@ -63,8 +63,8 @@ Với product của `core-flow.sh`:
 | Phí | `payCharge` | `2001 Customer Savings Control` | `4001 Interest Income` |
 | Post lãi (job) | `Post Interest` | `5001 Interest Expense` | `2001 Customer Savings Control` |
 | Xoá nợ | — | `5001 Interest Expense` | `2001 Customer Savings Control` |
-| Chuyển khoản đi | `accounttransfers` | `2001` (nguồn) | `1001` (nguồn) |
-| Chuyển khoản đến | `accounttransfers` | `1001` (đích) | `2001` (đích) |
+| Chuyển khoản — vế nguồn | `accounttransfers` | `2001 Customer Savings Control` | `2001` của chi nhánh đích |
+| Chuyển khoản — vế đích | `accounttransfers` | `2001` của chi nhánh nguồn | `2001` của chi nhánh đích |
 
 ### 3.2 Loan
 
@@ -95,15 +95,17 @@ Với product của `core-flow.sh`:
 | 3 | giải ngân | 5.000 | 1101 | 1001 |
 | 4 | trả nợ gốc | 403,94 | 1001 | 1101 |
 | 5 | trả nợ lãi | 96,06 | 1001 | 4001 |
-| | **tổng** | | **7.900,00** | **7.900,00** |
+| | **tổng** | | **6.700,00** | **6.700,00** |
 
 Bảng trên là **một** luồng. `core-flow.sh` có thể đã chạy nhiều lần — tổng thật trong DB lớn hơn, nhưng vẫn bằng nhau ở hai vế. Output của `bash infra/scripts/core-journal.sh` khi chạy một lần:
 
 ```text
-Total DEBIT : 7900.0
-Total CREDIT: 7900.0
+Total DEBIT : 6700.0
+Total CREDIT: 6700.0
 Balanced    : ok
 ```
+
+(Đó là con số của **một** luồng trên volume vừa reset. Database đang dùng trong lab đã chạy seed hai lần nên `core-journal.sh` in `13410.0` — hai vế vẫn bằng nhau.)
 
 ## 5. Kiểm tra bằng API
 

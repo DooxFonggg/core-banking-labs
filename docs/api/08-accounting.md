@@ -96,28 +96,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/glaccounts"
     "nameDecorated": "1101 Loan Portfolio"
   },
   {
-    "id": 4,
-    "name": "2001 Customer Savings Control",
-    "glCode": "2001",
-    "disabled": false,
-    "manualEntriesAllowed": true,
-    "type": {
-      "id": 2,
-      "code": "accountType.liability",
-      "value": "LIABILITY"
-    },
-    "usage": {
-      "id": 1,
-      "code": "accountUsage.detail",
-      "value": "DETAIL"
-    },
-    "description": "",
-    "nameDecorated": "2001 Customer Savings Control"
-  },
-  {
-    "id": 5,
-*Còn 37 dòng — đọc đầy đủ ở `docs/api/raw/08/01-glaccounts-list.json`.*
 ```
+
+*Còn 57 dòng — đọc đầy đủ ở `docs/api/raw/08/01-glaccounts-list.json`.*
 
 | `type` | Nghĩa | Tăng khi |
 | :-: | :--- | :--- |
@@ -232,35 +213,16 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/journalentries?limit=5"
         "id": 2,
         "code": "productType.saving",
         "value": "SAVING"
-      },
-      "entityId": 1,
-      "createdByUserId": 1,
-      "createdDate": "2026-12-02T15:30:34.444951+05:30",
-      "createdByUserName": "mifos",
-      "reversed": false,
-      "submittedOnDate": [
-        2026,
-        12,
-        2
-      ]
-    },
-    {
-      "id": 2,
-      "officeId": 1,
-      "officeName": "Head Office",
-      "glAccountName": "1001 Cash at Vault",
-      "glAccountId": 1,
-      "glAccountCode": "1001",
-      "glAccountType": {
-*Còn 190 dòng — đọc đầy đủ ở `docs/api/raw/08/04-journal-list.json`.*
 ```
+
+*Còn 210 dòng — đọc đầy đủ ở `docs/api/raw/08/04-journal-list.json`.*
 
 | Tham số | Nghĩa |
 | :--- | :--- |
 | `officeId` | lọc theo chi nhánh |
 | `glAccountId` | lọc theo tài khoản |
 | `fromDate`, `toDate` | **bắt buộc kèm** `dateFormat` + `locale` |
-| `transactionId` | `S15`, `L7` — mã giao dịch nguồn |
+| `transactionId` | `S4`, `L3` — mã giao dịch nguồn |
 | `manualEntriesOnly` | chỉ bút toán nhập tay |
 | `transactionDetails=true` | trả kèm chi tiết |
 
@@ -297,7 +259,7 @@ curl -k -s -u mifos:password -H "$TENANT" \
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" \
-  "$API/journalentries?transactionId=S15&transactionDetails=true"
+  "$API/journalentries?transactionId=S4&transactionDetails=true"
 ```
 
 **Response thật.** ```json
@@ -341,30 +303,11 @@ curl -k -s -u mifos:password -H "$TENANT" \
         "id": 2,
         "code": "productType.saving",
         "value": "SAVING"
-      },
-      "entityId": 2,
-      "createdByUserId": 1,
-      "createdDate": "2026-12-02T15:30:59.073438+05:30",
-      "createdByUserName": "mifos",
-      "reversed": false,
-      "transactionDetails": {
-        "transactionId": 4,
-        "paymentDetails": {
-          "id": 12,
-          "paymentType": {
-            "id": 1,
-            "name": "Money Transfer"
-          },
-          "accountNumber": "",
-          "checkNumber": "",
-          "routingCode": "",
-          "receiptNumber": "",
-          "bankNumber": ""
-        },
-*Còn 83 dòng — đọc đầy đủ ở `docs/api/raw/08/05-journal-by-transaction.json`.*
 ```
 
-Đây là endpoint web-app gọi khi bấm icon sổ cái ở tab **Transactions** của tài khoản tiết kiệm (`#/journal-entry/view/S15`).
+*Còn 103 dòng — đọc đầy đủ ở `docs/api/raw/08/05-journal-by-transaction.json`.*
+
+Đây là endpoint web-app gọi khi bấm icon sổ cái ở tab **Transactions** của tài khoản tiết kiệm (`#/journal-entry/view/S4`).
 
 ## 8. `POST /v1/journalentries` — bút toán nhập tay
 
@@ -401,7 +344,7 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -X POST \
-  "$API/journalentries/S15?command=reverse"
+  "$API/journalentries/S4?command=reverse"
 ```
 
 Không xoá dòng cũ — sinh cặp Dr/Cr ngược lại. Đây là lý do không bao giờ được `DELETE` journal entry.
@@ -475,28 +418,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/financialactivityaccounts/templa
           "code": "accountUsage.detail",
           "value": "DETAIL"
         },
-        "description": "",
-        "nameDecorated": "5001 Interest Expense"
-      }
-    ],
-    "assetAccountOptions": [
-      {
-        "id": 1,
-        "name": "1001 Cash at Vault",
-        "glCode": "1001",
-        "disabled": false,
-        "manualEntriesAllowed": true,
-        "type": {
-          "id": 1,
-          "code": "accountType.asset",
-          "value": "ASSET"
-        },
-        "usage": {
-          "id": 1,
-          "code": "accountUsage.detail",
-          "value": "DETAIL"
-*Còn 84 dòng — đọc đầy đủ ở `docs/api/raw/08/08-financial-activity-template.json`.*
 ```
+
+*Còn 104 dòng — đọc đầy đủ ở `docs/api/raw/08/09-financial-activity-template.json`.*
 
 ## 12. Chốt sổ
 
@@ -605,7 +529,7 @@ Script assert `Σ Dr == Σ Cr` và `exit 1` nếu lệch — một cổng kiểm
 | :--- | :--- | :--- |
 | `GET/POST /glaccounts` | `#/accounting/chart-of-accounts` | `acc_gl_account` |
 | `GET /journalentries` | `#/accounting/journal-entries` | `acc_gl_journal_entry` |
-| `GET /journalentries?transactionId=` | `#/journal-entry/view/{S15\|L7}` | `acc_gl_journal_entry` |
+| `GET /journalentries?transactionId=` | `#/journal-entry/view/{S4\|L3}` | `acc_gl_journal_entry` |
 | `POST /journalentries` | `#/accounting/journal-entries/create` | `acc_gl_journal_entry` |
 | `GET/POST /accountingrules` | `#/accounting/accounting-rules` | `acc_accounting_rule` |
 | `GET/POST /financialactivityaccounts` | `#/accounting/financial-activity-mappings` | `acc_financial_mapping` |

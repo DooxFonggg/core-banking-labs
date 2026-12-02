@@ -10,12 +10,14 @@ names `this.clientService.getClientData(id)`, and that method names the URL.
 Anything coarser produces a table where every screen lists 40 endpoints.
 """
 import argparse
+import os
 import pathlib
 import re
 import sys
 
 API_DIR = pathlib.Path(__file__).resolve().parent.parent
-WEB_APP = pathlib.Path("D:/learn very/core-banking-roadmap/web-app/src/app")
+WEB_APP = pathlib.Path(os.environ.get(
+    "WEB_APP_SRC", "D:/learn very/core-banking-roadmap/web-app/src/app"))
 OUT = API_DIR / "appendix-b-ui-api-map.md"
 
 PATH_RE = re.compile(r"path:\s*'([^']*)'")
@@ -145,6 +147,23 @@ def endpoints_for(row, sources, table):
     return sorted(hits)
 
 
+MOUNTS = {"loans": "clients/:clientId/loans-accounts",
+          "savings": "clients/:clientId/savings-accounts",
+          "shares": "clients/:clientId/shares-accounts",
+          "fixed-deposits": "clients/:clientId/fixed-deposits-accounts",
+          "recurring-deposits": "clients/:clientId/recurring-deposits-accounts",
+          "collaterals": "clients/:clientId/client-collateral",
+          "account-transfers": ""}
+
+
+def full_path(module, route):
+    """Lazy-loaded modules mount under a parent route; spell the URL the browser uses."""
+    mount = MOUNTS.get(module)
+    if mount is None:
+        return route
+    return "/".join(part for part in (mount, route) if part)
+
+
 def render(rows, table, sources):
     grouped = {}
     for row in rows:
@@ -172,7 +191,8 @@ def render(rows, table, sources):
         for row in sorted(grouped[module], key=lambda r: (r["path"], r["component"])):
             apis = endpoints_for(row, sources, table)
             api_cell = "<br>".join(f"`{api}`" for api in apis) if apis else "—"
-            lines.append(f"| `{row['path'] or '(root)'}` | `{row['component'] or '—'}` | {api_cell} |")
+            url = full_path(module, row["path"])
+            lines.append(f"| `#/{url or '(root)'}` | `{row['component'] or '—'}` | {api_cell} |")
         lines.append("")
     return "\n".join(lines)
 

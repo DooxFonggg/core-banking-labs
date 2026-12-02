@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "body": {
+    "officeId": 1,
+    "clientId": 3,
+    "loanId": 3,
+    "resourceId": 3
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/loans"
+}

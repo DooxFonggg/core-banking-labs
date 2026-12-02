@@ -1,10 +1,14 @@
 {
-  "status": 404,
-  "body": {
-    "timestamp": "2026-12-02T12:59:28.901Z",
-    "status": 404,
-    "error": "Not Found",
-    "path": "/fineract-provider/api/v1/creditbureau-configurations"
-  },
-  "url": "https://localhost:8444/fineract-provider/api/v1/creditbureau-configurations"
+  "status": 200,
+  "body": [
+    {
+      "creditBureauId": 1,
+      "creditBureauName": "THITSAWORKS",
+      "country": "Myanmar",
+      "productName": "1",
+      "creditBureauSummary": "1 - THITSAWORKS - Myanmar",
+      "implementationKey": 1
+    }
+  ],
+  "url": "https://localhost:8444/fineract-provider/api/v1/CreditBureauConfiguration"
 }

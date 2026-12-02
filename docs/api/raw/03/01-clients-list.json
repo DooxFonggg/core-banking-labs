@@ -279,7 +279,7 @@
         }
       }
     ],
-    "totalFilteredRecords": 6
+    "totalFilteredRecords": 7
   },
   "url": "https://localhost:8444/fineract-provider/api/v1/clients?limit=5"
 }

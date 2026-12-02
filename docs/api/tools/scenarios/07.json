@@ -106,5 +106,70 @@
     "method": "GET",
     "path": "/v1/loans/$seed.loan/interest-pauses",
     "verify": true
+  },
+  {
+    "name": "loan-submit",
+    "method": "POST",
+    "path": "/v1/loans",
+    "once": true,
+    "save": "newLoan",
+    "body": {
+      "clientId": "$seed.clientA",
+      "productId": "$seed.loanProduct",
+      "principal": 5000.0,
+      "loanTermFrequency": 12,
+      "loanTermFrequencyType": 2,
+      "numberOfRepayments": 12,
+      "repaymentEvery": 1,
+      "repaymentFrequencyType": 2,
+      "interestRatePerPeriod": 1,
+      "amortizationType": 1,
+      "interestType": 0,
+      "interestCalculationPeriodType": 1,
+      "transactionProcessingStrategyCode": "mifos-standard-strategy",
+      "expectedDisbursementDate": "02 December 2026",
+      "submittedOnDate": "02 December 2026",
+      "loanType": "individual",
+      "locale": "en",
+      "dateFormat": "dd MMMM yyyy"
+    }
+  },
+  {
+    "name": "loan-approve",
+    "method": "POST",
+    "path": "/v1/loans/$run.newLoan?command=approve",
+    "once": true,
+    "body": {
+      "approvedOnDate": "02 December 2026",
+      "approvedLoanAmount": 5000.0,
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
+  },
+  {
+    "name": "loan-disburse",
+    "method": "POST",
+    "path": "/v1/loans/$run.newLoan?command=disburse",
+    "once": true,
+    "body": {
+      "actualDisbursementDate": "02 December 2026",
+      "transactionAmount": 5000.0,
+      "paymentTypeId": 1,
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
+  },
+  {
+    "name": "loan-repayment",
+    "method": "POST",
+    "path": "/v1/loans/$run.newLoan/transactions?command=repayment",
+    "once": true,
+    "body": {
+      "transactionDate": "02 December 2026",
+      "transactionAmount": 500.0,
+      "paymentTypeId": 1,
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
   }
 ]

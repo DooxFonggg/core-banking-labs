@@ -1,0 +1,7 @@
+{
+  "status": 200,
+  "body": {
+    "resourceId": 3
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/loanproducts"
+}

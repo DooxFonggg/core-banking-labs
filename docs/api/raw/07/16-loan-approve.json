@@ -1,0 +1,31 @@
+{
+  "status": 200,
+  "body": {
+    "officeId": 1,
+    "clientId": 3,
+    "loanId": 3,
+    "resourceId": 3,
+    "changes": {
+      "principal": 5000.0,
+      "dateFormat": "dd MMMM yyyy",
+      "approvedOnDate": "02 December 2026",
+      "netDisbursalAmount": 5000.0,
+      "locale": "en",
+      "approvedLoanAmount": 5000.0,
+      "status": {
+        "id": 200,
+        "code": "loanStatusType.approved",
+        "value": "Approved",
+        "pendingApproval": false,
+        "waitingForDisbursal": true,
+        "active": false,
+        "closedObligationsMet": false,
+        "closedWrittenOff": false,
+        "closedRescheduled": false,
+        "closed": false,
+        "overpaid": false
+      }
+    }
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/loans/3?command=approve"
+}

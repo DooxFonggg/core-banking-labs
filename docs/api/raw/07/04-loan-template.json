@@ -968,7 +968,26 @@
         "value": "First day of next month"
       }
     ],
-    "accountLinkingOptions": [],
+    "accountLinkingOptions": [
+      {
+        "id": 3,
+        "accountNo": "000000003",
+        "clientId": 4,
+        "clientName": "Lab Customer B 05648",
+        "productId": 1,
+        "productName": "Lab Savings 05612",
+        "fieldOfficerId": 0,
+        "currency": {
+          "code": "USD",
+          "name": "US Dollar",
+          "decimalPlaces": 2,
+          "inMultiplesOf": 0,
+          "displaySymbol": "$",
+          "nameCode": "currency.USD",
+          "displayLabel": "US Dollar ($)"
+        }
+      }
+    ],
     "multiDisburseLoan": false,
     "canDefineInstallmentAmount": false,
     "isTopup": false,

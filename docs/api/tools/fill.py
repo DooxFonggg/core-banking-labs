@@ -19,17 +19,28 @@ MARKER = re.compile(r"<!--RESP:([a-z0-9-]+)-->")
 
 
 def matches_name(chapter, name):
-    """The raw file actually on disk, index included, so the reference can be opened."""
-    for path in sorted((API_DIR / "raw" / chapter).glob(f"*-{name}.json")):
-        return f"raw/{chapter}/{path.name}"
-    return f"raw/{chapter}/{name}.json"
+    """The raw file actually on disk, index included, so the reference can be opened.
+
+    There must be exactly one; capture.py prunes duplicates, so more than one
+    means a scenario edit left a stale file and the wrong body could be filled.
+    """
+    matches = [path for path in sorted((API_DIR / "raw" / chapter).glob("*.json"))
+               if re.sub(r"^\d+-", "", path.stem) == name]
+    if len(matches) > 1:
+        raise SystemExit(
+            f"{len(matches)} captures for {chapter}/{name}: "
+            + ", ".join(path.name for path in matches)
+            + " — run `capture.py <chapter> --prune` first")
+    return f"raw/{chapter}/{matches[0].name}" if matches else f"raw/{chapter}/{name}.json"
 
 
 def captured(chapter, name):
-    directory = API_DIR / "raw" / chapter
-    matches = sorted(directory.glob(f"*-{name}.json"))
+    matches = [path for path in sorted((API_DIR / "raw" / chapter).glob("*.json"))
+               if re.sub(r"^\d+-", "", path.stem) == name]
     if not matches:
         return None
+    if len(matches) > 1:
+        raise SystemExit(f"{len(matches)} captures for {chapter}/{name}; prune first")
     return json.loads(matches[0].read_text(encoding="utf-8"))
 
 
@@ -44,11 +55,58 @@ def block(payload, limit=40):
     return f"```json\n{text}\n```"
 
 
+BLOCK = re.compile(r"(\*\*Response thật[^*]*\*\*[^\n]*?)```json\n(.*?)\n```", re.S)
+
+
+def refresh(chapter):
+    """Re-inline every response block from the capture it was built from.
+
+    A block is matched to a capture by comparing the JSON it contains with the
+    body each raw file holds; hand-edited or truncated blocks match nothing and
+    are reported instead of being silently kept.
+    """
+    chapter_file = next(API_DIR.glob(f"{chapter}-*.md"), None)
+    if chapter_file is None:
+        sys.exit(f"no chapter file for {chapter}")
+    captures = {}
+    for path in sorted((API_DIR / "raw" / chapter).glob("*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        captures[path] = payload
+    text = chapter_file.read_text(encoding="utf-8")
+    replaced = unmatched = 0
+
+    def repl(match):
+        nonlocal replaced, unmatched
+        try:
+            current = json.loads(match.group(2))
+        except json.JSONDecodeError:
+            unmatched += 1
+            return match.group(0)
+        for path, payload in captures.items():
+            if payload.get("body") == current:
+                name = re.sub(r"^\d+-", "", path.stem)
+                payload = dict(payload, file=f"raw/{chapter}/{path.name}")
+                replaced += 1
+                return match.group(1) + block(payload)
+        unmatched += 1
+        return match.group(0)
+
+    updated = BLOCK.sub(repl, text)
+    chapter_file.write_text(updated, encoding="utf-8")
+    print(f"{chapter_file.name}: {replaced} blocks refreshed, {unmatched} unmatched")
+    return 0 if unmatched == 0 else 1
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("chapter")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--refresh", action="store_true",
+                        help="re-inline each response block from the capture it came from")
     args = parser.parse_args()
+
+    if args.refresh:
+        return refresh(args.chapter)
 
     chapter_file = next(API_DIR.glob(f"{args.chapter}-*.md"), None)
     if chapter_file is None:

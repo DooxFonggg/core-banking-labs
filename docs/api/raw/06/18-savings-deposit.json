@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "body": {
+    "officeId": 1,
+    "clientId": 4,
+    "savingsId": 3,
+    "resourceId": 5,
+    "changes": {
+      "paymentTypeId": 1
+    }
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/savingsaccounts/3/transactions?command=deposit"
+}

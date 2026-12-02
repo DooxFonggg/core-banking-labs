@@ -41,8 +41,8 @@
         "withdrawalFeeForTransfers": false,
         "allowOverdraft": false,
         "periodicAccrualAccounting": false,
-        "accrualBasedAccountingEnabled": false,
         "upfrontAccrualAccounting": false,
+        "accrualBasedAccountingEnabled": false,
         "cashBasedAccountingEnabled": false
       },
       {
@@ -51,8 +51,8 @@
         "withdrawalFeeForTransfers": false,
         "allowOverdraft": false,
         "periodicAccrualAccounting": false,
-        "accrualBasedAccountingEnabled": false,
         "upfrontAccrualAccounting": false,
+        "accrualBasedAccountingEnabled": false,
         "cashBasedAccountingEnabled": false
       }
     ],

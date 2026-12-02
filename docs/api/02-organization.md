@@ -75,7 +75,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/offices"
 ]
 ```
 
-`hierarchy` là chuỗi `parent.name` nối bằng dấu chấm — dùng để vẽ cây mà không cần đệ quy.
+`hierarchy` là chuỗi **id** của các cấp trên, kẹp giữa hai dấu chấm (`".2."` = con của office 2). Tên đọc được nằm ở `nameDecorated` (`"....Lab Branch Docs 5956"`) — dùng `nameDecorated` để hiện cây, `hierarchy` để sắp thứ tự.
 
 ### `POST /v1/offices`
 
@@ -105,7 +105,7 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 ### Đọc một office
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/offices/1"
+curl -k -s -u mifos:password -H "$TENANT" "$API/offices/2"
 ```
 
 **Response thật.** ```json
@@ -173,28 +173,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/currencies"
       "nameCode": "currency.AOA",
       "displayLabel": "Angolan Kwanza [AOA]"
     },
-    {
-      "code": "ARS",
-      "name": "Argentine Peso",
-      "decimalPlaces": 2,
-      "displaySymbol": "$",
-      "nameCode": "currency.ARS",
-      "displayLabel": "Argentine Peso ($)"
-    },
-    {
-      "code": "AMD",
-      "name": "Armenian Dram",
-      "decimalPlaces": 2,
-      "nameCode": "currency.AMD",
-      "displayLabel": "Armenian Dram [AMD]"
-    },
-    {
-      "code": "AWG",
-      "name": "Aruban Guilder",
-      "decimalPlaces": 2,
-      "nameCode": "currency.AWG",
-*Còn 1127 dòng — đọc đầy đủ ở `docs/api/raw/02/03-currencies-read.json`.*
 ```
+
+*Còn 1147 dòng — đọc đầy đủ ở `docs/api/raw/02/04-currencies-read.json`.*
 
 `selectedCurrencyOptions` = đang bật, `currencyOptions` = có thể bật.
 
@@ -234,11 +215,6 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/codes" | head -40
     "systemDefined": true
   },
   {
-    "id": 51,
-    "name": "AddressType",
-    "systemDefined": false
-  },
-  {
     "id": 7,
     "name": "AssetAccountTags",
     "systemDefined": true
@@ -272,23 +248,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/codes" | head -40
     "id": 19,
     "name": "ClientRejectReason",
     "systemDefined": true
-  },
-  {
-    "id": 18,
-    "name": "ClientSubStatus",
-    "systemDefined": true
-  },
-  {
-    "id": 16,
-    "name": "ClientType",
-    "systemDefined": true
-  },
-  {
-    "id": 20,
-    "name": "ClientWithdrawReason",
-    "systemDefined": true
-*Còn 192 dòng — đọc đầy đủ ở `docs/api/raw/02/04-codes-list.json`.*
 ```
+
+*Còn 207 dòng — đọc đầy đủ ở `docs/api/raw/02/06-codes-list.json`.*
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
@@ -304,7 +266,7 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"name":"Working capital","position":1,"isActive":true}' \
-  "$API/codes/49/codevalues"
+  "$API/codes/50/codevalues"
 ```
 
 **Response thật.** ```json
@@ -355,7 +317,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/paymenttypes"
 ]
 ```
 
-Seed mặc định có 3: `Cash` (1), `Cheque`, `Transfer`. `core-flow.sh` dùng `paymentTypeId: 1`.
+Seed của bản này có 3 dòng: **Money Transfer** (1), **Repayment Adjustment Chargeback** (2), **Repayment Adjustment Refund** (3). `core-flow.sh` dùng `paymentTypeId: 1`, tức *Money Transfer* — không phải "Cash" như tên biến gợi ý.
 
 ## 6. Staff
 
@@ -380,7 +342,7 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
   -d '{"name":"Lab Docs Holiday","fromDate":"25 December 2026","toDate":"25 December 2026",
-       "reschedulingType":1,"dateFormat":"dd MMMM yyyy","locale":"en"}' \
+       "reschedulingType":1,"offices":[1],"dateFormat":"dd MMMM yyyy","locale":"en"}' \
   "$API/holidays"
 ```
 
@@ -444,32 +406,13 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/configurations" | head -30
     {
       "name": "allow-transactions-on-non-workingday",
       "enabled": false,
-      "value": 0,
-      "id": 8,
-      "trapDoor": false
-    },
-    {
-      "name": "constraint-approach-for-datatables",
-      "enabled": false,
-      "value": 0,
-      "id": 9,
-      "trapDoor": false
-    },
-    {
-      "name": "penalty-wait-period",
-      "enabled": true,
-      "value": 2,
-      "id": 10,
-      "trapDoor": false
-    },
-    {
-      "name": "force-password-reset-days",
-*Còn 647 dòng — đọc đầy đủ ở `docs/api/raw/02/08-configurations-list.json`.*
 ```
+
+*Còn 667 dòng — đọc đầy đủ ở `docs/api/raw/02/14-configurations-list.json`.*
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -X PUT -d '{"enabled":false}' "$API/configurations/name/enable-business-date"
+  -X PUT -d '{"enabled":true}' "$API/configurations/name/enable-business-date"
 ```
 
 **Response thật.** ```json
@@ -497,31 +440,12 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/businessdate"
 ```
 
 **Response thật.** ```json
-[
-  {
-    "description": "Business Date",
-    "type": "BUSINESS_DATE",
-    "date": [
-      2026,
-      12,
-      2
-    ]
-  },
-  {
-    "description": "Close of Business Date",
-    "type": "COB_DATE",
-    "date": [
-      2026,
-      12,
-      1
-    ]
-  }
-]
+[]
 ```
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"type":"BUSINESS_DATE","date":"01 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
+  -d '{"type":"BUSINESS_DATE","date":"02 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
   "$API/businessdate"
 ```
 
@@ -598,28 +522,9 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/jobs"
   {
     "jobId": 7,
     "displayName": "Transfer Fee For Loans From Savings",
-    "shortName": "LA_TFFS",
-    "nextRunTime": "2026-12-02T18:31:00Z",
-    "cronExpression": "0 1 0 1/1 * ? *",
-    "active": true,
-    "currentlyRunning": false
-  },
-  {
-    "jobId": 8,
-    "displayName": "Pay Due Savings Charges",
-    "shortName": "SA_PDCH",
-    "nextRunTime": "2026-12-03T06:30:00Z",
-    "cronExpression": "0 0 12 * * ?",
-    "active": true,
-    "currentlyRunning": false
-  },
-  {
-    "jobId": 9,
-    "displayName": "Update Accounting Running Balances",
-    "shortName": "ACC_RBAL",
-    "nextRunTime": "2026-12-02T18:31:00Z",
-*Còn 337 dòng — đọc đầy đủ ở `docs/api/raw/02/10-jobs-list.json`.*
 ```
+
+*Còn 357 dòng — đọc đầy đủ ở `docs/api/raw/02/18-jobs-list.json`.*
 
 | Field | Nghĩa |
 | :--- | :--- |

@@ -29,7 +29,7 @@ INTERNAL_PREFIX = "/v1/internal"
 LAB_NEEDS_CONFIG = {
     "SMS", "Notification", "Hooks", "External Services",
     "Credit Bureau Integration", "Inter Operation", "Tenant OIDC Configuration",
-    "Run Reports", "Internal COB", "Working Capital Loan Internal COB Api",
+    "Internal COB", "Working Capital Loan Internal COB Api",
 }
 
 
@@ -127,7 +127,7 @@ def render(rows, spec_version):
     for index, row in enumerate(rows, 1):
         lines.append(
             f"| {index} | `{row['method']}` | `{row['path']}` | {row['tag']} | "
-            f"{row['summary'].replace('|', '/')} | {row['chapter']} | `{row['tier']}` | {row['lab']} |"
+            f"{' '.join(row['summary'].split()).replace('|', '/')} | {row['chapter']} | `{row['tier']}` | {row['lab']} |"
         )
     return "\n".join(lines) + "\n"
 
@@ -152,6 +152,17 @@ def main():
     print(summary)
 
     if args.check:
+        # Check the file, not just the spec: a row that wraps would render as two
+        # lines and a reader counting rows would see fewer than 971.
+        if not OUT.exists():
+            print(f"missing {OUT.name} — run without --check")
+            return 1
+        written = sum(1 for line in OUT.read_text(encoding="utf-8").splitlines()
+                      if line.startswith("| ") and line.count("|") == 9
+                      and line.split("|")[1].strip().isdigit())
+        if written != total:
+            print(f"{OUT.name} has {written} rows, spec has {total}")
+            return 1
         return 0 if (total, duplicates, unassigned) == (971, 0, 0) else 1
 
     version = spec.get("info", {}).get("version", "unknown")

@@ -98,5 +98,67 @@
       "summary",
       "transactions"
     ]
+  },
+  {
+    "name": "savings-submit",
+    "method": "POST",
+    "path": "/v1/savingsaccounts",
+    "once": true,
+    "save": "newSavings",
+    "body": {
+      "clientId": "$seed.clientB",
+      "productId": 1,
+      "locale": "en",
+      "dateFormat": "dd MMMM yyyy",
+      "submittedOnDate": "02 December 2026"
+    }
+  },
+  {
+    "name": "savings-approve",
+    "method": "POST",
+    "path": "/v1/savingsaccounts/$run.newSavings?command=approve",
+    "once": true,
+    "body": {
+      "approvedOnDate": "02 December 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
+  },
+  {
+    "name": "savings-activate",
+    "method": "POST",
+    "path": "/v1/savingsaccounts/$run.newSavings?command=activate",
+    "once": true,
+    "body": {
+      "activatedOnDate": "02 December 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
+  },
+  {
+    "name": "savings-deposit",
+    "method": "POST",
+    "path": "/v1/savingsaccounts/$run.newSavings/transactions?command=deposit",
+    "once": true,
+    "body": {
+      "transactionDate": "02 December 2026",
+      "transactionAmount": 1000.0,
+      "paymentTypeId": 1,
+      "locale": "en",
+      "dateFormat": "dd MMMM yyyy"
+    }
+  },
+  {
+    "name": "savings-withdrawal",
+    "method": "POST",
+    "path": "/v1/savingsaccounts/$run.newSavings/transactions?command=withdrawal",
+    "once": true,
+    "body": {
+      "transactionDate": "02 December 2026",
+      "transactionAmount": 200.0,
+      "paymentTypeId": 1,
+      "locale": "en",
+      "dateFormat": "dd MMMM yyyy"
+    }
   }
 ]
