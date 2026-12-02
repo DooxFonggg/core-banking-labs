@@ -1,0 +1,154 @@
+{
+  "status": 200,
+  "body": {
+    "columnHeaders": [
+      {
+        "columnName": "Office/Branch",
+        "columnType": "TEXT",
+        "columnDisplayType": "TEXT",
+        "isColumnNullable": false,
+        "isColumnPrimaryKey": false,
+        "isColumnUnique": false,
+        "isColumnIndexed": false,
+        "columnValues": []
+      },
+      {
+        "columnName": "Client Account No.",
+        "columnType": "VARCHAR",
+        "columnDisplayType": "STRING",
+        "isColumnNullable": false,
+        "isColumnPrimaryKey": false,
+        "isColumnUnique": false,
+        "isColumnIndexed": false,
+        "columnValues": []
+      },
+      {
+        "columnName": "name",
+        "columnType": "VARCHAR",
+        "columnDisplayType": "STRING",
+        "isColumnNullable": false,
+        "isColumnPrimaryKey": false,
+        "isColumnUnique": false,
+        "isColumnIndexed": false,
+        "columnValues": []
+      },
+      {
+        "columnName": "Status",
+        "columnType": "VARCHAR",
+        "columnDisplayType": "STRING",
+        "isColumnNullable": false,
+        "isColumnPrimaryKey": false,
+        "isColumnUnique": false,
+        "isColumnIndexed": false,
+        "columnValues": []
+      },
+      {
+        "columnName": "Activation",
+        "columnType": "DATE",
+        "columnDisplayType": "DATE",
+        "isColumnNullable": false,
+        "isColumnPrimaryKey": false,
+        "isColumnUnique": false,
+        "isColumnIndexed": false,
+        "columnValues": []
+      },
+      {
+        "columnName": "External Id",
+        "columnType": "VARCHAR",
+        "columnDisplayType": "STRING",
+        "isColumnNullable": false,
+        "isColumnPrimaryKey": false,
+        "isColumnUnique": false,
+        "isColumnIndexed": false,
+        "columnValues": []
+      }
+    ],
+    "data": [
+      {
+        "row": [
+          "Head Office",
+          "000000001",
+          "Lab Customer A 05612",
+          "Active",
+          [
+            2026,
+            12,
+            2
+          ],
+          null
+        ]
+      },
+      {
+        "row": [
+          "Head Office",
+          "000000002",
+          "Lab Customer B 05612",
+          "Active",
+          [
+            2026,
+            12,
+            2
+          ],
+          null
+        ]
+      },
+      {
+        "row": [
+          "Head Office",
+          "000000003",
+          "Lab Customer A 05648",
+          "Active",
+          [
+            2026,
+            12,
+            2
+          ],
+          null
+        ]
+      },
+      {
+        "row": [
+          "Head Office",
+          "000000004",
+          "Lab Customer B 05648",
+          "Active",
+          [
+            2026,
+            12,
+            2
+          ],
+          null
+        ]
+      },
+      {
+        "row": [
+          "Head Office",
+          "000000006",
+          "Lab Docs Customer",
+          "Active",
+          [
+            2026,
+            12,
+            2
+          ],
+          null
+        ]
+      },
+      {
+        "row": [
+          "Head Office",
+          "000000007",
+          "Lab Docs Customer",
+          "Active",
+          [
+            2026,
+            12,
+            2
+          ],
+          null
+        ]
+      }
+    ]
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/runreports/Client%20Listing?R_officeId=1"
+}

@@ -1,0 +1,148 @@
+{
+  "status": 200,
+  "body": {
+    "glAccountOptions": {
+      "liabilityAccountOptions": [
+        {
+          "id": 4,
+          "name": "2001 Customer Savings Control",
+          "glCode": "2001",
+          "disabled": false,
+          "manualEntriesAllowed": true,
+          "type": {
+            "id": 2,
+            "code": "accountType.liability",
+            "value": "LIABILITY"
+          },
+          "usage": {
+            "id": 1,
+            "code": "accountUsage.detail",
+            "value": "DETAIL"
+          },
+          "description": "",
+          "nameDecorated": "2001 Customer Savings Control"
+        }
+      ],
+      "expenseAccountOptions": [
+        {
+          "id": 6,
+          "name": "5001 Interest Expense",
+          "glCode": "5001",
+          "disabled": false,
+          "manualEntriesAllowed": true,
+          "type": {
+            "id": 5,
+            "code": "accountType.expense",
+            "value": "EXPENSE"
+          },
+          "usage": {
+            "id": 1,
+            "code": "accountUsage.detail",
+            "value": "DETAIL"
+          },
+          "description": "",
+          "nameDecorated": "5001 Interest Expense"
+        }
+      ],
+      "assetAccountOptions": [
+        {
+          "id": 1,
+          "name": "1001 Cash at Vault",
+          "glCode": "1001",
+          "disabled": false,
+          "manualEntriesAllowed": true,
+          "type": {
+            "id": 1,
+            "code": "accountType.asset",
+            "value": "ASSET"
+          },
+          "usage": {
+            "id": 1,
+            "code": "accountUsage.detail",
+            "value": "DETAIL"
+          },
+          "description": "",
+          "nameDecorated": "1001 Cash at Vault"
+        },
+        {
+          "id": 3,
+          "name": "1101 Loan Portfolio",
+          "glCode": "1101",
+          "disabled": false,
+          "manualEntriesAllowed": true,
+          "type": {
+            "id": 1,
+            "code": "accountType.asset",
+            "value": "ASSET"
+          },
+          "usage": {
+            "id": 1,
+            "code": "accountUsage.detail",
+            "value": "DETAIL"
+          },
+          "description": "",
+          "nameDecorated": "1101 Loan Portfolio"
+        }
+      ],
+      "incomeAccountOptions": [
+        {
+          "id": 5,
+          "name": "4001 Interest Income",
+          "glCode": "4001",
+          "disabled": false,
+          "manualEntriesAllowed": true,
+          "type": {
+            "id": 4,
+            "code": "accountType.income",
+            "value": "INCOME"
+          },
+          "usage": {
+            "id": 1,
+            "code": "accountUsage.detail",
+            "value": "DETAIL"
+          },
+          "description": "",
+          "nameDecorated": "4001 Interest Income"
+        }
+      ]
+    },
+    "financialActivityOptions": [
+      {
+        "id": 100,
+        "name": "assetTransfer",
+        "mappedGLAccountType": "ASSET"
+      },
+      {
+        "id": 200,
+        "name": "liabilityTransfer",
+        "mappedGLAccountType": "LIABILITY"
+      },
+      {
+        "id": 101,
+        "name": "cashAtMainVault",
+        "mappedGLAccountType": "ASSET"
+      },
+      {
+        "id": 102,
+        "name": "cashAtTeller",
+        "mappedGLAccountType": "ASSET"
+      },
+      {
+        "id": 300,
+        "name": "openingBalancesTransferContra",
+        "mappedGLAccountType": "EQUITY"
+      },
+      {
+        "id": 103,
+        "name": "fundSource",
+        "mappedGLAccountType": "ASSET"
+      },
+      {
+        "id": 201,
+        "name": "payableDividends",
+        "mappedGLAccountType": "LIABILITY"
+      }
+    ]
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/financialactivityaccounts/template"
+}

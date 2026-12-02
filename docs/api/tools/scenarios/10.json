@@ -1,0 +1,46 @@
+[
+  {
+    "name": "wc-products",
+    "method": "GET",
+    "path": "/v1/working-capital-loan-products",
+    "verify": true
+  },
+  {
+    "name": "wc-loans",
+    "method": "GET",
+    "path": "/v1/working-capital-loans",
+    "verify": true
+  },
+  {
+    "name": "eao-list",
+    "method": "GET",
+    "path": "/v1/external-asset-owners",
+    "verify": true
+  },
+  {
+    "name": "credit-bureau-config",
+    "method": "GET",
+    "path": "/v1/creditbureau-configurations",
+    "verify": true,
+    "expect": 404
+  },
+  {
+    "name": "delinquency-buckets",
+    "method": "GET",
+    "path": "/v1/delinquency/buckets",
+    "verify": true
+  },
+  {
+    "name": "delinquency-ranges",
+    "method": "GET",
+    "path": "/v1/delinquency/ranges",
+    "verify": true
+  },
+  {
+    "name": "interop-identifiers",
+    "method": "GET",
+    "path": "/v1/interoperation/transactions",
+    "verify": true,
+    "expect": 404
+  }
+]

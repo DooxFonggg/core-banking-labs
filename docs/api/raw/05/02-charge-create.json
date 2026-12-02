@@ -1,0 +1,7 @@
+{
+  "status": 200,
+  "body": {
+    "resourceId": 1
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/charges"
+}

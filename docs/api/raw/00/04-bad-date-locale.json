@@ -1,0 +1,19 @@
+{
+  "status": 400,
+  "body": {
+    "developerMessage": "The request was invalid. This typically will happen due to validation errors which are provided.",
+    "httpStatusCode": "400",
+    "defaultUserMessage": "Validation errors exist.",
+    "userMessageGlobalisationCode": "validation.msg.validation.errors.exist",
+    "errors": [
+      {
+        "developerMessage": "The parameter `locale` has an invalid language value en-US .",
+        "defaultUserMessage": "locale",
+        "userMessageGlobalisationCode": "validation.msg.invalid.locale.format",
+        "parameterName": "en-US",
+        "args": []
+      }
+    ]
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/journalentries?fromDate=01%20November%202026&toDate=02%20December%202026&dateFormat=dd%20MMMM%20yyyy&locale=en-US"
+}

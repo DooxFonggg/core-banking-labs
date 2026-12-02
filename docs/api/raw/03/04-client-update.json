@@ -1,0 +1,23 @@
+{
+  "status": 403,
+  "body": {
+    "developerMessage": "The request caused a data integrity issue to be fired by the database.",
+    "httpStatusCode": "403",
+    "defaultUserMessage": "Client with mobileNo `+84900000001` already exists",
+    "userMessageGlobalisationCode": "error.msg.client.duplicate.mobileNo",
+    "errors": [
+      {
+        "developerMessage": "The request caused a data integrity issue to be fired by the database.",
+        "defaultUserMessage": "Client with mobileNo `+84900000001` already exists",
+        "userMessageGlobalisationCode": "error.msg.client.duplicate.mobileNo",
+        "parameterName": "mobileNo",
+        "args": [
+          {
+            "value": "+84900000001"
+          }
+        ]
+      }
+    ]
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/clients/7"
+}

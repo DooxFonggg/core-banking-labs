@@ -1,0 +1,28 @@
+{
+  "status": 200,
+  "body": {
+    "username": "mifos",
+    "userId": 1,
+    "base64EncodedAuthenticationKey": "bWlmb3M6cGFzc3dvcmQ=",
+    "authenticated": true,
+    "officeId": 1,
+    "officeName": "Head Office",
+    "roles": [
+      {
+        "id": 1,
+        "name": "Super user",
+        "description": "This role provides all application permissions.",
+        "disabled": false
+      }
+    ],
+    "permissions": [
+      "ALL_FUNCTIONS",
+      "FORCE_WITHDRAWAL_SAVINGSACCOUNT",
+      "FORCE_WITHDRAWAL_SAVINGSACCOUNT_CHECKER",
+      "FACTOR_PASSWORD"
+    ],
+    "shouldRenewPassword": false,
+    "isTwoFactorAuthenticationRequired": false
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/authentication"
+}

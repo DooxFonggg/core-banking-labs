@@ -1,0 +1,26 @@
+[
+  {
+    "out": "01-login",
+    "hash": "#/login",
+    "waitFor": "input",
+    "settle": 2.0
+  },
+  {
+    "out": "01-users-list",
+    "hash": "#/appusers",
+    "waitFor": "table",
+    "settle": 2.5
+  },
+  {
+    "out": "01-user-create",
+    "hash": "#/appusers/create",
+    "waitFor": "form",
+    "settle": 2.5
+  },
+  {
+    "out": "01-roles-permissions",
+    "hash": "#/system/roles-and-permissions",
+    "waitFor": "table",
+    "settle": 2.5
+  }
+]

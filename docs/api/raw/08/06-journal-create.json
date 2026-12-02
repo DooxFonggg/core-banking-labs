@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "body": {
+    "officeId": 1,
+    "transactionId": "a35d308d04e3"
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/journalentries"
+}

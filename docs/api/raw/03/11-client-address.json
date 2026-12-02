@@ -1,0 +1,19 @@
+{
+  "status": 400,
+  "body": {
+    "developerMessage": "The request was invalid. This typically will happen due to validation errors which are provided.",
+    "httpStatusCode": "400",
+    "defaultUserMessage": "Validation errors exist.",
+    "userMessageGlobalisationCode": "validation.msg.validation.errors.exist",
+    "errors": [
+      {
+        "developerMessage": "The parameter 'addressTypeId' is mandatory",
+        "defaultUserMessage": "The parameter 'addressTypeId' is mandatory",
+        "userMessageGlobalisationCode": "org.apache.fineract.portfolio.address.create.assertion.address-type-id-required",
+        "parameterName": "addressTypeId",
+        "args": []
+      }
+    ]
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/client/7/addresses"
+}

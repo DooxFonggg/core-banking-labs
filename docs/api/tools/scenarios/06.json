@@ -1,0 +1,102 @@
+[
+  {
+    "name": "savings-list",
+    "method": "GET",
+    "path": "/v1/savingsaccounts?limit=5",
+    "verify": true,
+    "keys": [
+      "totalFilteredRecords",
+      "pageItems"
+    ]
+  },
+  {
+    "name": "savings-read",
+    "method": "GET",
+    "path": "/v1/savingsaccounts/$seed.savings",
+    "verify": true,
+    "keys": [
+      "id",
+      "accountNo",
+      "status",
+      "summary"
+    ]
+  },
+  {
+    "name": "savings-transactions",
+    "method": "GET",
+    "path": "/v1/savingsaccounts/$seed.savings/transactions",
+    "verify": true,
+    "expect": 405
+  },
+  {
+    "name": "savings-transaction-template",
+    "method": "GET",
+    "path": "/v1/savingsaccounts/$seed.savings/transactions/template?command=deposit",
+    "verify": true
+  },
+  {
+    "name": "savings-template",
+    "method": "GET",
+    "path": "/v1/savingsaccounts/template?clientId=$seed.clientA",
+    "verify": true
+  },
+  {
+    "name": "account-transfers-list",
+    "method": "GET",
+    "path": "/v1/accounttransfers",
+    "verify": true
+  },
+  {
+    "name": "standing-instructions-list",
+    "method": "GET",
+    "path": "/v1/standinginstructions",
+    "verify": true
+  },
+  {
+    "name": "standing-instructions-template",
+    "method": "GET",
+    "path": "/v1/standinginstructions/template?fromAccountType=2&fromClientId=$seed.clientA",
+    "verify": true
+  },
+  {
+    "name": "fixed-deposits-list",
+    "method": "GET",
+    "path": "/v1/fixeddepositaccounts",
+    "verify": true
+  },
+  {
+    "name": "recurring-deposits-list",
+    "method": "GET",
+    "path": "/v1/recurringdepositaccounts",
+    "verify": true
+  },
+  {
+    "name": "share-accounts-list",
+    "method": "GET",
+    "path": "/v1/accounts/share",
+    "verify": true
+  },
+  {
+    "name": "onhold-transactions",
+    "method": "GET",
+    "path": "/v1/savingsaccounts/$seed.savings/onholdtransactions",
+    "verify": true
+  },
+  {
+    "name": "standing-instruction-history",
+    "method": "GET",
+    "path": "/v1/standinginstructionrunhistory",
+    "verify": true
+  },
+  {
+    "name": "savings-detail-with-transactions",
+    "method": "GET",
+    "path": "/v1/savingsaccounts/$seed.savings?associations=transactions",
+    "verify": true,
+    "keys": [
+      "id",
+      "summary",
+      "transactions"
+    ]
+  }
+]

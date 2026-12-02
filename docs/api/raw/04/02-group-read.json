@@ -1,0 +1,43 @@
+{
+  "status": 200,
+  "body": {
+    "id": 5,
+    "accountNo": "000000005",
+    "name": "Lab Docs Group 6277",
+    "status": {
+      "id": 300,
+      "code": "clientStatusType.active",
+      "value": "Active"
+    },
+    "active": true,
+    "activationDate": [
+      2026,
+      12,
+      2
+    ],
+    "officeId": 1,
+    "officeName": "Head Office",
+    "hierarchy": ".5.",
+    "groupLevel": "2",
+    "timeline": {
+      "submittedOnDate": [
+        2026,
+        12,
+        1
+      ],
+      "submittedByUsername": "mifos",
+      "submittedByFirstname": "App",
+      "submittedByLastname": "Administrator",
+      "activatedOnDate": [
+        2026,
+        12,
+        2
+      ],
+      "activatedByUsername": "mifos",
+      "activatedByFirstname": "App",
+      "activatedByLastname": "Administrator"
+    },
+    "childGroup": false
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/groups/5"
+}

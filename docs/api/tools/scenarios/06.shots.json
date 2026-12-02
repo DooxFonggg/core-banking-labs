@@ -1,0 +1,32 @@
+[
+  {
+    "out": "06-savings-list",
+    "hash": "#/clients/3/savings-accounts",
+    "waitFor": "table",
+    "settle": 3.0
+  },
+  {
+    "out": "06-savings-create",
+    "hash": "#/clients/3/savings-accounts/create",
+    "waitFor": "form",
+    "settle": 3.0
+  },
+  {
+    "out": "06-fixed-deposits",
+    "hash": "#/clients/3/fixed-deposits-accounts",
+    "waitFor": "mat-sidenav",
+    "settle": 3.0
+  },
+  {
+    "out": "06-recurring-deposits",
+    "hash": "#/clients/3/recurring-deposits-accounts",
+    "waitFor": "mat-sidenav",
+    "settle": 3.0
+  },
+  {
+    "out": "06-share-accounts",
+    "hash": "#/clients/3/shares-accounts",
+    "waitFor": "mat-sidenav",
+    "settle": 3.0
+  }
+]

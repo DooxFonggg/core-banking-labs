@@ -1,0 +1,31 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "id": 1,
+      "name": "Head Office",
+      "nameDecorated": "Head Office",
+      "externalId": "1",
+      "openingDate": [
+        2009,
+        1,
+        1
+      ],
+      "hierarchy": "."
+    },
+    {
+      "id": 2,
+      "name": "Lab Branch Docs 5956",
+      "nameDecorated": "....Lab Branch Docs 5956",
+      "openingDate": [
+        2026,
+        12,
+        1
+      ],
+      "hierarchy": ".2.",
+      "parentId": 1,
+      "parentName": "Head Office"
+    }
+  ],
+  "url": "https://localhost:8444/fineract-provider/api/v1/offices"
+}

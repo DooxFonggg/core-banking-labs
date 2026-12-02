@@ -1,0 +1,36 @@
+{
+  "status": 200,
+  "body": {
+    "clientId": 3,
+    "clientName": "Lab Customer A 05648",
+    "nominalAnnualInterestRate": 0,
+    "withdrawalFeeForTransfers": false,
+    "allowOverdraft": false,
+    "enforceMinRequiredBalance": false,
+    "lienAllowed": false,
+    "withHoldTax": false,
+    "isDormancyTrackingActive": false,
+    "productOptions": [
+      {
+        "id": 1,
+        "name": "Lab Savings 05612",
+        "withdrawalFeeForTransfers": false,
+        "allowOverdraft": false,
+        "enforceMinRequiredBalance": false,
+        "lienAllowed": false,
+        "withHoldTax": false
+      },
+      {
+        "id": 2,
+        "name": "Lab Savings 05648",
+        "withdrawalFeeForTransfers": false,
+        "allowOverdraft": false,
+        "enforceMinRequiredBalance": false,
+        "lienAllowed": false,
+        "withHoldTax": false
+      }
+    ],
+    "chargeOptions": []
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/savingsaccounts/template?clientId=3"
+}

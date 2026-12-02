@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Run a chapter's API scenario against the live stack and store real responses.
+
+    python3 docs/api/tools/capture.py 03            # run scenario, store raw responses
+    python3 docs/api/tools/capture.py 03 --verify   # read-only entries must still answer
+
+Each entry of `tools/scenarios/<chapter>.json`:
+
+    {"name": "client-create", "method": "POST", "path": "/v1/clients",
+     "body": {...}, "once": true, "expect": 200}
+
+`once` means "this operation changes state, never replay it": the stored raw
+file is reused, so a second run cannot approve the same loan twice.
+`verify` marks read-only entries that every run must re-check.
+
+Raw files hold the real answer, including failures:
+
+    {"status": 400, "body": {...}, "url": "..."}
+"""
+import argparse
+import base64
+import json
+import pathlib
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.request
+
+TOOLS = pathlib.Path(__file__).resolve().parent
+API_DIR = TOOLS.parent
+RAW = API_DIR / "raw"
+
+USER = "mifos"
+PASSWORD = "password"
+TENANT = "default"
+
+
+def env(name, default):
+    for line in (API_DIR.parent.parent / ".env").read_text(encoding="utf-8").splitlines():
+        if line.startswith(name + "="):
+            return line.split("=", 1)[1].strip()
+    return default
+
+
+PORT = env("FINERACT_HTTPS_PORT", "8444")
+ROOT = f"https://localhost:{PORT}/fineract-provider"
+BASE = ROOT + "/api/v1"
+
+TLS = ssl.create_default_context()
+TLS.check_hostname = False
+TLS.verify_mode = ssl.CERT_NONE
+
+
+def call(method, path, body=None, timeout=30, omit=None):
+    # Scenario paths come straight from the OpenAPI spec, which spells the version
+    # (`/v1/clients`, `/v2/search`); BASE already carries `/api/v1`.
+    url = (ROOT + "/api" + path) if path.startswith(("/v1/", "/v2/")) else BASE + path
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    token = base64.b64encode(f"{USER}:{PASSWORD}".encode()).decode()
+    headers = {
+        "Authorization": f"Basic {token}",
+        "Fineract-Platform-TenantId": TENANT,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    }
+    for name in omit or []:
+        headers.pop(name, None)
+    request = urllib.request.Request(url, data=data, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(request, context=TLS, timeout=timeout) as response:
+            text = response.read().decode("utf-8")
+            status = response.status
+    except urllib.error.HTTPError as error:
+        text = error.read().decode("utf-8")
+        status = error.code
+    except Exception as error:  # noqa: BLE001 - reported verbatim, never hidden
+        return 0, {"error": f"{type(error).__name__}: {error}"}
+    try:
+        return status, json.loads(text) if text.strip() else None
+    except json.JSONDecodeError:
+        return status, {"raw": text}
+
+
+SEED = RAW / "seed.json"
+
+
+def seed():
+    """Ids created by `core-flow.sh`; scenarios reference them as `$seed.clientA`."""
+    if not SEED.exists():
+        return {}
+    return json.loads(SEED.read_text(encoding="utf-8"))
+
+
+def substitute(value, values, run=None):
+    if isinstance(value, str):
+        for key, replacement in sorted(values.items(), key=lambda item: -len(item[0])):
+            value = value.replace("$seed." + key, str(replacement))
+        for key, replacement in sorted((run or {}).items(), key=lambda item: -len(item[0])):
+            value = value.replace("$run." + key, str(replacement))
+        if run and "ts" in run:
+            value = value.replace("$ts", str(run["ts"]))
+        return value
+    if isinstance(value, list):
+        return [substitute(item, values, run) for item in value]
+    if isinstance(value, dict):
+        return {key: substitute(item, values, run) for key, item in value.items()}
+    return value
+
+
+def load_scenario(chapter):
+    path = TOOLS / "scenarios" / f"{chapter}.json"
+    if not path.exists():
+        sys.exit(f"missing scenario {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("chapter")
+    parser.add_argument("--verify", action="store_true",
+                        help="re-check read-only entries only")
+    parser.add_argument("--force", action="store_true", help="replay once entries too")
+    args = parser.parse_args()
+
+    values = seed()
+    out_dir = RAW / args.chapter
+    out_dir.mkdir(parents=True, exist_ok=True)
+    run_file = out_dir / ".run.json"
+    run = json.loads(run_file.read_text(encoding="utf-8")) if run_file.exists() else {}
+    if "ts" not in run:
+        run["ts"] = int(time.time()) % 100000
+        run_file.write_text(json.dumps(run, indent=2), encoding="utf-8")
+    scenario = load_scenario(args.chapter)
+
+    if args.verify:
+        scenario = [e for e in scenario if e.get("verify")]
+
+    failures = 0
+    for index, entry in enumerate(scenario, 1):
+        target = out_dir / f"{index:02d}-{entry['name']}.json"
+        if entry.get("once") and target.exists() and not args.force:
+            print(f"skip  {entry['name']} (already captured)")
+            continue
+        resolved = substitute(entry, values, run)
+        omit = ["Fineract-Platform-TenantId"] if resolved.get("headerOverride") == "none" else None
+        status, body = call(resolved["method"], resolved["path"], resolved.get("body"), omit=omit)
+        if resolved.get("save") and isinstance(body, dict):
+            wanted = resolved.get("saveField")
+            sources = [wanted] if wanted else [
+                "resourceId", "clientId", "loanId", "savingsId", "accountId", "officeId", "subResourceId"]
+            for source in sources:
+                if source and source in body:
+                    run[resolved["save"]] = body[source]
+                    break
+            run_file.write_text(json.dumps(run, indent=2), encoding="utf-8")
+        target.write_text(json.dumps({"status": status, "body": body,
+                                      "url": (ROOT + "/api" + resolved["path"]) if resolved["path"].startswith(("/v1/", "/v2/")) else (BASE + resolved["path"])},
+                                     ensure_ascii=False, indent=2), encoding="utf-8")
+        expected = entry.get("expect", 200)
+        ok = status == expected
+        print(f"{'ok  ' if ok else 'FAIL'}  {resolved['method']:6} {resolved['path']} -> {status}")
+        if args.verify:
+            if not ok:
+                failures += 1
+            for key in entry.get("keys", []):
+                if not isinstance(body, dict) or key not in body:
+                    print(f"      missing key {key!r}")
+                    failures += 1
+    print(f"\n{len(scenario)} entries, {failures} failure(s)")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

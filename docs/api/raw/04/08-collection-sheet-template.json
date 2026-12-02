@@ -1,0 +1,55 @@
+{
+  "status": 200,
+  "body": {
+    "dueDate": "2026-12-01",
+    "clients": [
+      {
+        "clientId": 1,
+        "clientName": "Lab Customer A 05612",
+        "savings": [
+          {
+            "depositAccountType": "Saving Deposit"
+          }
+        ]
+      },
+      {
+        "clientId": 3,
+        "clientName": "Lab Customer A 05648",
+        "savings": [
+          {
+            "depositAccountType": "Saving Deposit"
+          }
+        ]
+      }
+    ],
+    "paymentTypeOptions": [
+      {
+        "id": 1,
+        "name": "Money Transfer",
+        "description": "Money Transfer",
+        "isCashPayment": false,
+        "position": 1,
+        "isSystemDefined": false
+      },
+      {
+        "id": 2,
+        "name": "Repayment Adjustment Chargeback",
+        "description": "Repayment Adjustment Chargeback",
+        "isCashPayment": false,
+        "position": 1,
+        "codeName": "REPAYMENT_ADJUSTMENT_CHARGEBACK",
+        "isSystemDefined": true
+      },
+      {
+        "id": 3,
+        "name": "Repayment Adjustment Refund",
+        "description": "Repayment Adjustment Refund",
+        "isCashPayment": false,
+        "position": 1,
+        "codeName": "REPAYMENT_ADJUSTMENT_REFUND",
+        "isSystemDefined": true
+      }
+    ]
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/collectionsheet?command=generateCollectionSheet"
+}

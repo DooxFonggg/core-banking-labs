@@ -1,0 +1,5 @@
+{
+  "status": 200,
+  "body": [],
+  "url": "https://localhost:8444/fineract-provider/api/v1/clients/7/familymembers"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "out": "02-offices",
+    "hash": "#/organization/offices",
+    "waitFor": "table",
+    "settle": 2.5
+  },
+  {
+    "out": "02-office-create",
+    "hash": "#/organization/offices/create",
+    "waitFor": "form",
+    "settle": 2.5
+  },
+  {
+    "out": "02-currencies",
+    "hash": "#/organization/currencies",
+    "waitFor": "form",
+    "settle": 2.5
+  },
+  {
+    "out": "02-codes",
+    "hash": "#/system/codes",
+    "waitFor": "table",
+    "settle": 2.5
+  },
+  {
+    "out": "02-global-config",
+    "hash": "#/system/configurations",
+    "waitFor": "table",
+    "settle": 2.5
+  },
+  {
+    "out": "02-scheduler",
+    "hash": "#/system/manage-jobs",
+    "waitFor": "table",
+    "settle": 2.5
+  }
+]

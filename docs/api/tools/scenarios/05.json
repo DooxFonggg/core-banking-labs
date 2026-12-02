@@ -1,0 +1,95 @@
+[
+  {
+    "name": "charges-list",
+    "method": "GET",
+    "path": "/v1/charges",
+    "verify": true
+  },
+  {
+    "name": "charge-create",
+    "method": "POST",
+    "path": "/v1/charges",
+    "once": true,
+    "save": "chargeId",
+    "body": {
+      "name": "Lab Docs Service Fee $ts",
+      "chargeAppliesTo": 1,
+      "chargeTimeType": 2,
+      "chargeCalculationType": 1,
+      "chargePaymentMode": 0,
+      "currencyCode": "USD",
+      "amount": 5,
+      "isActive": true,
+      "penalty": false,
+      "locale": "en"
+    }
+  },
+  {
+    "name": "loan-products-list",
+    "method": "GET",
+    "path": "/v1/loanproducts",
+    "verify": true
+  },
+  {
+    "name": "savings-products-list",
+    "method": "GET",
+    "path": "/v1/savingsproducts",
+    "verify": true
+  },
+  {
+    "name": "savings-product-template",
+    "method": "GET",
+    "path": "/v1/savingsproducts/template",
+    "verify": true
+  },
+  {
+    "name": "loan-product-template",
+    "method": "GET",
+    "path": "/v1/loanproducts/template",
+    "verify": true
+  },
+  {
+    "name": "fixed-deposit-products",
+    "method": "GET",
+    "path": "/v1/fixeddepositproducts",
+    "verify": true
+  },
+  {
+    "name": "recurring-deposit-products",
+    "method": "GET",
+    "path": "/v1/recurringdepositproducts",
+    "verify": true
+  },
+  {
+    "name": "tax-components",
+    "method": "GET",
+    "path": "/v1/taxes/component",
+    "verify": true
+  },
+  {
+    "name": "tax-groups",
+    "method": "GET",
+    "path": "/v1/taxes/group",
+    "verify": true
+  },
+  {
+    "name": "floating-rates",
+    "method": "GET",
+    "path": "/v1/floatingrates",
+    "verify": true
+  },
+  {
+    "name": "interest-rate-charts",
+    "method": "GET",
+    "path": "/v1/interestratecharts",
+    "verify": true,
+    "expect": 500
+  },
+  {
+    "name": "products-generic",
+    "method": "GET",
+    "path": "/v1/products/loans",
+    "verify": true,
+    "expect": 404
+  }
+]

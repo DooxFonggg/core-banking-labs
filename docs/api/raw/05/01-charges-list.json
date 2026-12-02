@@ -1,0 +1,52 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "id": 1,
+      "name": "Lab Docs Service Fee 6285",
+      "active": false,
+      "penalty": false,
+      "freeWithdrawal": false,
+      "isPaymentType": false,
+      "freeWithdrawalChargeFrequency": 0,
+      "restartFrequency": 0,
+      "restartFrequencyEnum": 0,
+      "currency": {
+        "code": "USD",
+        "name": "US Dollar",
+        "decimalPlaces": 2,
+        "displaySymbol": "$",
+        "nameCode": "currency.USD",
+        "displayLabel": "US Dollar ($)"
+      },
+      "amount": 5.0,
+      "chargeTimeType": {
+        "id": 2,
+        "code": "chargeTimeType.specifiedDueDate",
+        "value": "Specified due date"
+      },
+      "chargeAppliesTo": {
+        "id": 1,
+        "code": "chargeAppliesTo.loan",
+        "value": "Loan"
+      },
+      "chargeCalculationType": {
+        "id": 1,
+        "code": "chargeCalculationType.flat",
+        "value": "Flat"
+      },
+      "chargePaymentMode": {
+        "id": 0,
+        "code": "chargepaymentmode.regular",
+        "value": "Regular"
+      },
+      "amortizationPeriodType": {
+        "id": "NONE",
+        "code": "chargeAmortizationPeriodType.none",
+        "value": "None"
+      },
+      "overdueInstallmentCharge": false
+    }
+  ],
+  "url": "https://localhost:8444/fineract-provider/api/v1/charges"
+}

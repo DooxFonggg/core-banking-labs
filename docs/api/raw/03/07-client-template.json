@@ -1,0 +1,88 @@
+{
+  "status": 200,
+  "body": {
+    "activationDate": [
+      2026,
+      12,
+      2
+    ],
+    "isStaff": false,
+    "officeId": 1,
+    "officeOptions": [
+      {
+        "id": 1,
+        "name": "Head Office",
+        "nameDecorated": "Head Office"
+      },
+      {
+        "id": 2,
+        "name": "Lab Branch Docs 5956",
+        "nameDecorated": "....Lab Branch Docs 5956"
+      }
+    ],
+    "staffOptions": [
+      {
+        "id": 1,
+        "firstname": "Lab",
+        "lastname": "Officer",
+        "displayName": "Officer, Lab",
+        "officeId": 1,
+        "officeName": "Head Office",
+        "isLoanOfficer": true,
+        "isActive": true,
+        "joiningDate": "2026-12-01",
+        "dateFormat": "dd MMMM yyyy"
+      }
+    ],
+    "savingProductOptions": [
+      {
+        "id": 1,
+        "name": "Lab Savings 05612",
+        "withdrawalFeeForTransfers": false,
+        "allowOverdraft": false,
+        "periodicAccrualAccounting": false,
+        "accrualBasedAccountingEnabled": false,
+        "upfrontAccrualAccounting": false,
+        "cashBasedAccountingEnabled": false
+      },
+      {
+        "id": 2,
+        "name": "Lab Savings 05648",
+        "withdrawalFeeForTransfers": false,
+        "allowOverdraft": false,
+        "periodicAccrualAccounting": false,
+        "accrualBasedAccountingEnabled": false,
+        "upfrontAccrualAccounting": false,
+        "cashBasedAccountingEnabled": false
+      }
+    ],
+    "genderOptions": [],
+    "clientTypeOptions": [],
+    "clientClassificationOptions": [],
+    "clientNonPersonConstitutionOptions": [],
+    "clientNonPersonMainBusinessLineOptions": [],
+    "clientLegalFormOptions": [
+      {
+        "id": 1,
+        "code": "legalFormType.person",
+        "value": "Person"
+      },
+      {
+        "id": 2,
+        "code": "legalFormType.entity",
+        "value": "Entity"
+      }
+    ],
+    "familyMemberOptions": {
+      "relationshipIdOptions": [],
+      "genderIdOptions": [],
+      "maritalStatusIdOptions": [],
+      "professionIdOptions": []
+    },
+    "address": [
+      null
+    ],
+    "isAddressEnabled": false
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/clients/template"
+}

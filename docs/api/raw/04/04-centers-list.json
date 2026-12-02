@@ -1,0 +1,54 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "id": 2,
+      "accountNo": "000000002",
+      "name": "Lab Docs Center",
+      "officeId": 1,
+      "officeName": "Head Office",
+      "hierarchy": ".2.",
+      "status": {
+        "id": 100,
+        "code": "groupingStatusType.pending",
+        "value": "Pending"
+      },
+      "active": false,
+      "timeline": {
+        "submittedOnDate": [
+          2026,
+          12,
+          2
+        ],
+        "submittedByUsername": "mifos",
+        "submittedByFirstname": "App",
+        "submittedByLastname": "Administrator"
+      }
+    },
+    {
+      "id": 6,
+      "accountNo": "000000006",
+      "name": "Lab Docs Center 6277",
+      "officeId": 1,
+      "officeName": "Head Office",
+      "hierarchy": ".6.",
+      "status": {
+        "id": 100,
+        "code": "groupingStatusType.pending",
+        "value": "Pending"
+      },
+      "active": false,
+      "timeline": {
+        "submittedOnDate": [
+          2026,
+          12,
+          1
+        ],
+        "submittedByUsername": "mifos",
+        "submittedByFirstname": "App",
+        "submittedByLastname": "Administrator"
+      }
+    }
+  ],
+  "url": "https://localhost:8444/fineract-provider/api/v1/centers"
+}

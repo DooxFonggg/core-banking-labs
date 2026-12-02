@@ -1,0 +1,110 @@
+[
+  {
+    "name": "loans-list",
+    "method": "GET",
+    "path": "/v1/loans?limit=5",
+    "verify": true,
+    "keys": [
+      "totalFilteredRecords",
+      "pageItems"
+    ]
+  },
+  {
+    "name": "loan-read",
+    "method": "GET",
+    "path": "/v1/loans/$seed.loan",
+    "verify": true,
+    "keys": [
+      "id",
+      "status",
+      "summary"
+    ]
+  },
+  {
+    "name": "loan-transactions",
+    "method": "GET",
+    "path": "/v1/loans/$seed.loan/transactions",
+    "verify": true
+  },
+  {
+    "name": "loan-template",
+    "method": "GET",
+    "path": "/v1/loans/template?clientId=$seed.clientB&productId=$seed.loanProduct&templateType=individual",
+    "verify": true
+  },
+  {
+    "name": "loan-charges",
+    "method": "GET",
+    "path": "/v1/loans/$seed.loan/charges",
+    "verify": true
+  },
+  {
+    "name": "loan-guarantors",
+    "method": "GET",
+    "path": "/v1/loans/$seed.loan/guarantors",
+    "verify": true
+  },
+  {
+    "name": "loan-collaterals",
+    "method": "GET",
+    "path": "/v1/loans/$seed.loan/collaterals",
+    "verify": true
+  },
+  {
+    "name": "loan-delinquency-tags",
+    "method": "GET",
+    "path": "/v1/loans/$seed.loan/delinquencytags",
+    "verify": true
+  },
+  {
+    "name": "loan-approved-amount",
+    "method": "GET",
+    "path": "/v1/loans/$seed.loan/approved-amount",
+    "verify": true
+  },
+  {
+    "name": "reschedule-loans-list",
+    "method": "GET",
+    "path": "/v1/rescheduleloans",
+    "verify": true
+  },
+  {
+    "name": "loan-originators",
+    "method": "GET",
+    "path": "/v1/loan-originators",
+    "verify": true
+  },
+  {
+    "name": "payoff-preview",
+    "method": "POST",
+    "path": "/v1/payoff-schedule-preview",
+    "once": true,
+    "body": {
+      "amount": 5000,
+      "annualNominalInterestRate": 12.0,
+      "currencyCode": "USD",
+      "startDate": "01 December 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en",
+      "term": "P12M",
+      "frequency": "P1M",
+      "interestMethod": "DECLINING_BALANCE",
+      "daysInMonthType": 30,
+      "daysInYearType": 365,
+      "decimalPlaces": 2
+    }
+  },
+  {
+    "name": "loan-capitalized-income",
+    "method": "GET",
+    "path": "/v1/loans/$seed.loan/capitalized-incomes",
+    "verify": true,
+    "expect": 403
+  },
+  {
+    "name": "loan-interest-pauses",
+    "method": "GET",
+    "path": "/v1/loans/$seed.loan/interest-pauses",
+    "verify": true
+  }
+]

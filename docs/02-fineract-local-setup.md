@@ -226,6 +226,8 @@ Kết quả một lần chạy sạch:
 
 API trả JSON; UI là lớp thứ hai để xác nhận dữ liệu đã vào đúng chỗ. Đăng nhập `http://localhost:4200` (`mifos` / `password`) — các bước chi tiết ở [docs/README.md](README.md).
 
+> Chương này chỉ kiểm 4 màn hình. Hướng dẫn đầy đủ **971 endpoint** kèm ảnh từng bước nằm trong [api/](api/README.md): khách hàng ở [api/03](api/03-clients.md), tiết kiệm ở [api/06](api/06-savings-deposits.md), khoản vay ở [api/07](api/07-loans.md).
+
 ### 7.1 Khách hàng — `POST /clients` đã tạo gì
 
 <img src="images/ui/03-clients.webp" width="820" alt="Danh sách khách hàng sau core-flow">
@@ -276,6 +278,8 @@ DATE        GL    ACCOUNT                      TYPE     AMOUNT
 ```
 
 Kênh không ghi bút toán nào — Fineract sinh từ mapping GL của product (`accountingRule=2`).
+
+Bảng Dr/Cr đầy đủ cho mọi loại giao dịch (không chỉ 5 dòng của lab): [api/appendix-c-gl-mapping.md](api/appendix-c-gl-mapping.md). Cơ chế kế toán: [api/08-accounting.md](api/08-accounting.md).
 
 ## 9. Bẫy đã gặp thật
 

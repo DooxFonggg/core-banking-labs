@@ -1,0 +1,30 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "id": 1,
+      "name": "Super user",
+      "description": "This role provides all application permissions.",
+      "disabled": false
+    },
+    {
+      "id": 2,
+      "name": "Self Service User",
+      "description": "self service user role",
+      "disabled": true
+    },
+    {
+      "id": 3,
+      "name": "Lab Docs Teller",
+      "description": "Role created while writing the API guide",
+      "disabled": false
+    },
+    {
+      "id": 6,
+      "name": "Lab Docs Teller 5919",
+      "description": "Role created while writing the API guide",
+      "disabled": false
+    }
+  ],
+  "url": "https://localhost:8444/fineract-provider/api/v1/roles"
+}

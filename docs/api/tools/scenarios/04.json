@@ -1,0 +1,81 @@
+[
+  {
+    "name": "groups-list",
+    "method": "GET",
+    "path": "/v1/groups",
+    "verify": true
+  },
+  {
+    "name": "group-create",
+    "method": "POST",
+    "path": "/v1/groups",
+    "once": true,
+    "save": "groupId",
+    "body": {
+      "name": "Lab Docs Group $ts",
+      "officeId": 1,
+      "active": false,
+      "activationDate": "01 December 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en",
+      "submittedOnDate": "01 December 2026"
+    }
+  },
+  {
+    "name": "group-read",
+    "method": "GET",
+    "path": "/v1/groups/$run.groupId",
+    "verify": true
+  },
+  {
+    "name": "group-activate",
+    "method": "POST",
+    "path": "/v1/groups/$run.groupId?command=activate",
+    "once": true,
+    "body": {
+      "activationDate": "02 December 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
+  },
+  {
+    "name": "group-levels",
+    "method": "GET",
+    "path": "/v1/grouplevels",
+    "verify": true
+  },
+  {
+    "name": "centers-list",
+    "method": "GET",
+    "path": "/v1/centers",
+    "verify": true
+  },
+  {
+    "name": "center-create",
+    "method": "POST",
+    "path": "/v1/centers",
+    "once": true,
+    "save": "centerId",
+    "body": {
+      "name": "Lab Docs Center $ts",
+      "officeId": 1,
+      "active": false,
+      "activationDate": "01 December 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en",
+      "submittedOnDate": "01 December 2026"
+    }
+  },
+  {
+    "name": "collection-sheet-template",
+    "method": "POST",
+    "path": "/v1/collectionsheet?command=generateCollectionSheet",
+    "once": true,
+    "body": {
+      "officeId": 1,
+      "transactionDate": "01 December 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
+  }
+]

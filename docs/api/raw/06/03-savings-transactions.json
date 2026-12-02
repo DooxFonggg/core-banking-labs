@@ -1,0 +1,10 @@
+{
+  "status": 405,
+  "body": {
+    "timestamp": "2026-12-02T12:56:01.234Z",
+    "status": 405,
+    "error": "Method Not Allowed",
+    "path": "/fineract-provider/api/v1/savingsaccounts/2/transactions"
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/savingsaccounts/2/transactions"
+}

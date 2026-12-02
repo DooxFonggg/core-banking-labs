@@ -1,0 +1,14 @@
+[
+  {
+    "out": "07-loans-list",
+    "hash": "#/clients/3/loans-accounts",
+    "waitFor": "table",
+    "settle": 3.0
+  },
+  {
+    "out": "07-loan-create",
+    "hash": "#/clients/3/loans-accounts/create",
+    "waitFor": "form",
+    "settle": 3.5
+  }
+]

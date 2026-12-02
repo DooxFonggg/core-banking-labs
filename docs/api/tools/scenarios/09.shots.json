@@ -1,0 +1,26 @@
+[
+  {
+    "out": "09-reports",
+    "hash": "#/reports",
+    "waitFor": "table",
+    "settle": 2.5
+  },
+  {
+    "out": "09-data-tables",
+    "hash": "#/system/data-tables",
+    "waitFor": "table",
+    "settle": 2.5
+  },
+  {
+    "out": "09-hooks",
+    "hash": "#/system/hooks",
+    "waitFor": "table",
+    "settle": 2.5
+  },
+  {
+    "out": "09-external-services",
+    "hash": "#/system/external-services/sms",
+    "waitFor": "mat-sidenav",
+    "settle": 2.5
+  }
+]

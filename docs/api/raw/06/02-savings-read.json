@@ -1,0 +1,159 @@
+{
+  "status": 200,
+  "body": {
+    "id": 2,
+    "accountNo": "000000002",
+    "depositType": {
+      "id": 100,
+      "code": "depositAccountType.savingsDeposit",
+      "value": "Savings"
+    },
+    "clientId": 3,
+    "clientName": "Lab Customer A 05648",
+    "savingsProductId": 2,
+    "savingsProductName": "Lab Savings 05648",
+    "fieldOfficerId": 0,
+    "status": {
+      "id": 300,
+      "code": "savingsAccountStatusType.active",
+      "value": "Active",
+      "submittedAndPendingApproval": false,
+      "approved": false,
+      "rejected": false,
+      "withdrawnByApplicant": false,
+      "active": true,
+      "closed": false,
+      "prematureClosed": false,
+      "transferInProgress": false,
+      "transferOnHold": false,
+      "matured": false
+    },
+    "subStatus": {
+      "id": 0,
+      "code": "SavingsAccountSubStatusEnum.none",
+      "value": "None",
+      "none": true,
+      "inactive": false,
+      "dormant": false,
+      "escheat": false,
+      "block": false,
+      "blockCredit": false,
+      "blockDebit": false
+    },
+    "timeline": {
+      "submittedOnDate": [
+        2026,
+        12,
+        2
+      ],
+      "submittedByUsername": "mifos",
+      "submittedByFirstname": "App",
+      "submittedByLastname": "Administrator",
+      "approvedOnDate": [
+        2026,
+        12,
+        2
+      ],
+      "approvedByUsername": "mifos",
+      "approvedByFirstname": "App",
+      "approvedByLastname": "Administrator",
+      "activatedOnDate": [
+        2026,
+        12,
+        2
+      ],
+      "activatedByUsername": "mifos",
+      "activatedByFirstname": "App",
+      "activatedByLastname": "Administrator"
+    },
+    "currency": {
+      "code": "USD",
+      "name": "US Dollar",
+      "decimalPlaces": 2,
+      "inMultiplesOf": 0,
+      "displaySymbol": "$",
+      "nameCode": "currency.USD",
+      "displayLabel": "US Dollar ($)"
+    },
+    "nominalAnnualInterestRate": 5.0,
+    "interestCompoundingPeriodType": {
+      "id": 1,
+      "code": "savings.interest.period.savingsCompoundingInterestPeriodType.daily",
+      "value": "Daily"
+    },
+    "interestPostingPeriodType": {
+      "id": 4,
+      "code": "savings.interest.posting.period.savingsPostingInterestPeriodType.monthly",
+      "value": "Monthly"
+    },
+    "interestCalculationType": {
+      "id": 1,
+      "code": "savingsInterestCalculationType.dailybalance",
+      "value": "Daily Balance"
+    },
+    "interestCalculationDaysInYearType": {
+      "id": 365,
+      "code": "savingsInterestCalculationDaysInYearType.days365",
+      "value": "365 Days"
+    },
+    "withdrawalFeeForTransfers": false,
+    "allowOverdraft": false,
+    "enforceMinRequiredBalance": false,
+    "lienAllowed": false,
+    "withHoldTax": false,
+    "lastActiveTransactionDate": [
+      2026,
+      12,
+      2
+    ],
+    "isDormancyTrackingActive": false,
+    "summary": {
+      "currency": {
+        "code": "USD",
+        "name": "US Dollar",
+        "decimalPlaces": 2,
+        "inMultiplesOf": 0,
+        "displaySymbol": "$",
+        "nameCode": "currency.USD",
+        "displayLabel": "US Dollar ($)"
+      },
+      "totalDeposits": 1000.0,
+      "totalWithdrawals": 200.0,
+      "totalInterestEarned": 0.11,
+      "totalInterestPosted": 0,
+      "accountBalance": 800.0,
+      "totalOverdraftInterestDerived": 0,
+      "interestNotPosted": 0.11,
+      "lastInterestCalculationDate": [
+        2026,
+        12,
+        2
+      ],
+      "availableBalance": 800.0,
+      "runningBalanceOnInterestPostingTillDate": 0,
+      "runningBalanceOnPivotDate": 0
+    },
+    "newSavingsAccountTransactionData": [],
+    "savingsAccountTransactionData": [],
+    "interestCompoundingPeriodTypeId": 1,
+    "interestCalculationDaysInYearTypeId": 365,
+    "existingReversedTransactionIds": [],
+    "activationLocalDate": [
+      2026,
+      12,
+      2
+    ],
+    "interestPostingPeriodTypeId": 4,
+    "depositTypeId": 100,
+    "interestCalculationTypeId": 1,
+    "existingTransactionIds": [],
+    "startInterestCalculationDate": [
+      2026,
+      12,
+      2
+    ],
+    "accrualBasedAccountingEnabledOnSavingsProduct": false,
+    "cashBasedAccountingEnabledOnSavingsProduct": false
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/savingsaccounts/2"
+}

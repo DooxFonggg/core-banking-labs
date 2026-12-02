@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "body": {
+    "officeId": 2,
+    "resourceId": 2
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/offices"
+}

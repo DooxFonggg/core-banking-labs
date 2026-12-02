@@ -1,0 +1,120 @@
+[
+  {
+    "name": "authentication",
+    "method": "POST",
+    "path": "/v1/authentication",
+    "body": {
+      "username": "mifos",
+      "password": "password"
+    },
+    "once": true,
+    "verify": true,
+    "keys": [
+      "username",
+      "authenticated",
+      "base64EncodedAuthenticationKey"
+    ]
+  },
+  {
+    "name": "userdetails",
+    "method": "GET",
+    "path": "/v1/userdetails",
+    "verify": true,
+    "expect": 404
+  },
+  {
+    "name": "users-list",
+    "method": "GET",
+    "path": "/v1/users",
+    "verify": true
+  },
+  {
+    "name": "user-create",
+    "method": "POST",
+    "path": "/v1/users",
+    "once": true,
+    "save": "userId",
+    "body": {
+      "username": "labdocs$ts",
+      "firstname": "Lab",
+      "lastname": "Docs",
+      "email": "labdocs$ts@example.com",
+      "officeId": 1,
+      "roles": [
+        1
+      ],
+      "sendPasswordToEmail": false,
+      "password": "Lab!Docs#2026",
+      "repeatPassword": "Lab!Docs#2026"
+    }
+  },
+  {
+    "name": "user-read",
+    "method": "GET",
+    "path": "/v1/users/$run.userId",
+    "verify": true
+  },
+  {
+    "name": "user-password",
+    "method": "POST",
+    "path": "/v1/users/$run.userId/pwd",
+    "once": true,
+    "body": {
+      "password": "Lab!Docs#2027",
+      "repeatPassword": "Lab!Docs#2027"
+    }
+  },
+  {
+    "name": "roles-list",
+    "method": "GET",
+    "path": "/v1/roles",
+    "verify": true
+  },
+  {
+    "name": "role-create",
+    "method": "POST",
+    "path": "/v1/roles",
+    "once": true,
+    "save": "roleId",
+    "body": {
+      "name": "Lab Docs Teller $ts",
+      "description": "Role created while writing the API guide"
+    }
+  },
+  {
+    "name": "role-permissions-read",
+    "method": "GET",
+    "path": "/v1/roles/$run.roleId/permissions",
+    "verify": true
+  },
+  {
+    "name": "role-permissions-update",
+    "method": "PUT",
+    "path": "/v1/roles/$run.roleId/permissions",
+    "once": true,
+    "body": {
+      "permissions": {
+        "ALL_FUNCTIONS": true
+      }
+    }
+  },
+  {
+    "name": "permissions-list",
+    "method": "GET",
+    "path": "/v1/permissions",
+    "verify": true
+  },
+  {
+    "name": "password-preferences",
+    "method": "GET",
+    "path": "/v1/passwordpreferences",
+    "verify": true
+  },
+  {
+    "name": "twofactor-read",
+    "method": "GET",
+    "path": "/v1/twofactor",
+    "verify": true,
+    "expect": 404
+  }
+]

@@ -1,0 +1,2357 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "id": 1,
+      "reportName": "Client Listing",
+      "reportType": "Table",
+      "reportCategory": "Client",
+      "description": "Individual Client Report    Lists the small number of defined fields on the client table.  Would expect to copy this   report and add any 'one to one' additional data for specific tenant needs.    Can be run for any size MFI but you'd expect it only to be run within a branch for   larger ones.  Depending on how many columns are displayed, there is probably is a limit of about 20/50k clients returned for html display (export to excel doesn't   have that client browser/memory impact).",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 1,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "reportName": "Client Loans Listing",
+      "reportType": "Table",
+      "reportCategory": "Client",
+      "description": "Individual Client Report    Pretty   wide report that lists the basic details of client loans.      Can be run for any size MFI but you'd expect it only to be run within a branch for larger ones.    There is probably is a limit of about 20/50k clients returned for html display (export to excel doesn't have that client browser/memory impact).",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 2,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 3,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 4,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 5,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 6,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 7,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "reportName": "Loans Awaiting Disbursal",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Client Report",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 8,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 9,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 10,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 11,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 12,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 13,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "reportName": "Loans Awaiting Disbursal Summary",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Client Report",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 14,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 15,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 16,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 17,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 18,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 19,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "reportName": "Loans Awaiting Disbursal Summary by Month",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Client Report",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 20,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 21,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 22,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 23,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 24,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 25,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "reportName": "Loans Pending Approval",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Client Report",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 26,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 27,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 28,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 29,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 30,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "reportName": "Active Loans - Summary",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 31,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 32,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 33,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 34,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 35,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 36,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        },
+        {
+          "id": 37,
+          "parameterId": 100,
+          "parameterName": "parTypeSelect"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "reportName": "Active Loans - Details",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Client   Report",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 38,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 39,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 40,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 41,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 42,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 43,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "reportName": "Obligation Met Loans Details",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Client   Report",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 44,
+          "parameterId": 1,
+          "parameterName": "startDateSelect"
+        },
+        {
+          "id": 45,
+          "parameterId": 2,
+          "parameterName": "endDateSelect"
+        },
+        {
+          "id": 46,
+          "parameterId": 3,
+          "parameterName": "obligDateTypeSelect"
+        },
+        {
+          "id": 47,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 48,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 49,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 50,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 51,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 52,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "reportName": "Obligation Met Loans Summary",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Client   Report",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 53,
+          "parameterId": 1,
+          "parameterName": "startDateSelect"
+        },
+        {
+          "id": 54,
+          "parameterId": 2,
+          "parameterName": "endDateSelect"
+        },
+        {
+          "id": 55,
+          "parameterId": 3,
+          "parameterName": "obligDateTypeSelect"
+        },
+        {
+          "id": 56,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 57,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 58,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 59,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 60,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 61,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "reportName": "Portfolio at Risk",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Covers all loans.    For larger MFIs … we should add some derived fields on loan (or a 1:1 loan related table like mifos 2.x does)  Principle, Interest, Fees, Penalties Outstanding and Overdue (possibly waived and written off too)",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 62,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 63,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 64,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 65,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 66,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 67,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        },
+        {
+          "id": 68,
+          "parameterId": 100,
+          "parameterName": "parTypeSelect"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "reportName": "Portfolio at Risk by Branch",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Covers all loans.    For larger MFIs … we should add some derived fields on loan (or a 1:1 loan related table like mifos 2.x does)  Principle, Interest, Fees, Penalties Outstanding and Overdue (possibly waived and written off too)",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 69,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 70,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 71,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 72,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 73,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 74,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        },
+        {
+          "id": 75,
+          "parameterId": 100,
+          "parameterName": "parTypeSelect"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "reportName": "Funds Disbursed Between Dates Summary",
+      "reportType": "Table",
+      "reportCategory": "Fund",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 76,
+          "parameterId": 1,
+          "parameterName": "startDateSelect"
+        },
+        {
+          "id": 77,
+          "parameterId": 2,
+          "parameterName": "endDateSelect"
+        },
+        {
+          "id": 78,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 79,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "reportName": "Funds Disbursed Between Dates Summary by Office",
+      "reportType": "Table",
+      "reportCategory": "Fund",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 80,
+          "parameterId": 1,
+          "parameterName": "startDateSelect"
+        },
+        {
+          "id": 81,
+          "parameterId": 2,
+          "parameterName": "endDateSelect"
+        },
+        {
+          "id": 82,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 83,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 84,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "reportName": "Written-Off Loans",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Lending Report. Written Off Loans",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 93,
+          "parameterId": 1,
+          "parameterName": "startDateSelect"
+        },
+        {
+          "id": 94,
+          "parameterId": 2,
+          "parameterName": "endDateSelect"
+        },
+        {
+          "id": 95,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 96,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 97,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "reportName": "Aging Detail",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Loan arrears aging (Weeks)",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 98,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "reportName": "Aging Summary (Arrears in Weeks)",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Loan amount in arrears by branch",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 99,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 100,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "reportName": "Rescheduled Loans",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Lending Report. Rescheduled Loans.  The ability to reschedule (or mark that you have rescheduled the loan elsewhere) is a legacy of the older Mifos product.  Needed for migration.",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 101,
+          "parameterId": 1,
+          "parameterName": "startDateSelect"
+        },
+        {
+          "id": 102,
+          "parameterId": 2,
+          "parameterName": "endDateSelect"
+        },
+        {
+          "id": 103,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 104,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 105,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "reportName": "Active Loans Passed Final Maturity",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Client   Report",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 106,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 107,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 108,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 109,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 110,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 111,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "reportName": "Active Loans Passed Final Maturity Summary",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 112,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 113,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 114,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 115,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 116,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 117,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        },
+        {
+          "id": 118,
+          "parameterId": 100,
+          "parameterName": "parTypeSelect"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "reportName": "Active Loans in last installment",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Client   Report",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 119,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 120,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 121,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 122,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 123,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 124,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "reportName": "Active Loans in last installment Summary",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Client   Report",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 125,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 126,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 127,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 128,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 129,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 130,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        },
+        {
+          "id": 131,
+          "parameterId": 100,
+          "parameterName": "parTypeSelect"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "reportName": "Active Loans by Disbursal Period",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Individual Client   Report",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 132,
+          "parameterId": 1,
+          "parameterName": "startDateSelect"
+        },
+        {
+          "id": 133,
+          "parameterId": 2,
+          "parameterName": "endDateSelect"
+        },
+        {
+          "id": 134,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 135,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        },
+        {
+          "id": 136,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        },
+        {
+          "id": 137,
+          "parameterId": 20,
+          "parameterName": "fundIdSelectAll"
+        },
+        {
+          "id": 138,
+          "parameterId": 25,
+          "parameterName": "loanProductIdSelectAll"
+        },
+        {
+          "id": 139,
+          "parameterId": 26,
+          "parameterName": "loanPurposeIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "reportName": "Aging Summary (Arrears in Months)",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Loan amount in arrears by branch",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 140,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 141,
+          "parameterId": 10,
+          "parameterName": "currencyIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "reportName": "Expected Payments By Date - Basic",
+      "reportType": "Table",
+      "reportCategory": "Loan",
+      "description": "Test",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 145,
+          "parameterId": 1,
+          "parameterName": "startDateSelect"
+        },
+        {
+          "id": 146,
+          "parameterId": 2,
+          "parameterName": "endDateSelect"
+        },
+        {
+          "id": 147,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 148,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "reportName": "GroupSummaryCounts",
+      "reportType": "Table",
+      "description": "Utility query for getting group summary count details for a group_id",
+      "coreReport": true,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 542,
+          "parameterId": 1019,
+          "parameterName": "DefaultGroup",
+          "reportParameterName": "groupId"
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "reportName": "GroupSummaryAmounts",
+      "reportType": "Table",
+      "description": "Utility query for getting group summary currency amount details for a group_id",
+      "coreReport": true,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 543,
+          "parameterId": 1019,
+          "parameterName": "DefaultGroup",
+          "reportParameterName": "groupId"
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "reportName": "TxnRunningBalances",
+      "reportType": "Table",
+      "reportCategory": "Transaction",
+      "description": "Running Balance Txn report for Individual Lending.\nSuitable for small MFI's.  Larger could use it using the branch or other parameters.\nBasically, suck it and see if its quick enough for you out-of-te box or whether it needs performance work in your situation.\n",
+      "coreReport": false,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 259,
+          "parameterId": 1,
+          "parameterName": "startDateSelect"
+        },
+        {
+          "id": 256,
+          "parameterId": 2,
+          "parameterName": "endDateSelect"
+        },
+        {
+          "id": 258,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 257,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll"
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "reportName": "FieldAgentStats",
+      "reportType": "Table",
+      "reportCategory": "Quipo",
+      "description": "Field Agent Statistics",
+      "coreReport": false,
+      "useReport": false
+    },
+    {
+      "id": 108,
+      "reportName": "FieldAgentPrograms",
+      "reportType": "Table",
+      "reportCategory": "Quipo",
+      "description": "List of Field Agent Programs",
+      "coreReport": false,
+      "useReport": false
+    },
+    {
+      "id": 109,
+      "reportName": "ProgramDetails",
+      "reportType": "Table",
+      "reportCategory": "Quipo",
+      "description": "List of Loans in a Program",
+      "coreReport": false,
+      "useReport": false
+    },
+    {
+      "id": 110,
+      "reportName": "ChildrenStaffList",
+      "reportType": "Table",
+      "reportCategory": "Quipo",
+      "description": "Get Next Level Down Staff",
+      "coreReport": false,
+      "useReport": false
+    },
+    {
+      "id": 111,
+      "reportName": "CoordinatorStats",
+      "reportType": "Table",
+      "reportCategory": "Quipo",
+      "description": "Coordinator Statistics",
+      "coreReport": false,
+      "useReport": false
+    },
+    {
+      "id": 112,
+      "reportName": "BranchManagerStats",
+      "reportType": "Table",
+      "reportCategory": "Quipo",
+      "description": "Branch Manager Statistics",
+      "coreReport": false,
+      "useReport": false
+    },
+    {
+      "id": 113,
+      "reportName": "ProgramDirectorStats",
+      "reportType": "Table",
+      "reportCategory": "Quipo",
+      "description": "Program DirectorStatistics",
+      "coreReport": false,
+      "useReport": false
+    },
+    {
+      "id": 114,
+      "reportName": "ProgramStats",
+      "reportType": "Table",
+      "reportCategory": "Quipo",
+      "description": "Program Statistics",
+      "coreReport": false,
+      "useReport": false
+    },
+    {
+      "id": 115,
+      "reportName": "ClientSummary ",
+      "reportType": "Table",
+      "description": "Utility query for getting the client summary details",
+      "coreReport": true,
+      "useReport": false
+    },
+    {
+      "id": 116,
+      "reportName": "LoanCyclePerProduct",
+      "reportType": "Table",
+      "description": "Utility query for getting the client loan cycle details",
+      "coreReport": true,
+      "useReport": false
+    },
+    {
+      "id": 117,
+      "reportName": "GroupSavingSummary",
+      "reportType": "Table",
+      "description": "Utility query for getting group or center saving summary details for a group_id",
+      "coreReport": true,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 544,
+          "parameterId": 1019,
+          "parameterName": "DefaultGroup",
+          "reportParameterName": "groupId"
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "reportName": "GroupNamesByStaff",
+      "reportType": "Table",
+      "reportSubType": "",
+      "reportCategory": "",
+      "description": "",
+      "coreReport": true,
+      "useReport": false
+    },
+    {
+      "id": 149,
+      "reportName": "ClientTrendsByDay",
+      "reportType": "Table",
+      "reportSubType": "",
+      "reportCategory": "Client",
+      "description": "Retrieves the number of clients joined in last 12 days",
+      "coreReport": true,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 418,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": ""
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "reportName": "ClientTrendsByWeek",
+      "reportType": "Table",
+      "reportSubType": "",
+      "reportCategory": "Client",
+      "description": "",
+      "coreReport": true,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 419,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": ""
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "reportName": "ClientTrendsByMonth",
+      "reportType": "Table",
+      "reportSubType": "",
+      "reportCategory": "Client",
+      "description": "",
+      "coreReport": true,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 420,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": ""
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "reportName": "LoanTrendsByDay",
+      "reportType": "Table",
+      "reportSubType": "",
+      "reportCategory": "Loan",
+      "description": "Retrieves Number of loans disbursed for last 12 days",
+      "coreReport": true,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 421,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": ""
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "reportName": "LoanTrendsByWeek",
+      "reportType": "Table",
+      "reportSubType": "",
+      "reportCategory": "Loan",
+      "description": "",
+      "coreReport": true,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 422,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": ""
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "reportName": "LoanTrendsByMonth",
+      "reportType": "Table",
+      "reportSubType": "",
+      "reportCategory": "Loan",
+      "description": "",
+      "coreReport": true,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 423,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": ""
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "reportName": "Demand Vs Collection",
+      "reportType": "Table",
+      "reportSubType": "",
+      "reportCategory": "Loan",
+      "description": "Demand Vs Collection",
+      "coreReport": true,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 424,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": ""
+        }
+      ]
+    },
+    {
+      "id": 156,
+      "reportName": "Disbursal Vs Awaitingdisbursal",
+      "reportType": "Table",
+      "reportSubType": "",
+      "reportCategory": "Loan",
+      "description": "Disbursal_Vs_Awaitingdisbursal",
+      "coreReport": true,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 425,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": ""
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "reportName": "Savings Accounts Dormancy Report",
+      "reportType": "Table",
+      "reportCategory": "Savings",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 442,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne"
+        },
+        {
+          "id": 441,
+          "parameterId": 1010,
+          "parameterName": "SavingsAccountSubStatus"
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "reportName": "Active Clients",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Client",
+      "description": "All clients with the status ‘Active’",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 443,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 444,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "reportName": "Prospective Clients",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Client",
+      "description": "All clients with the status ‘Active’ who have never had a loan before",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 445,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 446,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "reportName": "Active Loan Clients",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Client",
+      "description": "All clients with an outstanding loan between cycleX and cycleY days",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 447,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 448,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 449,
+          "parameterId": 1011,
+          "parameterName": "cycleXSelect",
+          "reportParameterName": "cycleX"
+        },
+        {
+          "id": 450,
+          "parameterId": 1012,
+          "parameterName": "cycleYSelect",
+          "reportParameterName": "cycleY"
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "reportName": "Loan in arrears",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Loan",
+      "description": "All clients with an outstanding loan in arrears between fromX and toY days",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 451,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 452,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 453,
+          "parameterId": 1013,
+          "parameterName": "fromXSelect",
+          "reportParameterName": "fromX"
+        },
+        {
+          "id": 454,
+          "parameterId": 1014,
+          "parameterName": "toYSelect",
+          "reportParameterName": "toY"
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "reportName": "Loan payments due",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Loan",
+      "description": "All clients with an unpaid installment due on their loan between fromX and toY days",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 455,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 456,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 457,
+          "parameterId": 1013,
+          "parameterName": "fromXSelect",
+          "reportParameterName": "fromX"
+        },
+        {
+          "id": 458,
+          "parameterId": 1014,
+          "parameterName": "toYSelect",
+          "reportParameterName": "toY"
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "reportName": "Dormant Prospects",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Client",
+      "description": "All individuals who have not yet received a loan but were also entered into the system more than 3 months",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 459,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 460,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "reportName": "Active group leaders",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Client",
+      "description": "All active group chairmen",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 461,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 462,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "reportName": "Loan payments due (Overdue Loans)",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Loan",
+      "description": "Loan Payments Due between fromX to toY days for clients in arrears between overdueX and overdueY days",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 463,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 464,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 465,
+          "parameterId": 1013,
+          "parameterName": "fromXSelect",
+          "reportParameterName": "fromX"
+        },
+        {
+          "id": 466,
+          "parameterId": 1014,
+          "parameterName": "toYSelect",
+          "reportParameterName": "toY"
+        },
+        {
+          "id": 467,
+          "parameterId": 1015,
+          "parameterName": "overdueXSelect",
+          "reportParameterName": "overdueX"
+        },
+        {
+          "id": 468,
+          "parameterId": 1016,
+          "parameterName": "overdueYSelect",
+          "reportParameterName": "overdueY"
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "reportName": "Loan payments received (Active Loans)",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Loan",
+      "description": "Payments received in the last fromX to toY days for any loan with the status Active (on-time)",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 469,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 470,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 471,
+          "parameterId": 1013,
+          "parameterName": "fromXSelect",
+          "reportParameterName": "fromX"
+        },
+        {
+          "id": 472,
+          "parameterId": 1014,
+          "parameterName": "toYSelect",
+          "reportParameterName": "toY"
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "reportName": "Loan payments received (Overdue Loans)",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Loan",
+      "description": "Payments received in the last fromX to toY days for any loan with the status Overdue (arrears) between overdueX and overdueY days",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 473,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 474,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 475,
+          "parameterId": 1013,
+          "parameterName": "fromXSelect",
+          "reportParameterName": "fromX"
+        },
+        {
+          "id": 476,
+          "parameterId": 1014,
+          "parameterName": "toYSelect",
+          "reportParameterName": "toY"
+        },
+        {
+          "id": 477,
+          "parameterId": 1015,
+          "parameterName": "overdueXSelect",
+          "reportParameterName": "overdueX"
+        },
+        {
+          "id": 478,
+          "parameterId": 1016,
+          "parameterName": "overdueYSelect",
+          "reportParameterName": "overdueY"
+        }
+      ]
+    },
+    {
+      "id": 176,
+      "reportName": "Happy Birthday",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Client",
+      "description": "This sends a message to all clients with the status Active on their Birthday",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 479,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 480,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "reportName": "Loan fully repaid",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Loan",
+      "description": "All loans that have been fully repaid (Closed or Overpaid) in the last fromX to toY days",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 481,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 482,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 483,
+          "parameterId": 1013,
+          "parameterName": "fromXSelect",
+          "reportParameterName": "fromX"
+        },
+        {
+          "id": 484,
+          "parameterId": 1014,
+          "parameterName": "toYSelect",
+          "reportParameterName": "toY"
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "reportName": "Loan outstanding after final instalment date",
+      "reportType": "SMS",
+      "reportSubType": "NonTriggered",
+      "reportCategory": "Loan",
+      "description": "All active loans (with an outstanding balance) between fromX to toY days after the final instalment date on their loan schedule",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 485,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 486,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 487,
+          "parameterId": 1013,
+          "parameterName": "fromXSelect",
+          "reportParameterName": "fromX"
+        },
+        {
+          "id": 488,
+          "parameterId": 1014,
+          "parameterName": "toYSelect",
+          "reportParameterName": "toY"
+        }
+      ]
+    },
+    {
+      "id": 179,
+      "reportName": "Loan Repayment",
+      "reportType": "SMS",
+      "reportSubType": "Triggered",
+      "description": "Loan Repayment",
+      "coreReport": false,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 491,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 494,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 503,
+          "parameterId": 1020,
+          "parameterName": "SelectLoanType",
+          "reportParameterName": "loanType"
+        }
+      ]
+    },
+    {
+      "id": 180,
+      "reportName": "Loan Approved",
+      "reportType": "SMS",
+      "reportSubType": "Triggered",
+      "description": "Loan and client data of approved loan",
+      "coreReport": false,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 490,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 493,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 496,
+          "parameterId": 1017,
+          "parameterName": "DefaultLoan",
+          "reportParameterName": "loanId"
+        },
+        {
+          "id": 498,
+          "parameterId": 1018,
+          "parameterName": "DefaultClient",
+          "reportParameterName": "clientId"
+        },
+        {
+          "id": 500,
+          "parameterId": 1019,
+          "parameterName": "DefaultGroup",
+          "reportParameterName": "groupId"
+        },
+        {
+          "id": 502,
+          "parameterId": 1020,
+          "parameterName": "SelectLoanType",
+          "reportParameterName": "loanType"
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "reportName": "Loan Rejected",
+      "reportType": "SMS",
+      "reportSubType": "Triggered",
+      "description": "Loan and client data of rejected loan",
+      "coreReport": false,
+      "useReport": false,
+      "reportParameters": [
+        {
+          "id": 489,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 492,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 495,
+          "parameterId": 1017,
+          "parameterName": "DefaultLoan",
+          "reportParameterName": "loanId"
+        },
+        {
+          "id": 497,
+          "parameterId": 1018,
+          "parameterName": "DefaultClient",
+          "reportParameterName": "clientId"
+        },
+        {
+          "id": 499,
+          "parameterId": 1019,
+          "parameterName": "DefaultGroup",
+          "reportParameterName": "groupId"
+        },
+        {
+          "id": 501,
+          "parameterId": 1020,
+          "parameterName": "SelectLoanType",
+          "reportParameterName": "loanType"
+        }
+      ]
+    },
+    {
+      "id": 182,
+      "reportName": "Client Rejected",
+      "reportType": "SMS",
+      "reportSubType": "Triggered",
+      "reportCategory": "Client",
+      "description": "Client Rejection",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 504,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 506,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 508,
+          "parameterId": 1018,
+          "parameterName": "DefaultClient",
+          "reportParameterName": "clientId"
+        }
+      ]
+    },
+    {
+      "id": 183,
+      "reportName": "Client Activated",
+      "reportType": "SMS",
+      "reportSubType": "Triggered",
+      "reportCategory": "Client",
+      "description": "Client Activation",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 505,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 507,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 509,
+          "parameterId": 1018,
+          "parameterName": "DefaultClient",
+          "reportParameterName": "clientId"
+        }
+      ]
+    },
+    {
+      "id": 184,
+      "reportName": "Savings Rejected",
+      "reportType": "SMS",
+      "reportSubType": "Triggered",
+      "reportCategory": "Savings",
+      "description": "Savings Rejected",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 510,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 511,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 512,
+          "parameterId": 1021,
+          "parameterName": "DefaultSavings",
+          "reportParameterName": "savingsId"
+        }
+      ]
+    },
+    {
+      "id": 185,
+      "reportName": "Savings Activated",
+      "reportType": "SMS",
+      "reportSubType": "Triggered",
+      "reportCategory": "Savings",
+      "description": "Savings Activation",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 513,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 514,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 515,
+          "parameterId": 1021,
+          "parameterName": "DefaultSavings",
+          "reportParameterName": "savingsId"
+        }
+      ]
+    },
+    {
+      "id": 186,
+      "reportName": "Savings Deposit",
+      "reportType": "SMS",
+      "reportSubType": "Triggered",
+      "description": "Savings Deposit",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 516,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 517,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 518,
+          "parameterId": 1022,
+          "parameterName": "DefaultSavingsTransactionId",
+          "reportParameterName": "savingsTransactionId"
+        }
+      ]
+    },
+    {
+      "id": 187,
+      "reportName": "Savings Withdrawal",
+      "reportType": "SMS",
+      "reportSubType": "Triggered",
+      "description": "Savings Withdrawal",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 519,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 520,
+          "parameterId": 6,
+          "parameterName": "loanOfficerIdSelectAll",
+          "reportParameterName": "loanOfficerId"
+        },
+        {
+          "id": 521,
+          "parameterId": 1022,
+          "parameterName": "DefaultSavingsTransactionId",
+          "reportParameterName": "savingsTransactionId"
+        }
+      ]
+    },
+    {
+      "id": 188,
+      "reportName": "ReportCategoryList",
+      "reportType": "Table",
+      "reportCategory": "(NULL)",
+      "description": "(NULL)",
+      "coreReport": true,
+      "useReport": true
+    },
+    {
+      "id": 189,
+      "reportName": "FullReportList",
+      "reportType": "Table",
+      "reportCategory": "(NULL)",
+      "description": "(NULL)",
+      "coreReport": true,
+      "useReport": true
+    },
+    {
+      "id": 190,
+      "reportName": "Loan Approved - Email",
+      "reportType": "Email",
+      "reportSubType": "Triggered",
+      "description": "Loan and client data of approved loan",
+      "coreReport": false,
+      "useReport": true
+    },
+    {
+      "id": 191,
+      "reportName": "Loan Rejected - Email",
+      "reportType": "Email",
+      "reportSubType": "Triggered",
+      "description": "Loan and client data of rejected loan",
+      "coreReport": false,
+      "useReport": true
+    },
+    {
+      "id": 192,
+      "reportName": "Loan Repayment - Email",
+      "reportType": "Email",
+      "reportSubType": "Triggered",
+      "description": "Loan and client data of loan repayment",
+      "coreReport": false,
+      "useReport": true
+    },
+    {
+      "id": 193,
+      "reportName": "Trial Balance Table",
+      "reportType": "Table",
+      "reportCategory": "Accounting",
+      "description": "Trial Balance Report",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 522,
+          "parameterId": 1,
+          "parameterName": "startDateSelect",
+          "reportParameterName": "fromDate"
+        },
+        {
+          "id": 524,
+          "parameterId": 2,
+          "parameterName": "endDateSelect",
+          "reportParameterName": "toDate"
+        },
+        {
+          "id": 523,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "branch"
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "reportName": "GeneralLedgerReport Table",
+      "reportType": "Table",
+      "reportCategory": "Accounting",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 528,
+          "parameterId": 1,
+          "parameterName": "startDateSelect",
+          "reportParameterName": "startDate"
+        },
+        {
+          "id": 527,
+          "parameterId": 2,
+          "parameterName": "endDateSelect",
+          "reportParameterName": "endDate"
+        },
+        {
+          "id": 526,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 525,
+          "parameterId": 1008,
+          "parameterName": "SelectGLAccountNO",
+          "reportParameterName": "GLAccountNO"
+        }
+      ]
+    },
+    {
+      "id": 195,
+      "reportName": "Income Statement Table",
+      "reportType": "Table",
+      "reportCategory": "Accounting",
+      "description": "Profit and Loss Statement",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 532,
+          "parameterId": 1,
+          "parameterName": "startDateSelect",
+          "reportParameterName": "fromDate"
+        },
+        {
+          "id": 533,
+          "parameterId": 2,
+          "parameterName": "endDateSelect",
+          "reportParameterName": "toDate"
+        },
+        {
+          "id": 531,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "branch"
+        }
+      ]
+    },
+    {
+      "id": 196,
+      "reportName": "Balance Sheet Table",
+      "reportType": "Table",
+      "reportCategory": "Accounting",
+      "description": "Balance Sheet",
+      "coreReport": true,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 530,
+          "parameterId": 2,
+          "parameterName": "endDateSelect",
+          "reportParameterName": "date"
+        },
+        {
+          "id": 529,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "branch"
+        }
+      ]
+    },
+    {
+      "id": 197,
+      "reportName": "Trial Balance Summary Report",
+      "reportType": "Table",
+      "reportCategory": "Accounting",
+      "description": "Trial Balance Summary Report",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 535,
+          "parameterId": 2,
+          "parameterName": "endDateSelect",
+          "reportParameterName": "endDate"
+        },
+        {
+          "id": 534,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "reportName": "Transaction Summary Report",
+      "reportType": "Table",
+      "reportCategory": "Accounting",
+      "description": "Transaction Summary Report",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 537,
+          "parameterId": 2,
+          "parameterName": "endDateSelect",
+          "reportParameterName": "endDate"
+        },
+        {
+          "id": 536,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "reportName": "Trial Balance Summary Report with Asset Owner",
+      "reportType": "Table",
+      "reportCategory": "Accounting",
+      "description": "Trial Balance Summary Report with Asset Owner",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 538,
+          "parameterId": 2,
+          "parameterName": "endDateSelect",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 539,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "endDate"
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "reportName": "Transaction Summary Report with Asset Owner",
+      "reportType": "Table",
+      "reportCategory": "Accounting",
+      "description": "",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 540,
+          "parameterId": 2,
+          "parameterName": "endDateSelect",
+          "reportParameterName": "officeId"
+        },
+        {
+          "id": 541,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "endDate"
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "reportName": "Transaction Summary Report with Asset Owner for Working Capital Loans",
+      "reportType": "Table",
+      "reportCategory": "Accounting",
+      "description": "",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 545,
+          "parameterId": 2,
+          "parameterName": "endDateSelect",
+          "reportParameterName": "endDate"
+        },
+        {
+          "id": 546,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "reportName": "Transaction Summary Report for Working Capital Loans",
+      "reportType": "Table",
+      "reportCategory": "Accounting",
+      "description": "",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 547,
+          "parameterId": 2,
+          "parameterName": "endDateSelect",
+          "reportParameterName": "endDate"
+        },
+        {
+          "id": 548,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "reportName": "Trial Balance Summary Report for Working Capital Loans",
+      "reportType": "Table",
+      "reportCategory": "Accounting",
+      "description": "Trial Balance Summary Report for Working Capital Loans",
+      "coreReport": false,
+      "useReport": true,
+      "reportParameters": [
+        {
+          "id": 549,
+          "parameterId": 2,
+          "parameterName": "endDateSelect",
+          "reportParameterName": "endDate"
+        },
+        {
+          "id": 550,
+          "parameterId": 5,
+          "parameterName": "OfficeIdSelectOne",
+          "reportParameterName": "officeId"
+        }
+      ]
+    }
+  ],
+  "url": "https://localhost:8444/fineract-provider/api/v1/reports"
+}

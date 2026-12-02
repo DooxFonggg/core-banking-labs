@@ -1,0 +1,254 @@
+{
+  "status": 200,
+  "body": {
+    "totalFilteredRecords": 20,
+    "pageItems": [
+      {
+        "id": 1,
+        "officeId": 1,
+        "officeName": "Head Office",
+        "glAccountName": "2001 Customer Savings Control",
+        "glAccountId": 4,
+        "glAccountCode": "2001",
+        "glAccountType": {
+          "id": 2,
+          "code": "accountType.liability",
+          "value": "LIABILITY"
+        },
+        "transactionDate": [
+          2026,
+          12,
+          2
+        ],
+        "entryType": {
+          "id": 1,
+          "code": "journalEntryType.credit",
+          "value": "CREDIT"
+        },
+        "amount": 1000.0,
+        "currency": {
+          "code": "USD",
+          "name": "US Dollar",
+          "decimalPlaces": 2,
+          "displaySymbol": "$",
+          "nameCode": "currency.USD",
+          "displayLabel": "US Dollar ($)"
+        },
+        "transactionId": "S1",
+        "manualEntry": false,
+        "entityType": {
+          "id": 2,
+          "code": "productType.saving",
+          "value": "SAVING"
+        },
+        "entityId": 1,
+        "createdByUserId": 1,
+        "createdDate": "2026-12-02T15:30:34.444951+05:30",
+        "createdByUserName": "mifos",
+        "reversed": false,
+        "submittedOnDate": [
+          2026,
+          12,
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "officeId": 1,
+        "officeName": "Head Office",
+        "glAccountName": "1001 Cash at Vault",
+        "glAccountId": 1,
+        "glAccountCode": "1001",
+        "glAccountType": {
+          "id": 1,
+          "code": "accountType.asset",
+          "value": "ASSET"
+        },
+        "transactionDate": [
+          2026,
+          12,
+          2
+        ],
+        "entryType": {
+          "id": 2,
+          "code": "journalEntrytType.debit",
+          "value": "DEBIT"
+        },
+        "amount": 1000.0,
+        "currency": {
+          "code": "USD",
+          "name": "US Dollar",
+          "decimalPlaces": 2,
+          "displaySymbol": "$",
+          "nameCode": "currency.USD",
+          "displayLabel": "US Dollar ($)"
+        },
+        "transactionId": "S1",
+        "manualEntry": false,
+        "entityType": {
+          "id": 2,
+          "code": "productType.saving",
+          "value": "SAVING"
+        },
+        "entityId": 1,
+        "createdByUserId": 1,
+        "createdDate": "2026-12-02T15:30:34.433846+05:30",
+        "createdByUserName": "mifos",
+        "reversed": false,
+        "submittedOnDate": [
+          2026,
+          12,
+          2
+        ]
+      },
+      {
+        "id": 3,
+        "officeId": 1,
+        "officeName": "Head Office",
+        "glAccountName": "2001 Customer Savings Control",
+        "glAccountId": 4,
+        "glAccountCode": "2001",
+        "glAccountType": {
+          "id": 2,
+          "code": "accountType.liability",
+          "value": "LIABILITY"
+        },
+        "transactionDate": [
+          2026,
+          12,
+          2
+        ],
+        "entryType": {
+          "id": 2,
+          "code": "journalEntrytType.debit",
+          "value": "DEBIT"
+        },
+        "amount": 200.0,
+        "currency": {
+          "code": "USD",
+          "name": "US Dollar",
+          "decimalPlaces": 2,
+          "displaySymbol": "$",
+          "nameCode": "currency.USD",
+          "displayLabel": "US Dollar ($)"
+        },
+        "transactionId": "S2",
+        "manualEntry": false,
+        "entityType": {
+          "id": 2,
+          "code": "productType.saving",
+          "value": "SAVING"
+        },
+        "entityId": 1,
+        "createdByUserId": 1,
+        "createdDate": "2026-12-02T15:30:37.004933+05:30",
+        "createdByUserName": "mifos",
+        "reversed": false,
+        "submittedOnDate": [
+          2026,
+          12,
+          2
+        ]
+      },
+      {
+        "id": 4,
+        "officeId": 1,
+        "officeName": "Head Office",
+        "glAccountName": "1001 Cash at Vault",
+        "glAccountId": 1,
+        "glAccountCode": "1001",
+        "glAccountType": {
+          "id": 1,
+          "code": "accountType.asset",
+          "value": "ASSET"
+        },
+        "transactionDate": [
+          2026,
+          12,
+          2
+        ],
+        "entryType": {
+          "id": 1,
+          "code": "journalEntryType.credit",
+          "value": "CREDIT"
+        },
+        "amount": 200.0,
+        "currency": {
+          "code": "USD",
+          "name": "US Dollar",
+          "decimalPlaces": 2,
+          "displaySymbol": "$",
+          "nameCode": "currency.USD",
+          "displayLabel": "US Dollar ($)"
+        },
+        "transactionId": "S2",
+        "manualEntry": false,
+        "entityType": {
+          "id": 2,
+          "code": "productType.saving",
+          "value": "SAVING"
+        },
+        "entityId": 1,
+        "createdByUserId": 1,
+        "createdDate": "2026-12-02T15:30:37.005417+05:30",
+        "createdByUserName": "mifos",
+        "reversed": false,
+        "submittedOnDate": [
+          2026,
+          12,
+          2
+        ]
+      },
+      {
+        "id": 5,
+        "officeId": 1,
+        "officeName": "Head Office",
+        "glAccountName": "1101 Loan Portfolio",
+        "glAccountId": 3,
+        "glAccountCode": "1101",
+        "glAccountType": {
+          "id": 1,
+          "code": "accountType.asset",
+          "value": "ASSET"
+        },
+        "transactionDate": [
+          2026,
+          12,
+          2
+        ],
+        "entryType": {
+          "id": 2,
+          "code": "journalEntrytType.debit",
+          "value": "DEBIT"
+        },
+        "amount": 5000.0,
+        "currency": {
+          "code": "USD",
+          "name": "US Dollar",
+          "decimalPlaces": 2,
+          "displaySymbol": "$",
+          "nameCode": "currency.USD",
+          "displayLabel": "US Dollar ($)"
+        },
+        "transactionId": "L1",
+        "manualEntry": false,
+        "entityType": {
+          "id": 1,
+          "code": "productType.loan",
+          "value": "LOAN"
+        },
+        "entityId": 1,
+        "createdByUserId": 1,
+        "createdDate": "2026-12-02T15:30:43.430838+05:30",
+        "createdByUserName": "mifos",
+        "reversed": false,
+        "submittedOnDate": [
+          2026,
+          12,
+          2
+        ]
+      }
+    ]
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/journalentries?limit=5"
+}

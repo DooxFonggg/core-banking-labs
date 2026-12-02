@@ -1,0 +1,277 @@
+{
+  "status": 200,
+  "body": {
+    "fromOffice": {
+      "id": 1,
+      "name": "Head Office",
+      "nameDecorated": "Head Office",
+      "externalId": "1",
+      "openingDate": "2009-01-01",
+      "hierarchy": "."
+    },
+    "fromClient": {
+      "id": 3,
+      "accountNo": "000000003",
+      "status": {
+        "id": 300,
+        "code": "clientStatusType.active",
+        "value": "Active"
+      },
+      "active": true,
+      "activationDate": [
+        2026,
+        12,
+        2
+      ],
+      "firstname": "Lab",
+      "lastname": "Customer A 05648",
+      "displayName": "Lab Customer A 05648",
+      "isStaff": false,
+      "officeId": 1,
+      "officeName": "Head Office",
+      "timeline": {
+        "submittedOnDate": [
+          2026,
+          12,
+          2
+        ],
+        "activatedOnDate": [
+          2026,
+          12,
+          2
+        ],
+        "activatedByUsername": "mifos",
+        "activatedByFirstname": "App",
+        "activatedByLastname": "Administrator"
+      },
+      "savingsProductName": "3",
+      "legalForm": {
+        "id": 1,
+        "code": "legalFormType.person",
+        "value": "Person"
+      },
+      "clientCollateralManagements": [],
+      "groups": []
+    },
+    "fromAccountType": {
+      "id": 2,
+      "code": "accountType.savings",
+      "value": "Savings Account"
+    },
+    "allowPartialTransfer": false,
+    "fromOfficeOptions": [
+      {
+        "id": 1,
+        "name": "Head Office",
+        "nameDecorated": "Head Office"
+      },
+      {
+        "id": 2,
+        "name": "Lab Branch Docs 5956",
+        "nameDecorated": "....Lab Branch Docs 5956"
+      }
+    ],
+    "fromClientOptions": [
+      {
+        "id": 1,
+        "displayName": "Lab Customer A 05612",
+        "isStaff": false,
+        "officeId": 1,
+        "officeName": "Head Office"
+      },
+      {
+        "id": 2,
+        "displayName": "Lab Customer B 05612",
+        "isStaff": false,
+        "officeId": 1,
+        "officeName": "Head Office"
+      },
+      {
+        "id": 3,
+        "displayName": "Lab Customer A 05648",
+        "isStaff": false,
+        "officeId": 1,
+        "officeName": "Head Office"
+      },
+      {
+        "id": 4,
+        "displayName": "Lab Customer B 05648",
+        "isStaff": false,
+        "officeId": 1,
+        "officeName": "Head Office"
+      },
+      {
+        "id": 6,
+        "displayName": "Lab Docs Customer",
+        "isStaff": false,
+        "officeId": 1,
+        "officeName": "Head Office"
+      },
+      {
+        "id": 7,
+        "displayName": "Lab Docs Customer",
+        "isStaff": false,
+        "officeId": 1,
+        "officeName": "Head Office"
+      }
+    ],
+    "fromAccountTypeOptions": [
+      {
+        "id": 2,
+        "code": "accountType.savings",
+        "value": "Savings Account"
+      },
+      {
+        "id": 1,
+        "code": "accountType.loan",
+        "value": "Loan Account"
+      }
+    ],
+    "fromAccountOptions": [
+      {
+        "id": 2,
+        "accountNo": "000000002",
+        "clientId": 3,
+        "clientName": "Lab Customer A 05648",
+        "productId": 2,
+        "productName": "Lab Savings 05648",
+        "fieldOfficerId": 0,
+        "currency": {
+          "code": "USD",
+          "name": "US Dollar",
+          "decimalPlaces": 2,
+          "inMultiplesOf": 0,
+          "displaySymbol": "$",
+          "nameCode": "currency.USD",
+          "displayLabel": "US Dollar ($)"
+        },
+        "currencyCodeFromCurrency": "USD"
+      }
+    ],
+    "toOfficeOptions": [
+      {
+        "id": 1,
+        "name": "Head Office",
+        "nameDecorated": "Head Office"
+      },
+      {
+        "id": 2,
+        "name": "Lab Branch Docs 5956",
+        "nameDecorated": "....Lab Branch Docs 5956"
+      }
+    ],
+    "toAccountTypeOptions": [
+      {
+        "id": 1,
+        "code": "accountType.loan",
+        "value": "Loan Account"
+      },
+      {
+        "id": 2,
+        "code": "accountType.savings",
+        "value": "Savings Account"
+      }
+    ],
+    "transferTypeOptions": [
+      {
+        "id": 1,
+        "code": "accountTransferType.account.transfer",
+        "value": "Account Transfer"
+      },
+      {
+        "id": 2,
+        "code": "accountTransferType.loan.repayment",
+        "value": "Loan Repayment"
+      }
+    ],
+    "statusOptions": [
+      {
+        "id": 1,
+        "code": "standingInstructionStatus.active",
+        "value": "Active"
+      },
+      {
+        "id": 2,
+        "code": "standingInstructionStatus.disabled",
+        "value": "Disabled"
+      }
+    ],
+    "instructionTypeOptions": [
+      {
+        "id": 1,
+        "code": "standingInstructionType.fixed",
+        "value": "Fixed"
+      },
+      {
+        "id": 2,
+        "code": "standingInstructionType.dues",
+        "value": "Dues"
+      }
+    ],
+    "priorityOptions": [
+      {
+        "id": 1,
+        "code": "standingInstructionPriority.urgent",
+        "value": "Urgent Priority"
+      },
+      {
+        "id": 2,
+        "code": "standingInstructionPriority.high",
+        "value": "High Priority"
+      },
+      {
+        "id": 3,
+        "code": "standingInstructionPriority.medium",
+        "value": "Medium Priority"
+      },
+      {
+        "id": 4,
+        "code": "standingInstructionPriority.low",
+        "value": "Low Priority"
+      }
+    ],
+    "recurrenceTypeOptions": [
+      {
+        "id": 1,
+        "code": "accountTransferRecurrenceType.periodic",
+        "value": "Periodic Recurrence"
+      },
+      {
+        "id": 2,
+        "code": "accountTransferRecurrenceType.as.per.dues",
+        "value": "As Per Dues Recurrence"
+      }
+    ],
+    "recurrenceFrequencyOptions": [
+      {
+        "id": 0,
+        "code": "frequencyperiodFrequencyType.days",
+        "value": "Days"
+      },
+      {
+        "id": 1,
+        "code": "frequencyperiodFrequencyType.weeks",
+        "value": "Weeks"
+      },
+      {
+        "id": 2,
+        "code": "frequencyperiodFrequencyType.months",
+        "value": "Months"
+      },
+      {
+        "id": 3,
+        "code": "frequencyperiodFrequencyType.years",
+        "value": "Years"
+      },
+      {
+        "id": 5,
+        "code": "periodFrequencyType.invalid",
+        "value": "Invalid"
+      }
+    ],
+    "recurrenceOnDay": 0,
+    "recurrenceOnMonth": 0,
+    "fromAccountTypeEnum": "SAVINGS"
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/standinginstructions/template?fromAccountType=2&fromClientId=3"
+}

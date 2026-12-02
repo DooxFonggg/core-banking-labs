@@ -1,0 +1,110 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "id": 2,
+      "name": "Lab Savings 05648",
+      "shortName": "SV7E",
+      "description": "Lesson 03 lab",
+      "currency": {
+        "code": "USD",
+        "name": "US Dollar",
+        "decimalPlaces": 2,
+        "inMultiplesOf": 0,
+        "displaySymbol": "$",
+        "nameCode": "currency.USD",
+        "displayLabel": "US Dollar ($)"
+      },
+      "nominalAnnualInterestRate": 5.0,
+      "interestCompoundingPeriodType": {
+        "id": 1,
+        "code": "savings.interest.period.savingsCompoundingInterestPeriodType.daily",
+        "value": "Daily"
+      },
+      "interestPostingPeriodType": {
+        "id": 4,
+        "code": "savings.interest.posting.period.savingsPostingInterestPeriodType.monthly",
+        "value": "Monthly"
+      },
+      "interestCalculationType": {
+        "id": 1,
+        "code": "savingsInterestCalculationType.dailybalance",
+        "value": "Daily Balance"
+      },
+      "interestCalculationDaysInYearType": {
+        "id": 365,
+        "code": "savingsInterestCalculationDaysInYearType.days365",
+        "value": "365 Days"
+      },
+      "withdrawalFeeForTransfers": false,
+      "allowOverdraft": false,
+      "overdraftLimit": 0.0,
+      "minRequiredBalance": 0.0,
+      "enforceMinRequiredBalance": false,
+      "maxAllowedLienLimit": 0.0,
+      "lienAllowed": false,
+      "nominalAnnualInterestRateOverdraft": 0.0,
+      "minOverdraftForInterestCalculation": 0.0,
+      "withHoldTax": false,
+      "accountingRule": {
+        "id": 2,
+        "code": "accountingRuleType.cash",
+        "value": "CASH BASED"
+      },
+      "isDormancyTrackingActive": false
+    },
+    {
+      "id": 1,
+      "name": "Lab Savings 05612",
+      "shortName": "SV41",
+      "description": "Lesson 03 lab",
+      "currency": {
+        "code": "USD",
+        "name": "US Dollar",
+        "decimalPlaces": 2,
+        "inMultiplesOf": 0,
+        "displaySymbol": "$",
+        "nameCode": "currency.USD",
+        "displayLabel": "US Dollar ($)"
+      },
+      "nominalAnnualInterestRate": 5.0,
+      "interestCompoundingPeriodType": {
+        "id": 1,
+        "code": "savings.interest.period.savingsCompoundingInterestPeriodType.daily",
+        "value": "Daily"
+      },
+      "interestPostingPeriodType": {
+        "id": 4,
+        "code": "savings.interest.posting.period.savingsPostingInterestPeriodType.monthly",
+        "value": "Monthly"
+      },
+      "interestCalculationType": {
+        "id": 1,
+        "code": "savingsInterestCalculationType.dailybalance",
+        "value": "Daily Balance"
+      },
+      "interestCalculationDaysInYearType": {
+        "id": 365,
+        "code": "savingsInterestCalculationDaysInYearType.days365",
+        "value": "365 Days"
+      },
+      "withdrawalFeeForTransfers": false,
+      "allowOverdraft": false,
+      "overdraftLimit": 0.0,
+      "minRequiredBalance": 0.0,
+      "enforceMinRequiredBalance": false,
+      "maxAllowedLienLimit": 0.0,
+      "lienAllowed": false,
+      "nominalAnnualInterestRateOverdraft": 0.0,
+      "minOverdraftForInterestCalculation": 0.0,
+      "withHoldTax": false,
+      "accountingRule": {
+        "id": 2,
+        "code": "accountingRuleType.cash",
+        "value": "CASH BASED"
+      },
+      "isDormancyTrackingActive": false
+    }
+  ],
+  "url": "https://localhost:8444/fineract-provider/api/v1/savingsproducts"
+}

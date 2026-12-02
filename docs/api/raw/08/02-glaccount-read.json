@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "body": {
+    "id": 1,
+    "name": "1001 Cash at Vault",
+    "glCode": "1001",
+    "disabled": false,
+    "manualEntriesAllowed": true,
+    "type": {
+      "id": 1,
+      "code": "accountType.asset",
+      "value": "ASSET"
+    },
+    "usage": {
+      "id": 1,
+      "code": "accountUsage.detail",
+      "value": "DETAIL"
+    },
+    "description": "",
+    "nameDecorated": "1001 Cash at Vault"
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/glaccounts/1"
+}

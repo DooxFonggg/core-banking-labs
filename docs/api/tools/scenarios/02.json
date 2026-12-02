@@ -1,0 +1,191 @@
+[
+  {
+    "name": "offices-list",
+    "method": "GET",
+    "path": "/v1/offices",
+    "verify": true
+  },
+  {
+    "name": "office-create",
+    "method": "POST",
+    "path": "/v1/offices",
+    "once": true,
+    "save": "officeId",
+    "body": {
+      "name": "Lab Branch Docs $ts",
+      "parentId": 1,
+      "openingDate": "01 December 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
+  },
+  {
+    "name": "office-read",
+    "method": "GET",
+    "path": "/v1/offices/$run.officeId",
+    "verify": true
+  },
+  {
+    "name": "currencies-read",
+    "method": "GET",
+    "path": "/v1/currencies",
+    "verify": true,
+    "keys": [
+      "selectedCurrencyOptions",
+      "currencyOptions"
+    ]
+  },
+  {
+    "name": "currencies-update",
+    "method": "PUT",
+    "path": "/v1/currencies",
+    "once": true,
+    "body": {
+      "currencies": [
+        "USD"
+      ]
+    }
+  },
+  {
+    "name": "codes-list",
+    "method": "GET",
+    "path": "/v1/codes",
+    "verify": true
+  },
+  {
+    "name": "code-create",
+    "method": "POST",
+    "path": "/v1/codes",
+    "once": true,
+    "save": "codeId",
+    "body": {
+      "name": "LabDocsPurpose $ts"
+    }
+  },
+  {
+    "name": "code-value-create",
+    "method": "POST",
+    "path": "/v1/codes/$run.codeId/codevalues",
+    "once": true,
+    "body": {
+      "name": "Working capital $ts",
+      "position": 1,
+      "isActive": true
+    }
+  },
+  {
+    "name": "code-values-list",
+    "method": "GET",
+    "path": "/v1/codes/$run.codeId/codevalues",
+    "verify": true
+  },
+  {
+    "name": "payment-types-list",
+    "method": "GET",
+    "path": "/v1/paymenttypes",
+    "verify": true
+  },
+  {
+    "name": "staff-create",
+    "method": "POST",
+    "path": "/v1/staff",
+    "once": true,
+    "save": "staffId",
+    "body": {
+      "officeId": 1,
+      "firstname": "Lab",
+      "lastname": "Officer",
+      "isLoanOfficer": true,
+      "joiningDate": "01 December 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
+  },
+  {
+    "name": "holidays-list",
+    "method": "GET",
+    "path": "/v1/holidays",
+    "verify": true
+  },
+  {
+    "name": "holiday-create",
+    "method": "POST",
+    "path": "/v1/holidays",
+    "once": true,
+    "save": "holidayId",
+    "body": {
+      "name": "Lab Docs Holiday $ts",
+      "fromDate": "25 December 2026",
+      "toDate": "25 December 2026",
+      "reschedulingType": 1,
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en",
+      "offices": [
+        1
+      ]
+    }
+  },
+  {
+    "name": "configurations-list",
+    "method": "GET",
+    "path": "/v1/configurations",
+    "verify": true
+  },
+  {
+    "name": "configuration-update",
+    "method": "PUT",
+    "path": "/v1/configurations/name/enable-business-date",
+    "once": true,
+    "body": {
+      "enabled": true
+    }
+  },
+  {
+    "name": "business-date-read",
+    "method": "GET",
+    "path": "/v1/businessdate",
+    "verify": true
+  },
+  {
+    "name": "business-date-set",
+    "method": "POST",
+    "path": "/v1/businessdate",
+    "once": true,
+    "body": {
+      "type": "BUSINESS_DATE",
+      "date": "02 December 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
+  },
+  {
+    "name": "jobs-list",
+    "method": "GET",
+    "path": "/v1/jobs",
+    "verify": true
+  },
+  {
+    "name": "working-days",
+    "method": "GET",
+    "path": "/v1/workingdays",
+    "verify": true
+  },
+  {
+    "name": "scheduler-read",
+    "method": "GET",
+    "path": "/v1/scheduler",
+    "verify": true
+  },
+  {
+    "name": "account-number-format",
+    "method": "GET",
+    "path": "/v1/accountnumberformats",
+    "verify": true
+  },
+  {
+    "name": "funds-list",
+    "method": "GET",
+    "path": "/v1/funds",
+    "verify": true
+  }
+]

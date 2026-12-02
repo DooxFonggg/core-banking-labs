@@ -1,0 +1,147 @@
+{
+  "status": 200,
+  "body": {
+    "totalFilteredRecords": 2,
+    "pageItems": [
+      {
+        "id": 12,
+        "officeId": 1,
+        "officeName": "Head Office",
+        "glAccountName": "2001 Customer Savings Control",
+        "glAccountId": 4,
+        "glAccountCode": "2001",
+        "glAccountType": {
+          "id": 2,
+          "code": "accountType.liability",
+          "value": "LIABILITY"
+        },
+        "transactionDate": [
+          2026,
+          12,
+          2
+        ],
+        "entryType": {
+          "id": 2,
+          "code": "journalEntrytType.debit",
+          "value": "DEBIT"
+        },
+        "amount": 200.0,
+        "currency": {
+          "code": "USD",
+          "name": "US Dollar",
+          "decimalPlaces": 2,
+          "displaySymbol": "$",
+          "nameCode": "currency.USD",
+          "displayLabel": "US Dollar ($)"
+        },
+        "transactionId": "S4",
+        "manualEntry": false,
+        "entityType": {
+          "id": 2,
+          "code": "productType.saving",
+          "value": "SAVING"
+        },
+        "entityId": 2,
+        "createdByUserId": 1,
+        "createdDate": "2026-12-02T15:30:59.073438+05:30",
+        "createdByUserName": "mifos",
+        "reversed": false,
+        "transactionDetails": {
+          "transactionId": 4,
+          "paymentDetails": {
+            "id": 12,
+            "paymentType": {
+              "id": 1,
+              "name": "Money Transfer"
+            },
+            "accountNumber": "",
+            "checkNumber": "",
+            "routingCode": "",
+            "receiptNumber": "",
+            "bankNumber": ""
+          },
+          "transactionType": {
+            "id": 2,
+            "code": "savingsAccountTransactionType.withdrawal",
+            "value": "Withdrawal"
+          }
+        },
+        "submittedOnDate": [
+          2026,
+          12,
+          2
+        ]
+      },
+      {
+        "id": 13,
+        "officeId": 1,
+        "officeName": "Head Office",
+        "glAccountName": "1001 Cash at Vault",
+        "glAccountId": 1,
+        "glAccountCode": "1001",
+        "glAccountType": {
+          "id": 1,
+          "code": "accountType.asset",
+          "value": "ASSET"
+        },
+        "transactionDate": [
+          2026,
+          12,
+          2
+        ],
+        "entryType": {
+          "id": 1,
+          "code": "journalEntryType.credit",
+          "value": "CREDIT"
+        },
+        "amount": 200.0,
+        "currency": {
+          "code": "USD",
+          "name": "US Dollar",
+          "decimalPlaces": 2,
+          "displaySymbol": "$",
+          "nameCode": "currency.USD",
+          "displayLabel": "US Dollar ($)"
+        },
+        "transactionId": "S4",
+        "manualEntry": false,
+        "entityType": {
+          "id": 2,
+          "code": "productType.saving",
+          "value": "SAVING"
+        },
+        "entityId": 2,
+        "createdByUserId": 1,
+        "createdDate": "2026-12-02T15:30:59.074693+05:30",
+        "createdByUserName": "mifos",
+        "reversed": false,
+        "transactionDetails": {
+          "transactionId": 4,
+          "paymentDetails": {
+            "id": 13,
+            "paymentType": {
+              "id": 1,
+              "name": "Money Transfer"
+            },
+            "accountNumber": "",
+            "checkNumber": "",
+            "routingCode": "",
+            "receiptNumber": "",
+            "bankNumber": ""
+          },
+          "transactionType": {
+            "id": 2,
+            "code": "savingsAccountTransactionType.withdrawal",
+            "value": "Withdrawal"
+          }
+        },
+        "submittedOnDate": [
+          2026,
+          12,
+          2
+        ]
+      }
+    ]
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/journalentries?transactionId=S4&transactionDetails=true"
+}

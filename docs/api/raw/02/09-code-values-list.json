@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "id": 23,
+      "name": "Working capital 5956",
+      "position": 1,
+      "description": "",
+      "active": true,
+      "mandatory": false
+    }
+  ],
+  "url": "https://localhost:8444/fineract-provider/api/v1/codes/50/codevalues"
+}

@@ -1,0 +1,13 @@
+{
+  "clientA": 3,
+  "clientB": 4,
+  "savings": 2,
+  "savingsTransaction": 4,
+  "loan": 2,
+  "loanProduct": 2,
+  "glCash": 1,
+  "glLoan": 3,
+  "glSavings": 4,
+  "glInterestInc": 5,
+  "glInterestExp": 6
+}

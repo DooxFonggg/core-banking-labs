@@ -1,0 +1,48 @@
+{
+  "status": 200,
+  "body": {
+    "id": 7,
+    "accountNo": "000000007",
+    "status": {
+      "id": 300,
+      "code": "clientStatusType.active",
+      "value": "Active"
+    },
+    "active": true,
+    "activationDate": [
+      2026,
+      12,
+      2
+    ],
+    "firstname": "Lab",
+    "lastname": "Docs Customer",
+    "displayName": "Lab Docs Customer",
+    "isStaff": false,
+    "officeId": 1,
+    "officeName": "Head Office",
+    "timeline": {
+      "submittedOnDate": [
+        2026,
+        12,
+        1
+      ],
+      "activatedOnDate": [
+        2026,
+        12,
+        2
+      ],
+      "activatedByUsername": "mifos",
+      "activatedByFirstname": "App",
+      "activatedByLastname": "Administrator"
+    },
+    "savingsProductName": "7",
+    "legalForm": {
+      "id": 1,
+      "code": "legalFormType.person",
+      "value": "Person"
+    },
+    "clientCollateralManagements": [],
+    "groups": []
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/clients/7"
+}

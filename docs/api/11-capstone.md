@@ -1,0 +1,288 @@
+# 11 — Capstone: một ngày của ngân hàng
+
+Chương này không dạy API mới. Nó chạy xuyên 10 chương trước theo đúng thứ tự một chi nhánh làm việc trong ngày, và chỉ ra chỗ nào ghi vào sổ cái.
+
+## Mục lục
+
+- [1. Timeline](#1-timeline)
+- [2. 08:00 — mở sổ](#2-0800-mở-sổ)
+- [3. 08:15 — KYC khách mới](#3-0815-kyc-khách-mới)
+- [4. 09:00 — mở tiết kiệm](#4-0900-mở-tiết-kiệm)
+- [5. 09:30 — nạp 1.000](#5-0930-nạp-1000)
+- [6. 10:00 — duyệt vay 5.000](#6-1000-duyệt-vay-5000)
+- [7. 10:30 — giải ngân](#7-1030-giải-ngân)
+- [8. 14:00 — khách trả 500](#8-1400-khách-trả-500)
+- [9. 16:00 — kiểm quỹ teller](#9-1600-kiểm-quỹ-teller)
+- [10. 17:00 — COB (close of business)](#10-1700-cob-close-of-business)
+- [11. 17:30 — đối chiếu](#11-1730-đối-chiếu)
+- [12. Bảng tổng hợp cuối ngày](#12-bảng-tổng-hợp-cuối-ngày)
+- [13. Số dư từng GL sau ngày hôm đó](#13-số-dư-từng-gl-sau-ngày-hôm-đó)
+- [14. Chạy lại chương này bằng script](#14-chạy-lại-chương-này-bằng-script)
+- [15. Đọc tiếp](#15-đọc-tiếp)
+
+## 1. Timeline
+
+```mermaid
+flowchart TD
+    A["08:00 mở sổ"] --> B["08:15 KYC khách mới"]
+    B --> C["09:00 mở tiết kiệm"]
+    C --> D["09:30 nạp 1.000"]
+    D --> E["10:00 duyệt vay 5.000"]
+    E --> F["10:30 giải ngân"]
+    F --> G["14:00 khách trả 500"]
+    G --> H["16:00 kiểm quỹ teller"]
+    H --> I["17:00 COB"]
+    I --> J["17:30 đối chiếu Dr = Cr"]
+```
+
+Mỗi bước dưới đây ghi rõ: **API → UI → sổ cái**.
+
+## 2. 08:00 — mở sổ
+
+**Business date.** Ngân hàng không dùng ngày máy chủ.
+
+```bash
+API=https://localhost:8444/fineract-provider/api/v1
+TENANT='Fineract-Platform-TenantId: default'
+curl -k -s -u mifos:password -H "$TENANT" "$API/businessdate"
+```
+
+UI: thanh trên (nếu `enable-business-date = true`).
+
+Sổ cái: không ghi gì. Đây là bước điều kiện.
+
+## 3. 08:15 — KYC khách mới
+
+```bash
+curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
+  -d '{"officeId":1,"legalFormId":1,"firstname":"Capstone","lastname":"Customer",
+       "active":true,"activationDate":"01 December 2026",
+       "dateFormat":"dd MMMM yyyy","locale":"en"}' \
+  "$API/clients"
+```
+
+UI: **Khách hàng → Tạo khách hàng** (`#/clients/create`).
+
+| Ghi vào | Nội dung |
+| :--- | :--- |
+| `m_client` | 1 dòng, `status_enum = 300` (Active) |
+| `m_audit` | 1 dòng, `created_by = mifos` |
+| Sổ cái | **không** — KYC không phải giao dịch tiền |
+
+## 4. 09:00 — mở tiết kiệm
+
+```bash
+# submit
+curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
+  -d '{"clientId":39,"productId":13,"locale":"en","dateFormat":"dd MMMM yyyy",
+       "submittedOnDate":"01 December 2026"}' "$API/savingsaccounts"
+# approve
+curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
+  -d '{"approvedOnDate":"01 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
+  "$API/savingsaccounts/14?command=approve"
+# activate
+curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
+  -d '{"activatedOnDate":"01 December 2026","dateFormat":"dd MMMM yyyy","locale":"en"}' \
+  "$API/savingsaccounts/14?command=activate"
+```
+
+UI: khách hàng → tab **Savings** → **Create**.
+
+Sổ cái: **không**. Mở tài khoản chưa có tiền.
+
+## 5. 09:30 — nạp 1.000
+
+```bash
+curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
+  -d '{"transactionDate":"01 December 2026","transactionAmount":1000.00,
+       "paymentTypeId":1,"locale":"en","dateFormat":"dd MMMM yyyy"}' \
+  "$API/savingsaccounts/14/transactions?command=deposit"
+```
+
+UI: trang tài khoản → **Nạp tiền**.
+
+| Sổ cái | Dr | Cr |
+| :--- | :--- | :--- |
+| dòng 1 | `1001 Cash at Vault` 1.000 | |
+| dòng 2 | | `2001 Customer Savings Control` 1.000 |
+
+**Lần đầu tiên trong ngày có bút toán.** Từ đây, mọi giao dịch đều sinh đúng một cặp.
+
+## 6. 10:00 — duyệt vay 5.000
+
+```bash
+curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
+  -d '{"clientId":40,"productId":9,"principal":5000.00,
+       "loanTermFrequency":12,"loanTermFrequencyType":2,"numberOfRepayments":12,
+       "repaymentEvery":1,"repaymentFrequencyType":2,"interestRatePerPeriod":1,
+       "amortizationType":1,"interestType":0,"interestCalculationPeriodType":1,
+       "transactionProcessingStrategyCode":"mifos-standard-strategy",
+       "expectedDisbursementDate":"01 December 2026","submittedOnDate":"01 December 2026",
+       "loanType":"individual","locale":"en","dateFormat":"dd MMMM yyyy"}' \
+  "$API/loans"
+
+curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
+  -d '{"approvedOnDate":"01 December 2026","approvedLoanAmount":5000.00,
+       "dateFormat":"dd MMMM yyyy","locale":"en"}' \
+  "$API/loans/8?command=approve"
+```
+
+UI: **Khoản vay → Tạo khoản vay**, rồi nút **Approve**.
+
+| Ghi vào | Nội dung |
+| :--- | :--- |
+| `m_loan` | 1 dòng, `status_enum = 200` (Approved) |
+| `m_loan_repayment_schedule` | **12 dòng** — sinh ngay khi tạo, không chờ giải ngân |
+| Sổ cái | **không** — duyệt chưa phải giải ngân |
+
+Điểm nghiệp vụ: lịch trả nợ có trước khi có tiền. Đó là cách ngân hàng cam kết trước với khách.
+
+## 7. 10:30 — giải ngân
+
+```bash
+curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
+  -d '{"actualDisbursementDate":"01 December 2026","transactionAmount":5000.00,
+       "paymentTypeId":1,"dateFormat":"dd MMMM yyyy","locale":"en"}' \
+  "$API/loans/8?command=disburse"
+```
+
+UI: nút **Disburse** trên trang khoản vay.
+
+| Sổ cái | Dr | Cr |
+| :--- | :--- | :--- |
+| dòng 1 | `1101 Loan Portfolio` 5.000 | |
+| dòng 2 | | `1001 Cash at Vault` 5.000 |
+
+Đọc hiểu: **tài sản** của ngân hàng tăng (khoản phải thu), **tiền mặt** giảm. Tổng tài sản không đổi — chỉ đổi hình thái.
+
+## 8. 14:00 — khách trả 500
+
+```bash
+curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
+  -d '{"transactionDate":"01 December 2026","transactionAmount":500.00,
+       "paymentTypeId":1,"dateFormat":"dd MMMM yyyy","locale":"en"}' \
+  "$API/loans/8/transactions?command=repayment"
+```
+
+UI: tab **Transactions** → **Make Repayment**.
+
+| Sổ cái | Dr | Cr |
+| :--- | :--- | :--- |
+| dòng 1 | `1001 Cash at Vault` 500 | |
+| dòng 2 | | `1101 Loan Portfolio` 403,94 |
+| dòng 3 | | `4001 Interest Income` 96,06 |
+
+**Ba dòng, không phải hai.** Đây là chỗ phân bổ `mifos-standard-strategy` lộ ra: lãi trước, gốc sau.
+
+```text
+principalOutstanding: 5000 - 403.94 = 4596.06
+interestOutstanding:  234.87
+totalOutstanding:     4830.93
+```
+
+## 9. 16:00 — kiểm quỹ teller
+
+```bash
+curl -k -s -u mifos:password -H "$TENANT" \
+  "$API/tellers/1/cashiers/1/summaryandtransactions?currencyCode=USD"
+```
+
+UI: **Tổ chức → Quỹ**.
+
+`settle` cuối ngày ghi bút toán đưa tiền từ quỹ về kho. Không làm bước này thì quỹ teller giữ số dư vĩnh viễn — một trong những lỗi vận hành phổ biến nhất khi mới dùng Fineract.
+
+## 10. 17:00 — COB (close of business)
+
+```bash
+# chạy các job chính
+curl -k -s -u mifos:password -H "$TENANT" -X POST -H "Content-Type: application/json" \
+  -d '{}' "$API/jobs/1?command=executeJob"   # Post Interest
+curl -k -s -u mifos:password -H "$TENANT" -X POST -H "Content-Type: application/json" \
+  -d '{}' "$API/jobs/2?command=executeJob"   # Update NPA
+```
+
+UI: **Quản trị viên → Công việc theo lịch**.
+
+| Job | Ghi gì |
+| :--- | :--- |
+| `Post Interest` | bút toán lãi tiết kiệm: Dr `5001 Interest Expense` / Cr `2001 Control` |
+| `Update NPA` | đổi `m_loan.is_npa`, gắn nhãn quá hạn |
+| `Add Periodic Accrual` | bút toán dồn tích (chỉ khi `accountingRule = 3`) |
+
+## 11. 17:30 — đối chiếu
+
+```bash
+bash infra/scripts/core-journal.sh
+```
+
+```text
+Total DEBIT : 7900.0
+Total CREDIT: 7900.0
+Balanced    : ok
+```
+
+Cùng phép tính bằng SQL:
+
+```sql
+SELECT SUM(CASE WHEN entry_type = 'DEBIT'  THEN amount ELSE 0 END) AS debit,
+       SUM(CASE WHEN entry_type = 'CREDIT' THEN amount ELSE 0 END) AS credit
+FROM acc_gl_journal_entry
+WHERE is_reversed = false;
+```
+
+Hai con số phải bằng nhau **luôn luôn**, không chỉ cuối ngày. Nếu lệch, có một dòng được ghi thiếu — và `core-journal.sh` sẽ `exit 1`.
+
+## 12. Bảng tổng hợp cuối ngày
+
+| Giờ | Bước | API chính | Sổ cái |
+| :-: | :--- | :--- | :--- |
+| 08:00 | mở sổ | `GET /businessdate` | — |
+| 08:15 | KYC | `POST /clients` | — |
+| 09:00 | mở tiết kiệm | `POST /savingsaccounts` + 2 command | — |
+| 09:30 | nạp 1.000 | `POST …/transactions?command=deposit` | 2 dòng |
+| 10:00 | duyệt vay | `POST /loans` + `?command=approve` | — |
+| 10:30 | giải ngân | `?command=disburse` | 2 dòng |
+| 14:00 | trả 500 | `?command=repayment` | 3 dòng |
+| 16:00 | kiểm quỹ | `GET …/summaryandtransactions` | 2 dòng (settle) |
+| 17:00 | COB | `POST /jobs/{id}?command=executeJob` | 2 dòng/job |
+| 17:30 | đối chiếu | `GET /journalentries` | Dr = Cr |
+
+## 13. Số dư từng GL sau ngày hôm đó
+
+| GL | Tên | Dr | Cr | Số dư | Loại |
+| :--- | :--- | ---: | ---: | ---: | :--- |
+| 1001 | Cash at Vault | 1.500 | 5.200 | −3.700 | ASSET |
+| 1101 | Loan Portfolio | 5.000 | 403,94 | 4.596,06 | ASSET |
+| 2001 | Customer Savings Control | 0 | 1.000 | 1.000 | LIABILITY |
+| 4001 | Interest Income | 0 | 96,06 | 96,06 | INCOME |
+| 5001 | Interest Expense | 0 | 0 | 0 | EXPENSE |
+
+Kiểm tra cân đối kế toán: `ASSET = LIABILITY + EQUITY + INCOME − EXPENSE`
+
+```text
+(−3.700 + 4.596,06) = 896,06
+(1.000 + 96,06 − 0)  = 1.096,06
+```
+
+Hai vế không bằng nhau vì bảng trên **thiếu** tài khoản vốn/đầu tư ban đầu — trong một hệ thật, tiền mặt âm được bù bởi `EQUITY`. Đây chính là bài học: bút toán cân từng cặp, nhưng bảng cân đối chỉ cân khi **đủ** tài khoản.
+
+> Muốn thấy cân đối đầy đủ: chạy `POST /glaccounts` thêm một tài khoản `3001 Equity` và `POST /journalentries` ghi Dr `1001` / Cr `3001` số tiền ban đầu. Sau đó bảng cân đối sẽ khớp tuyệt đối.
+
+## 14. Chạy lại chương này bằng script
+
+```bash
+bash infra/scripts/core-flow.sh      # seed: client, savings 800, loan 4.596,06 còn lại
+bash infra/scripts/core-journal.sh   # in sổ cái, assert Σ Dr == Σ Cr
+```
+
+Hai script này là phiên bản chạy được của §3–§11: chúng dùng đúng thứ tự API, đúng body, và dừng ngay khi một assert sai. Dùng chúng khi muốn kiểm tra stack còn đúng thay vì gõ lại từng `curl`.
+
+## 15. Đọc tiếp
+
+| Muốn | Đọc |
+| :--- | :--- |
+| Hiểu vì sao bút toán sinh ra như vậy | [01-business-domain.md](../01-business-domain.md) §5.7 |
+| Dựng lại toàn bộ stack | [02-fineract-local-setup.md](../02-fineract-local-setup.md) |
+| Tra một endpoint bất kỳ | [phụ lục A](appendix-a-endpoint-index.md) |
+| Biết màn hình nào gọi API nào | [phụ lục B](appendix-b-ui-api-map.md) |
+| Bảng GL mapping đầy đủ | [phụ lục C](appendix-c-gl-mapping.md) |

@@ -1,0 +1,285 @@
+{
+  "status": 200,
+  "body": {
+    "pageItems": [
+      {
+        "id": 1,
+        "accountNo": "000000001",
+        "status": {
+          "id": 300,
+          "code": "clientStatusType.active",
+          "value": "Active"
+        },
+        "subStatus": {
+          "active": false,
+          "mandatory": false
+        },
+        "active": true,
+        "activationDate": [
+          2026,
+          12,
+          2
+        ],
+        "firstname": "Lab",
+        "lastname": "Customer A 05612",
+        "displayName": "Lab Customer A 05612",
+        "gender": {},
+        "clientType": {},
+        "clientClassification": {},
+        "isStaff": false,
+        "officeId": 1,
+        "officeName": "Head Office",
+        "timeline": {
+          "submittedOnDate": [
+            2026,
+            12,
+            2
+          ],
+          "submittedByUsername": "mifos",
+          "submittedByFirstname": "App",
+          "submittedByLastname": "Administrator",
+          "activatedOnDate": [
+            2026,
+            12,
+            2
+          ],
+          "activatedByUsername": "mifos",
+          "activatedByFirstname": "App",
+          "activatedByLastname": "Administrator"
+        },
+        "legalForm": {
+          "id": 1,
+          "code": "legalFormType.person",
+          "value": "Person"
+        },
+        "clientNonPersonDetails": {
+          "constitution": {},
+          "mainBusinessLine": {}
+        }
+      },
+      {
+        "id": 2,
+        "accountNo": "000000002",
+        "status": {
+          "id": 300,
+          "code": "clientStatusType.active",
+          "value": "Active"
+        },
+        "subStatus": {
+          "active": false,
+          "mandatory": false
+        },
+        "active": true,
+        "activationDate": [
+          2026,
+          12,
+          2
+        ],
+        "firstname": "Lab",
+        "lastname": "Customer B 05612",
+        "displayName": "Lab Customer B 05612",
+        "gender": {},
+        "clientType": {},
+        "clientClassification": {},
+        "isStaff": false,
+        "officeId": 1,
+        "officeName": "Head Office",
+        "timeline": {
+          "submittedOnDate": [
+            2026,
+            12,
+            2
+          ],
+          "submittedByUsername": "mifos",
+          "submittedByFirstname": "App",
+          "submittedByLastname": "Administrator",
+          "activatedOnDate": [
+            2026,
+            12,
+            2
+          ],
+          "activatedByUsername": "mifos",
+          "activatedByFirstname": "App",
+          "activatedByLastname": "Administrator"
+        },
+        "legalForm": {
+          "id": 1,
+          "code": "legalFormType.person",
+          "value": "Person"
+        },
+        "clientNonPersonDetails": {
+          "constitution": {},
+          "mainBusinessLine": {}
+        }
+      },
+      {
+        "id": 3,
+        "accountNo": "000000003",
+        "status": {
+          "id": 300,
+          "code": "clientStatusType.active",
+          "value": "Active"
+        },
+        "subStatus": {
+          "active": false,
+          "mandatory": false
+        },
+        "active": true,
+        "activationDate": [
+          2026,
+          12,
+          2
+        ],
+        "firstname": "Lab",
+        "lastname": "Customer A 05648",
+        "displayName": "Lab Customer A 05648",
+        "gender": {},
+        "clientType": {},
+        "clientClassification": {},
+        "isStaff": false,
+        "officeId": 1,
+        "officeName": "Head Office",
+        "timeline": {
+          "submittedOnDate": [
+            2026,
+            12,
+            2
+          ],
+          "submittedByUsername": "mifos",
+          "submittedByFirstname": "App",
+          "submittedByLastname": "Administrator",
+          "activatedOnDate": [
+            2026,
+            12,
+            2
+          ],
+          "activatedByUsername": "mifos",
+          "activatedByFirstname": "App",
+          "activatedByLastname": "Administrator"
+        },
+        "legalForm": {
+          "id": 1,
+          "code": "legalFormType.person",
+          "value": "Person"
+        },
+        "clientNonPersonDetails": {
+          "constitution": {},
+          "mainBusinessLine": {}
+        }
+      },
+      {
+        "id": 4,
+        "accountNo": "000000004",
+        "status": {
+          "id": 300,
+          "code": "clientStatusType.active",
+          "value": "Active"
+        },
+        "subStatus": {
+          "active": false,
+          "mandatory": false
+        },
+        "active": true,
+        "activationDate": [
+          2026,
+          12,
+          2
+        ],
+        "firstname": "Lab",
+        "lastname": "Customer B 05648",
+        "displayName": "Lab Customer B 05648",
+        "gender": {},
+        "clientType": {},
+        "clientClassification": {},
+        "isStaff": false,
+        "officeId": 1,
+        "officeName": "Head Office",
+        "timeline": {
+          "submittedOnDate": [
+            2026,
+            12,
+            2
+          ],
+          "submittedByUsername": "mifos",
+          "submittedByFirstname": "App",
+          "submittedByLastname": "Administrator",
+          "activatedOnDate": [
+            2026,
+            12,
+            2
+          ],
+          "activatedByUsername": "mifos",
+          "activatedByFirstname": "App",
+          "activatedByLastname": "Administrator"
+        },
+        "legalForm": {
+          "id": 1,
+          "code": "legalFormType.person",
+          "value": "Person"
+        },
+        "clientNonPersonDetails": {
+          "constitution": {},
+          "mainBusinessLine": {}
+        }
+      },
+      {
+        "id": 6,
+        "accountNo": "000000006",
+        "status": {
+          "id": 300,
+          "code": "clientStatusType.active",
+          "value": "Active"
+        },
+        "subStatus": {
+          "active": false,
+          "mandatory": false
+        },
+        "active": true,
+        "activationDate": [
+          2026,
+          12,
+          2
+        ],
+        "firstname": "Lab",
+        "lastname": "Docs Customer",
+        "displayName": "Lab Docs Customer",
+        "mobileNo": "+84900000001",
+        "gender": {},
+        "clientType": {},
+        "clientClassification": {},
+        "isStaff": false,
+        "officeId": 1,
+        "officeName": "Head Office",
+        "timeline": {
+          "submittedOnDate": [
+            2026,
+            12,
+            1
+          ],
+          "submittedByUsername": "mifos",
+          "submittedByFirstname": "App",
+          "submittedByLastname": "Administrator",
+          "activatedOnDate": [
+            2026,
+            12,
+            2
+          ],
+          "activatedByUsername": "mifos",
+          "activatedByFirstname": "App",
+          "activatedByLastname": "Administrator"
+        },
+        "legalForm": {
+          "id": 1,
+          "code": "legalFormType.person",
+          "value": "Person"
+        },
+        "clientNonPersonDetails": {
+          "constitution": {},
+          "mainBusinessLine": {}
+        }
+      }
+    ],
+    "totalFilteredRecords": 6
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/clients?limit=5"
+}

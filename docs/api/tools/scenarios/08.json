@@ -1,0 +1,112 @@
+[
+  {
+    "name": "glaccounts-list",
+    "method": "GET",
+    "path": "/v1/glaccounts",
+    "verify": true,
+    "keys": []
+  },
+  {
+    "name": "glaccount-read",
+    "method": "GET",
+    "path": "/v1/glaccounts/$seed.glCash",
+    "verify": true
+  },
+  {
+    "name": "glaccounts-template",
+    "method": "GET",
+    "path": "/v1/glaccounts/template",
+    "verify": true
+  },
+  {
+    "name": "journal-list",
+    "method": "GET",
+    "path": "/v1/journalentries?limit=5",
+    "verify": true,
+    "keys": [
+      "totalFilteredRecords",
+      "pageItems"
+    ]
+  },
+  {
+    "name": "journal-by-transaction",
+    "method": "GET",
+    "path": "/v1/journalentries?transactionId=S$seed.savingsTransaction&transactionDetails=true",
+    "verify": true
+  },
+  {
+    "name": "journal-create",
+    "method": "POST",
+    "path": "/v1/journalentries",
+    "once": true,
+    "body": {
+      "officeId": 1,
+      "transactionDate": "02 December 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en",
+      "comments": "Manual adjustment while writing the API guide",
+      "referenceNumber": "DOCS-1",
+      "currencyCode": "USD",
+      "debits": [
+        {
+          "glAccountId": "$seed.glCash",
+          "amount": 10
+        }
+      ],
+      "credits": [
+        {
+          "glAccountId": "$seed.glInterestInc",
+          "amount": 10
+        }
+      ]
+    }
+  },
+  {
+    "name": "accounting-rules",
+    "method": "GET",
+    "path": "/v1/accountingrules",
+    "verify": true
+  },
+  {
+    "name": "financial-activity-accounts",
+    "method": "GET",
+    "path": "/v1/financialactivityaccounts",
+    "verify": true
+  },
+  {
+    "name": "financial-activity-template",
+    "method": "GET",
+    "path": "/v1/financialactivityaccounts/template",
+    "verify": true
+  },
+  {
+    "name": "gl-closures",
+    "method": "GET",
+    "path": "/v1/glclosures",
+    "verify": true
+  },
+  {
+    "name": "provisioning-criteria",
+    "method": "GET",
+    "path": "/v1/provisioningcriteria",
+    "verify": true
+  },
+  {
+    "name": "provisioning-entries",
+    "method": "GET",
+    "path": "/v1/provisioningentries",
+    "verify": true
+  },
+  {
+    "name": "provisioning-category",
+    "method": "GET",
+    "path": "/v1/provisioningcategory",
+    "verify": true
+  },
+  {
+    "name": "journal-locale-rejected",
+    "method": "GET",
+    "path": "/v1/journalentries?fromDate=01%20November%202026&toDate=02%20December%202026&dateFormat=dd%20MMMM%20yyyy&locale=en-US",
+    "expect": 400
+  }
+]

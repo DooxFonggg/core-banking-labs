@@ -1,0 +1,24 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "levelId": 1,
+      "levelName": "Center",
+      "childLevelId": 2,
+      "childLevelName": "Group",
+      "superParent": true,
+      "recursable": true,
+      "canHaveClients": false
+    },
+    {
+      "levelId": 2,
+      "levelName": "Group",
+      "parentLevelId": 1,
+      "parentLevelName": "Center",
+      "superParent": false,
+      "recursable": false,
+      "canHaveClients": true
+    }
+  ],
+  "url": "https://localhost:8444/fineract-provider/api/v1/grouplevels"
+}

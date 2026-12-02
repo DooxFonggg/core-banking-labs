@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "body": {
+    "resourceId": 51,
+    "subResourceId": 24
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/codes/51/codevalues"
+}

@@ -1,0 +1,15 @@
+[
+  {"name": "tellers-list", "method": "GET", "path": "/v1/tellers", "verify": true},
+  {"name": "reports-list", "method": "GET", "path": "/v1/reports", "verify": true},
+  {"name": "datatables-list", "method": "GET", "path": "/v1/datatables", "verify": true},
+  {"name": "audits-list", "method": "GET", "path": "/v1/audits?limit=5", "verify": true},
+  {"name": "hooks-list", "method": "GET", "path": "/v1/hooks", "verify": true},
+  {"name": "notifications", "method": "GET", "path": "/v1/notifications", "verify": true},
+  {"name": "sms-list", "method": "GET", "path": "/v1/sms", "verify": true},
+  {"name": "email-list", "method": "GET", "path": "/v1/email", "verify": true},
+  {"name": "makercheckers", "method": "GET", "path": "/v1/makercheckers", "verify": true},
+  {"name": "scheduler", "method": "GET", "path": "/v1/scheduler", "verify": true},
+  {"name": "reportmailingjobs", "method": "GET", "path": "/v1/reportmailingjobs", "verify": true},
+  {"name": "entity-datatable-checks", "method": "GET", "path": "/v1/entityDatatableChecks", "verify": true},
+  {"name": "runreports-client", "method": "GET", "path": "/v1/runreports/Client%20Listing?R_officeId=1", "verify": true}
+]

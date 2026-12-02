@@ -1,0 +1,29 @@
+[
+  {
+    "name": "paymenttypes",
+    "method": "GET",
+    "path": "/v1/paymenttypes",
+    "verify": true,
+    "keys": []
+  },
+  {
+    "name": "offices",
+    "method": "GET",
+    "path": "/v1/offices",
+    "verify": true,
+    "keys": []
+  },
+  {
+    "name": "bad-tenant-header",
+    "method": "GET",
+    "path": "/v1/clients",
+    "expect": 400,
+    "headerOverride": "none"
+  },
+  {
+    "name": "bad-date-locale",
+    "method": "GET",
+    "path": "/v1/journalentries?fromDate=01%20November%202026&toDate=02%20December%202026&dateFormat=dd%20MMMM%20yyyy&locale=en-US",
+    "expect": 400
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "entityId": 7,
+      "entityAccountNo": "000000007",
+      "entityName": "Lab Docs Customer",
+      "entityType": "CLIENT",
+      "parentId": 1,
+      "parentName": "Head Office",
+      "entityStatus": {
+        "id": 300,
+        "code": "clientStatusType.active",
+        "value": "Active"
+      },
+      "subEntityType": "depositAccountType.invalid"
+    },
+    {
+      "entityId": 6,
+      "entityAccountNo": "000000006",
+      "entityName": "Lab Docs Customer",
+      "entityType": "CLIENT",
+      "parentId": 1,
+      "parentName": "Head Office",
+      "entityMobileNo": "+84900000001",
+      "entityStatus": {
+        "id": 300,
+        "code": "clientStatusType.active",
+        "value": "Active"
+      },
+      "subEntityType": "depositAccountType.invalid"
+    },
+    {
+      "entityId": 4,
+      "entityAccountNo": "000000004",
+      "entityName": "Lab Customer B 05648",
+      "entityType": "CLIENT",
+      "parentId": 1,
+      "parentName": "Head Office",
+      "entityStatus": {
+        "id": 300,
+        "code": "clientStatusType.active",
+        "value": "Active"
+      },
+      "subEntityType": "depositAccountType.invalid"
+    },
+    {
+      "entityId": 3,
+      "entityAccountNo": "000000003",
+      "entityName": "Lab Customer A 05648",
+      "entityType": "CLIENT",
+      "parentId": 1,
+      "parentName": "Head Office",
+      "entityStatus": {
+        "id": 300,
+        "code": "clientStatusType.active",
+        "value": "Active"
+      },
+      "subEntityType": "depositAccountType.invalid"
+    },
+    {
+      "entityId": 2,
+      "entityAccountNo": "000000002",
+      "entityName": "Lab Customer B 05612",
+      "entityType": "CLIENT",
+      "parentId": 1,
+      "parentName": "Head Office",
+      "entityStatus": {
+        "id": 300,
+        "code": "clientStatusType.active",
+        "value": "Active"
+      },
+      "subEntityType": "depositAccountType.invalid"
+    },
+    {
+      "entityId": 1,
+      "entityAccountNo": "000000001",
+      "entityName": "Lab Customer A 05612",
+      "entityType": "CLIENT",
+      "parentId": 1,
+      "parentName": "Head Office",
+      "entityStatus": {
+        "id": 300,
+        "code": "clientStatusType.active",
+        "value": "Active"
+      },
+      "subEntityType": "depositAccountType.invalid"
+    }
+  ],
+  "url": "https://localhost:8444/fineract-provider/api/v1/search?query=Lab&resource=clients"
+}

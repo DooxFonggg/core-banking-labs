@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "id": 1,
+      "categoryName": "STANDARD",
+      "categoryDescription": "Punctual Payment without any dues"
+    },
+    {
+      "id": 2,
+      "categoryName": "SUB-STANDARD",
+      "categoryDescription": "Principal and/or Interest overdue by x days"
+    },
+    {
+      "id": 3,
+      "categoryName": "DOUBTFUL",
+      "categoryDescription": "Principal and/or Interest overdue by x days and less than y"
+    },
+    {
+      "id": 4,
+      "categoryName": "LOSS",
+      "categoryDescription": "Principal and/or Interest overdue by y days"
+    }
+  ],
+  "url": "https://localhost:8444/fineract-provider/api/v1/provisioningcategory"
+}

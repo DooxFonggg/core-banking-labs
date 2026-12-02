@@ -1,0 +1,154 @@
+[
+  {
+    "name": "clients-list",
+    "method": "GET",
+    "path": "/v1/clients?limit=5",
+    "verify": true,
+    "keys": [
+      "totalFilteredRecords",
+      "pageItems"
+    ]
+  },
+  {
+    "name": "client-create",
+    "method": "POST",
+    "path": "/v1/clients",
+    "once": true,
+    "save": "clientId",
+    "body": {
+      "officeId": 1,
+      "legalFormId": 1,
+      "firstname": "Lab",
+      "lastname": "Docs Customer",
+      "active": false,
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en",
+      "submittedOnDate": "01 December 2026"
+    }
+  },
+  {
+    "name": "client-read",
+    "method": "GET",
+    "path": "/v1/clients/$run.clientId",
+    "verify": true,
+    "keys": [
+      "id",
+      "accountNo",
+      "status"
+    ]
+  },
+  {
+    "name": "client-update",
+    "method": "PUT",
+    "path": "/v1/clients/$run.clientId",
+    "once": true,
+    "body": {
+      "mobileNo": "+84900000001",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
+  },
+  {
+    "name": "client-activate",
+    "method": "POST",
+    "path": "/v1/clients/$run.clientId?command=activate",
+    "once": true,
+    "body": {
+      "activationDate": "02 December 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
+  },
+  {
+    "name": "client-accounts",
+    "method": "GET",
+    "path": "/v1/clients/$run.clientId/accounts",
+    "verify": true
+  },
+  {
+    "name": "client-template",
+    "method": "GET",
+    "path": "/v1/clients/template",
+    "verify": true
+  },
+  {
+    "name": "client-identifier",
+    "method": "POST",
+    "path": "/v1/clients/$run.clientId/identifiers",
+    "once": true,
+    "body": {
+      "documentTypeId": 1,
+      "documentKey": "079123456789",
+      "status": "Active",
+      "description": "CCCD",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en"
+    }
+  },
+  {
+    "name": "address-type-code",
+    "method": "POST",
+    "path": "/v1/codes",
+    "body": {
+      "name": "AddressType"
+    },
+    "once": true,
+    "save": "addressTypeCode"
+  },
+  {
+    "name": "address-type-value",
+    "method": "POST",
+    "path": "/v1/codes/$run.addressTypeCode/codevalues",
+    "body": {
+      "name": "Home",
+      "position": 1,
+      "isActive": true
+    },
+    "once": true,
+    "save": "addressTypeId",
+    "saveField": "subResourceId"
+  },
+  {
+    "name": "client-address",
+    "method": "POST",
+    "path": "/v1/client/$run.clientId/addresses",
+    "once": true,
+    "body": {
+      "addressTypeId": "$run.addressTypeId",
+      "street": "12 Nguyen Hue",
+      "townVillage": "District 1",
+      "city": "Ho Chi Minh",
+      "postalCode": "700000",
+      "isActive": true
+    },
+    "expect": 400
+  },
+  {
+    "name": "client-family",
+    "method": "GET",
+    "path": "/v1/clients/$run.clientId/familymembers",
+    "verify": true
+  },
+  {
+    "name": "client-notes",
+    "method": "POST",
+    "path": "/v1/clients/$run.clientId/notes",
+    "once": true,
+    "body": {
+      "note": "Created while writing the API guide"
+    }
+  },
+  {
+    "name": "search",
+    "method": "GET",
+    "path": "/v1/search?query=Lab&resource=clients",
+    "verify": true
+  },
+  {
+    "name": "client-delete-blocked",
+    "method": "DELETE",
+    "path": "/v1/clients/$run.clientId",
+    "once": true,
+    "expect": 403
+  }
+]

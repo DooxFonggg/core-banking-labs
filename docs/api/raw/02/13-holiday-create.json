@@ -1,0 +1,10 @@
+{
+  "status": 500,
+  "body": {
+    "timestamp": "2026-12-02T10:06:17.842Z",
+    "status": 500,
+    "error": "Internal Server Error",
+    "path": "/fineract-provider/api/v1/holidays"
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/holidays"
+}

@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "body": {
+    "currencies": [
+      "USD"
+    ],
+    "changes": {
+      "currencies": [
+        "USD"
+      ]
+    }
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/currencies"
+}

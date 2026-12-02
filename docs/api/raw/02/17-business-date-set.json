@@ -1,0 +1,25 @@
+{
+  "status": 200,
+  "body": {
+    "description": "Business Date",
+    "type": "BUSINESS_DATE",
+    "date": [
+      2026,
+      12,
+      2
+    ],
+    "changes": {
+      "COB_DATE": [
+        2026,
+        12,
+        1
+      ],
+      "BUSINESS_DATE": [
+        2026,
+        12,
+        2
+      ]
+    }
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/businessdate"
+}

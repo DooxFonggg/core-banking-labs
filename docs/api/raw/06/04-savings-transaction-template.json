@@ -1,0 +1,61 @@
+{
+  "status": 200,
+  "body": {
+    "accountId": 2,
+    "accountNo": "000000002",
+    "date": [
+      2026,
+      12,
+      2
+    ],
+    "currency": {
+      "code": "USD",
+      "name": "US Dollar",
+      "decimalPlaces": 2,
+      "inMultiplesOf": 0,
+      "displaySymbol": "$",
+      "nameCode": "currency.USD",
+      "displayLabel": "US Dollar ($)"
+    },
+    "reversed": false,
+    "submittedOnDate": [
+      2026,
+      12,
+      2
+    ],
+    "interestedPostedAsOn": false,
+    "isManualTransaction": false,
+    "lienTransaction": false,
+    "chargesPaidByData": [],
+    "paymentTypeOptions": [
+      {
+        "id": 1,
+        "name": "Money Transfer",
+        "description": "Money Transfer",
+        "isCashPayment": false,
+        "position": 1,
+        "isSystemDefined": false
+      },
+      {
+        "id": 2,
+        "name": "Repayment Adjustment Chargeback",
+        "description": "Repayment Adjustment Chargeback",
+        "isCashPayment": false,
+        "position": 1,
+        "codeName": "REPAYMENT_ADJUSTMENT_CHARGEBACK",
+        "isSystemDefined": true
+      },
+      {
+        "id": 3,
+        "name": "Repayment Adjustment Refund",
+        "description": "Repayment Adjustment Refund",
+        "isCashPayment": false,
+        "position": 1,
+        "codeName": "REPAYMENT_ADJUSTMENT_REFUND",
+        "isSystemDefined": true
+      }
+    ],
+    "isOverdraft": false
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/savingsaccounts/2/transactions/template?command=deposit"
+}

@@ -1,0 +1,125 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "id": 3,
+      "username": "interopUser",
+      "officeId": 1,
+      "officeName": "Head Office",
+      "firstname": "Interop",
+      "lastname": "User",
+      "email": "email@email.com",
+      "passwordNeverExpires": false,
+      "selectedRoles": [
+        {
+          "id": 1,
+          "name": "Super user",
+          "description": "This role provides all application permissions.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "username": "labdocs",
+      "officeId": 1,
+      "officeName": "Head Office",
+      "firstname": "Lab",
+      "lastname": "Docs",
+      "email": "labdocs@example.com",
+      "passwordNeverExpires": false,
+      "selectedRoles": [
+        {
+          "id": 1,
+          "name": "Super user",
+          "description": "This role provides all application permissions.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "username": "labdocs2",
+      "officeId": 1,
+      "officeName": "Head Office",
+      "firstname": "Lab",
+      "lastname": "Docs",
+      "email": "l@example.com",
+      "passwordNeverExpires": false,
+      "selectedRoles": [
+        {
+          "id": 1,
+          "name": "Super user",
+          "description": "This role provides all application permissions.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "username": "labdocs5919",
+      "officeId": 1,
+      "officeName": "Head Office",
+      "firstname": "Lab",
+      "lastname": "Docs",
+      "email": "labdocs5919@example.com",
+      "passwordNeverExpires": false,
+      "selectedRoles": [
+        {
+          "id": 1,
+          "name": "Super user",
+          "description": "This role provides all application permissions.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "username": "labdocs5945",
+      "officeId": 1,
+      "officeName": "Head Office",
+      "firstname": "Lab",
+      "lastname": "Docs",
+      "email": "labdocs5945@example.com",
+      "passwordNeverExpires": false,
+      "selectedRoles": [
+        {
+          "id": 1,
+          "name": "Super user",
+          "description": "This role provides all application permissions.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "username": "mifos",
+      "officeId": 1,
+      "officeName": "Head Office",
+      "firstname": "App",
+      "lastname": "Administrator",
+      "email": "demomfi@mifos.org",
+      "passwordNeverExpires": false,
+      "selectedRoles": [
+        {
+          "id": 1,
+          "name": "Super user",
+          "description": "This role provides all application permissions.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "username": "system",
+      "officeId": 1,
+      "officeName": "Head Office",
+      "firstname": "system",
+      "lastname": "system",
+      "email": "demomfi@mifos.org",
+      "passwordNeverExpires": false,
+      "selectedRoles": []
+    }
+  ],
+  "url": "https://localhost:8444/fineract-provider/api/v1/users"
+}

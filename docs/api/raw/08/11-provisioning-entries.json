@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "body": {
+    "pageItems": [],
+    "totalFilteredRecords": 0
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/provisioningentries"
+}

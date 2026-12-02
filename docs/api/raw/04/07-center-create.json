@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "body": {
+    "resourceId": 6,
+    "officeId": 1,
+    "groupId": 6
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/centers"
+}

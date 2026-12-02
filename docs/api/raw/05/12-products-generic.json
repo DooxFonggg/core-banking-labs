@@ -1,0 +1,23 @@
+{
+  "status": 404,
+  "body": {
+    "developerMessage": "The requested resource is not available.",
+    "httpStatusCode": "404",
+    "defaultUserMessage": "The requested resource is not available.",
+    "userMessageGlobalisationCode": "error.msg.resource.not.found",
+    "errors": [
+      {
+        "developerMessage": "",
+        "defaultUserMessage": "",
+        "userMessageGlobalisationCode": "",
+        "parameterName": "id",
+        "args": [
+          {
+            "value": ""
+          }
+        ]
+      }
+    ]
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/products/loans"
+}

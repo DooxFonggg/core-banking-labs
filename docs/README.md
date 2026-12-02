@@ -1,6 +1,6 @@
 # docs — tài liệu của lab
 
-Bắt đầu từ đây. Trang này là mục lục, kèm phần kiểm tra giao diện bằng ảnh chụp.
+Bắt đầu từ đây. Hai phần: **nền tảng** (3 tài liệu) và **hướng dẫn toàn bộ API Fineract** (12 chương + 3 phụ lục).
 
 ## Đọc gì trước
 
@@ -14,6 +14,52 @@ Bắt đầu từ đây. Trang này là mục lục, kèm phần kiểm tra giao
 
 Tham chiếu nghiệp vụ + API (JSON thật, bảng bút toán): [`core/fineract/README.md`](../core/fineract/README.md).
 Hướng dẫn script vận hành: [`infra/scripts/README.md`](../infra/scripts/README.md).
+
+---
+
+## Hướng dẫn toàn bộ API — [api/](api/README.md)
+
+Phủ **971 operation** của Fineract, đọc được từ đầu đến cuối. Mỗi chương: sơ đồ luồng, `curl` chạy được, response thật chụp từ stack, bảng "API ↔ UI ↔ DB", ảnh màn hình ở đúng chỗ click.
+
+| # | Chương | Operation | Bạn học được |
+| :-: | :--- | ---: | :--- |
+| 00 | [Quy ước chung](api/00-conventions.md) | — | auth, tenant header, ngày tháng, phân trang, envelope lỗi |
+| 01 | [Xác thực & danh tính](api/01-auth-identity.md) | 29 | user, role, permission, 2FA |
+| 02 | [Tổ chức & master data](api/02-organization.md) | 92 | cây chi nhánh, tiền tệ, mã, ngày làm việc, scheduler |
+| 03 | [Khách hàng](api/03-clients.md) | 78 | vòng đời client, KYC, địa chỉ, tài liệu |
+| 04 | [Nhóm & trung tâm](api/04-groups-centers.md) | 40 | nhóm tiết kiệm, lịch họp, bảng thu tiền |
+| 05 | [Sản phẩm](api/05-products.md) | 72 | sản phẩm vay/tiết kiệm, phí, thuế, mapping GL |
+| 06 | [Tiết kiệm & tiền gửi](api/06-savings-deposits.md) | 104 | mở → nạp → rút → đóng, FD/RD, share |
+| 07 | [Tín dụng](api/07-loans.md) | 161 | lịch trả nợ, giải ngân, trả nợ, tái cơ cấu |
+| 08 | [Kế toán](api/08-accounting.md) | 49 | sổ cái, journal, accounting rule, provisioning |
+| 09 | [Vận hành](api/09-operations.md) | 163 | quỹ, báo cáo, batch, hook, COB, maker-checker |
+| 10 | [Module mở rộng](api/10-advanced.md) | 183 | working capital, credit bureau, interop, OIDC |
+| 11 | [Capstone](api/11-capstone.md) | — | một ngày của ngân hàng, xuyên suốt 10 chương |
+| A | [Index toàn bộ endpoint](api/appendix-a-endpoint-index.md) | 971 | tra nhanh: method, path, tag, chương, tầng |
+| B | [Bản đồ UI ↔ API](api/appendix-b-ui-api-map.md) | — | route Angular nào gọi API nào |
+| C | [Bảng GL mapping](api/appendix-c-gl-mapping.md) | — | giao dịch nào sinh bút toán Dr/Cr nào |
+
+### Tra nhanh
+
+| Câu hỏi | Đọc |
+| :--- | :--- |
+| Mở tài khoản tiết kiệm cần những API nào, theo thứ tự nào? | [06 §5](api/06-savings-deposits.md) |
+| Vì sao dư nợ còn 4.596,06 chứ không phải 4.500? | [07 §7](api/07-loans.md) |
+| Bút toán Dr/Cr của từng giao dịch | [phụ lục C](api/appendix-c-gl-mapping.md) |
+| Endpoint X thuộc chương nào? | [phụ lục A](api/appendix-a-endpoint-index.md) |
+| Màn hình Y gọi API nào? | [phụ lục B](api/appendix-b-ui-api-map.md) |
+| Thêm một tenant mới | [02 §2.4](02-fineract-local-setup.md) |
+| UI trắng / lỗi cert | [02 §9](02-fineract-local-setup.md) |
+
+### Kiểm tra tài liệu còn đúng
+
+```bash
+python3 docs/api/tools/gen_index.py --check   # 971/971 indexed, 0 duplicate, 0 unassigned
+python3 docs/api/tools/check_docs.py          # không link/ảnh chết
+python3 docs/api/tools/capture.py 08 --verify # các endpoint đọc vẫn trả 200
+```
+
+`gen_index.py --check` đọc spec của stack đang chạy. Nếu số operation khác `971`, image Fineract đã đổi và tài liệu cần cập nhật — đọc [00 §9](api/00-conventions.md) trước.
 
 ---
 
@@ -74,8 +120,9 @@ Mở **Lab Customer A → Tiết kiệm → Lab Savings**, kiểm tra **Số dư
 | Trang login trắng, Console báo `ERR_CERT_AUTHORITY_INVALID` | chưa accept cert | làm Bước 1 |
 | Console báo lỗi CORS | gọi sai origin/port | kiểm tra `FINERACT_API_URL` trong `docker compose config` |
 | `401` khi bấm Đăng nhập | sai mật khẩu, hoặc Fineract vừa reset volume | chạy `make core-flow` rồi thử lại `mifos` / `password` |
-| UI hiện tiếng Anh | thiếu `vi-VI.json` | chạy `python3 infra/scripts/smoke_web_app_ui.py` |
+| UI hiện tiếng Anh | thiếu `vi-VI.json` trong image | `python3 infra/scripts/smoke_web_app_ui.py` |
 | `502`/`404` khi mở 4200 | container UI chưa healthy | `docker logs banking-web-app` |
+| Trang **Journal Entries** trắng, Console `NG02100` | image `1.14` thiếu `registerLocaleData(localeVI)` | dùng image `1.15` — xem [api/08 §6](api/08-accounting.md) |
 
 Kiểm tra tự động toàn bộ luồng trên:
 

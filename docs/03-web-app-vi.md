@@ -75,3 +75,7 @@ Chạy lại an toàn: chuỗi đã có trong cache không bị dịch lại. Sc
 - **`/accounting/journal-entries` lỗi** với Fineract `1.17.0-SNAPSHOT`: console log `ERROR [object Object]`, trang quay về `/accounting`. Các màn hình khác không bị. Nhiều khả năng do web-app `main` (stable) lệch API với backend `develop`.
 - Dịch sai nghĩa ở nhiều nhãn (`Cheque Number` → "Kiểm tra số", `Disabled` → "Tàn tật", `Liability` → "Trách nhiệm pháp lý").
 - Dữ liệu API vẫn tiếng Anh: trạng thái `Active`, tên sản phẩm, mã GL.
+
+## Lỗi đã biết: trang Journal Entries trắng
+
+Image `1.14` không đăng ký locale `vi` trong `web-app.component.ts`, nên `new DatePipe('vi')` ném `NG02100` và route `#/accounting/journal-entries` render rỗng. Image `1.15` đã đăng ký `registerLocaleData(localeVI)` — chi tiết cơ chế và ảnh trước/sau ở [api/08-accounting.md](api/08-accounting.md) §6.

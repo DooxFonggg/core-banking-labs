@@ -1,0 +1,127 @@
+{
+  "status": 200,
+  "body": {
+    "currencyCode": "USD",
+    "amount": 5000,
+    "annualNominalInterestRate": 12.0,
+    "interestMethod": "DECLINING_BALANCE",
+    "term": "P12M",
+    "frequency": "P1M",
+    "startDate": "2026-12-01",
+    "numberOfInstallments": 12,
+    "totalPrincipal": 5000.0,
+    "totalInterest": 326.33,
+    "totalRepayment": 5326.33,
+    "installments": [
+      {
+        "installmentNumber": 1,
+        "fromDate": "2026-12-01",
+        "dueDate": "2027-01-01",
+        "principalDue": 394.54,
+        "interestDue": 49.32,
+        "totalDue": 443.86,
+        "outstandingPrincipalBalance": 4605.46
+      },
+      {
+        "installmentNumber": 2,
+        "fromDate": "2027-01-01",
+        "dueDate": "2027-02-01",
+        "principalDue": 398.44,
+        "interestDue": 45.42,
+        "totalDue": 443.86,
+        "outstandingPrincipalBalance": 4207.02
+      },
+      {
+        "installmentNumber": 3,
+        "fromDate": "2027-02-01",
+        "dueDate": "2027-03-01",
+        "principalDue": 402.37,
+        "interestDue": 41.49,
+        "totalDue": 443.86,
+        "outstandingPrincipalBalance": 3804.65
+      },
+      {
+        "installmentNumber": 4,
+        "fromDate": "2027-03-01",
+        "dueDate": "2027-04-01",
+        "principalDue": 406.33,
+        "interestDue": 37.53,
+        "totalDue": 443.86,
+        "outstandingPrincipalBalance": 3398.32
+      },
+      {
+        "installmentNumber": 5,
+        "fromDate": "2027-04-01",
+        "dueDate": "2027-05-01",
+        "principalDue": 410.34,
+        "interestDue": 33.52,
+        "totalDue": 443.86,
+        "outstandingPrincipalBalance": 2987.98
+      },
+      {
+        "installmentNumber": 6,
+        "fromDate": "2027-05-01",
+        "dueDate": "2027-06-01",
+        "principalDue": 414.39,
+        "interestDue": 29.47,
+        "totalDue": 443.86,
+        "outstandingPrincipalBalance": 2573.59
+      },
+      {
+        "installmentNumber": 7,
+        "fromDate": "2027-06-01",
+        "dueDate": "2027-07-01",
+        "principalDue": 418.48,
+        "interestDue": 25.38,
+        "totalDue": 443.86,
+        "outstandingPrincipalBalance": 2155.11
+      },
+      {
+        "installmentNumber": 8,
+        "fromDate": "2027-07-01",
+        "dueDate": "2027-08-01",
+        "principalDue": 422.6,
+        "interestDue": 21.26,
+        "totalDue": 443.86,
+        "outstandingPrincipalBalance": 1732.51
+      },
+      {
+        "installmentNumber": 9,
+        "fromDate": "2027-08-01",
+        "dueDate": "2027-09-01",
+        "principalDue": 426.77,
+        "interestDue": 17.09,
+        "totalDue": 443.86,
+        "outstandingPrincipalBalance": 1305.74
+      },
+      {
+        "installmentNumber": 10,
+        "fromDate": "2027-09-01",
+        "dueDate": "2027-10-01",
+        "principalDue": 430.98,
+        "interestDue": 12.88,
+        "totalDue": 443.86,
+        "outstandingPrincipalBalance": 874.76
+      },
+      {
+        "installmentNumber": 11,
+        "fromDate": "2027-10-01",
+        "dueDate": "2027-11-01",
+        "principalDue": 435.23,
+        "interestDue": 8.63,
+        "totalDue": 443.86,
+        "outstandingPrincipalBalance": 439.53
+      },
+      {
+        "installmentNumber": 12,
+        "fromDate": "2027-11-01",
+        "dueDate": "2027-12-01",
+        "principalDue": 439.53,
+        "interestDue": 4.34,
+        "totalDue": 443.87,
+        "outstandingPrincipalBalance": 0.0
+      }
+    ]
+  },
+  "url": "https://localhost:8444/fineract-provider/api/v1/payoff-schedule-preview"
+}
