@@ -208,9 +208,11 @@ curl -k -s -u mifos:password -H "$TENANT" \
   "$API/tellers/1/cashiers/1/summaryandtransactions?currencyCode=USD"
 ```
 
-UI: **Tổ chức → Quỹ**.
+UI: **Tổ chức → Quỹ** (`#/organization/tellers`).
 
-`settle` cuối ngày ghi bút toán đưa tiền từ quỹ về kho. Không làm bước này thì quỹ teller giữ số dư vĩnh viễn — một trong những lỗi vận hành phổ biến nhất khi mới dùng Fineract.
+> **Bước này chưa chạy được trên lab.** Chưa có teller nào được tạo, nên `tellers/1/...` trả `404`. Muốn thấy thật: `POST /tellers` → `POST /tellers/{id}/cashiers` → `POST …/allocate` rồi mới đọc được `summaryandtransactions`. Xem [09 §2](09-operations.md).
+
+`settle` cuối ngày ghi bút toán đưa tiền từ quỹ về kho *(suy ra)*. Không làm bước này thì quỹ teller giữ số dư vĩnh viễn — một trong những lỗi vận hành phổ biến nhất khi mới dùng Fineract.
 
 ## 11. 17:00 — COB (close of business)
 
@@ -264,8 +266,8 @@ Hai con số phải bằng nhau **luôn luôn**, không chỉ cuối ngày. Nế
 | 10:00 | duyệt vay | `POST /loans` + `?command=approve` | — |
 | 10:30 | giải ngân | `?command=disburse` | 2 dòng |
 | 14:00 | trả 500 | `?command=repayment` | 3 dòng |
-| 16:00 | kiểm quỹ | `GET …/summaryandtransactions` | 2 dòng (settle) |
-| 17:00 | COB | `POST /jobs/{id}?command=executeJob` | 2 dòng/job |
+| 16:00 | kiểm quỹ | `GET …/summaryandtransactions` | 2 dòng khi `settle` *(suy ra)* |
+| 17:00 | COB | `POST /jobs/{id}?command=executeJob` | 2 dòng/job *(suy ra)* |
 | 17:30 | đối chiếu | `GET /journalentries` | Dr = Cr |
 
 ## 14. Số dư từng GL sau ngày hôm đó
