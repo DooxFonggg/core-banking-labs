@@ -242,7 +242,7 @@ Các command khác trên cùng path: `close`, `reject`, `withdrawByClient`, `pro
 ## 8. `GET /v1/clients/{clientId}/accounts`
 
 ```bash
-curl -k -s -u mifos:password -H "$TENANT" "$API/clients/39/accounts"
+curl -k -s -u mifos:password -H "$TENANT" "$API/clients/8/accounts"
 ```
 
 **Response thật.** ```json

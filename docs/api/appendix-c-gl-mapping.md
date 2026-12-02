@@ -118,7 +118,7 @@ curl -k -s -u mifos:password -H "$TENANT" "$API/journalentries?limit=500"
 
 # bút toán của một giao dịch
 curl -k -s -u mifos:password -H "$TENANT" \
-  "$API/journalentries?transactionId=S15&transactionDetails=true"
+  "$API/journalentries?transactionId=S4&transactionDetails=true"
 
 # bút toán của một GL
 curl -k -s -u mifos:password -H "$TENANT" \

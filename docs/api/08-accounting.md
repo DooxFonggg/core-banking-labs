@@ -26,7 +26,7 @@
 
 ```mermaid
 flowchart LR
-    A["POST /savingsaccounts/13/transactions<br/>?command=deposit"] --> B["m_savings_account_transaction"]
+    A["POST /savingsaccounts/3/transactions<br/>?command=deposit"] --> B["m_savings_account_transaction"]
     B --> C["đọc acc_product_mapping<br/>của product"]
     C --> D["acc_gl_journal_entry<br/>Dr 1001 1000.00"]
     C --> E["acc_gl_journal_entry<br/>Cr 2001 1000.00"]

@@ -43,10 +43,12 @@ Mỗi bước dưới đây ghi rõ: **API → UI → sổ cái**.
 Các `curl` dưới đây dùng biến, không dùng số viết cứng — id đổi sau mỗi `core-reset`:
 
 ```bash
-CLIENT_A=3    # khách mở tiết kiệm
-CLIENT_B=4    # khách vay
-SAVINGS=2     # tài khoản tiết kiệm của CLIENT_A
-LOAN=2        # khoản vay của CLIENT_B
+CLIENT_A=3    # khách mở tiết kiệm   (seed.json: clientA)
+CLIENT_B=4    # khách vay            (seed.json: clientB)
+SAVINGS=2     # tài khoản tiết kiệm  (seed.json: savings)
+LOAN=2        # khoản vay            (seed.json: loan)
+PRODUCT_SAVINGS=1
+PRODUCT_LOAN=1
 ```
 
 Đó là id của lần chạy đã sinh ra số liệu ở §14, ghi trong [`raw/seed.json`](raw/seed.json). Lấy bộ id của bạn:
@@ -94,7 +96,7 @@ UI: **Khách hàng → Tạo khách hàng** (`#/clients/create`).
 ```bash
 # submit
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
-  -d '{"clientId":$CLIENT_A,"productId":1,"locale":"en","dateFormat":"dd MMMM yyyy",
+  -d '{"clientId":$CLIENT_A,"productId":$PRODUCT_SAVINGS,"locale":"en","dateFormat":"dd MMMM yyyy",
        "submittedOnDate":"01 December 2026"}' "$API/savingsaccounts"
 # approve
 curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \

@@ -37,6 +37,15 @@ class AppendIndexTest(unittest.TestCase):
         allowed = {"T1", "T2", "T2-template", "T3-mirror", "T3-bulk", "T3-internal"}
         self.assertLessEqual({r["tier"] for r in rows}, allowed)
 
+    def test_check_reads_the_written_file(self):
+        # A summary containing a newline used to split four rows in two, and
+        # --check only compared spec counts, so it could not notice.
+        index = pathlib.Path("docs/api/appendix-a-endpoint-index.md")
+        rows = [line for line in index.read_text(encoding="utf-8").splitlines()
+                if line.startswith("| ") and line.count("|") == 9
+                and line.split("|")[1].strip().isdigit()]
+        self.assertEqual(len(rows), 971)
+
     def test_chapter_totals_match_the_design(self):
         rows = json.loads(run("--json").stdout)
         totals = {}

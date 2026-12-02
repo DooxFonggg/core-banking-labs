@@ -144,9 +144,9 @@ Mọi lỗi 4xx/5xx đều cùng hình dạng:
 
 | Mã | Nghĩa trong Fineract | Ví dụ thật |
 | :-: | :--- | :--- |
-| 200 | thành công, có body | `GET /clients/39` |
+| 200 | thành công, có body | `GET /clients/8` |
 | 200 + `{"resourceId": 42}` | tạo/xoá thành công | `POST /clients` |
-| 204 | thành công, không body | `DELETE /clients/41` khi client còn Pending |
+| 204 | thành công, không body | `DELETE /clients/8` khi client còn Pending |
 | 400 | validate sai, thiếu tenant, ngày sai định dạng | `locale=en-US` |
 | 401 | sai Basic auth | mật khẩu sai |
 | 403 | đủ quyền nhưng sai trạng thái | xoá client đã Active |

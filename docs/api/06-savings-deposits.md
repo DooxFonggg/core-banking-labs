@@ -234,7 +234,7 @@ curl -k -s -u mifos:password -H "$TENANT" -H "Content-Type: application/json" \
 
 ```bash
 curl -k -s -u mifos:password -H "$TENANT" \
-  "$API/journalentries?transactionId=S15&transactionDetails=true"
+  "$API/journalentries?transactionId=S4&transactionDetails=true"
 ```
 
 Command khác: `withdrawal`, `adjustment`, `transfer`, `applyAnnualFees`, `holdAmount`, `releaseAmount`.
