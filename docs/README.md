@@ -6,8 +6,8 @@ Bắt đầu từ đây. Trang này là mục lục, kèm phần kiểm tra giao
 
 | # | Tài liệu | Nội dung | Khi nào đọc |
 | :--- | :--- | :--- | :--- |
-| 01 | [01-business-domain.md](01-business-domain.md) | Core Banking vs CRUD, phân tầng, kế toán kép, EOD/COB | Đầu tiên — hiểu *vì sao* |
-| 02 | [02-fineract-local-setup.md](02-fineract-local-setup.md) | Dựng Fineract + Postgres, luồng GL → Client → Savings → Loan → Journal | Khi bắt đầu chạy |
+| 01 | [01-business-domain.md](01-business-domain.md) | Core Banking vs CRUD, phân tầng, kế toán kép, EOD/COB — kèm ảnh từ hệ thống thật | Đầu tiên — hiểu *vì sao* |
+| 02 | [02-fineract-local-setup.md](02-fineract-local-setup.md) | Dựng Fineract + Postgres + UI, luồng GL → Client → Savings → Loan → Journal, kiểm chứng bằng màn hình | Khi bắt đầu chạy |
 | 03 | [03-web-app-vi.md](03-web-app-vi.md) | UI tiếng Việt: image, compose, script dịch, hạn chế | Khi muốn nhìn bằng giao diện |
 | — | [adr/](adr) | Architecture Decision Records | Khi cần biết một quyết định đã chốt |
 | — | [superpowers/plans/](superpowers/plans) | Kế hoạch triển khai đã thực thi | Khi muốn dựng lại từ đầu |
