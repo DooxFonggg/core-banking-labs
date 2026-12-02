@@ -85,3 +85,54 @@ class TranslateTreeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FallbackTests(unittest.TestCase):
+    def test_empty_translation_falls_back_to_source_text(self):
+        from translate_web_app import translate_string
+
+        cache = {}
+        calls = []
+
+        def translator(text):
+            calls.append(text)
+            return ""
+
+        result = translate_string("Loan Accounts", cache, translator)
+        self.assertEqual(result, "Loan Accounts")
+        self.assertEqual(calls, ["Loan Accounts"])
+
+    def test_cached_empty_value_is_retried(self):
+        from translate_web_app import translate_string
+
+        cache = {"Loan Accounts": ""}
+        result = translate_string("Loan Accounts", cache, lambda text: "Tài khoản vay")
+        self.assertEqual(result, "Tài khoản vay")
+        self.assertEqual(cache["Loan Accounts"], "Tài khoản vay")
+
+
+class ValidateTests(unittest.TestCase):
+    def test_validate_flags_unrestored_token(self):
+        from translate_web_app import validate_document
+
+        report = validate_document(
+            {"a": "Rate {{x}} invalid"}, {"a": "Tỷ lệ [[PH0]] không hợp lệ"}
+        )
+        self.assertFalse(report["placeholders_ok"])
+
+    def test_validate_flags_lost_placeholder(self):
+        from translate_web_app import validate_document
+
+        report = validate_document({"a": "Rate {{x}} invalid"}, {"a": "Tỷ lệ không hợp lệ"})
+        self.assertFalse(report["placeholders_ok"])
+
+    def test_validate_ok_on_faithful_copy(self):
+        from translate_web_app import validate_document
+
+        report = validate_document(
+            {"a": "Rate {{x}} invalid", "b": "Submit"},
+            {"a": "Tỷ lệ {{x}} không hợp lệ", "b": "Nộp"},
+        )
+        self.assertTrue(report["placeholders_ok"])
+        self.assertTrue(report["keys_ok"])
+        self.assertEqual(report["empty"], 0)

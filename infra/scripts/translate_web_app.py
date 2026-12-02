@@ -144,6 +144,68 @@ def translate_text(text, attempts=6):
     return translate_batch([text], attempts=attempts)[0]
 
 
+def translate_string(text, cache, translator):
+    """Translate one string, caching the result and never returning blank.
+
+    Google returns an empty string for some inputs; the source text is a
+    readable fallback, while a blank would render an empty label.
+    """
+    cached = cache.get(text)
+    if cached and cached.strip():
+        return cached
+
+    protected, placeholders = protect_placeholders(text)
+    translated = translator(protected)
+    if not translated or not translated.strip():
+        translated = protected
+    cache[text] = translated
+    return restore_placeholders(translated, placeholders)
+
+
+def _flatten(node, path="", out=None):
+    out = {} if out is None else out
+    if isinstance(node, dict):
+        for key, value in node.items():
+            _flatten(value, f"{path}.{key}" if path else key, out)
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            _flatten(value, f"{path}[{index}]", out)
+    else:
+        out[path] = node
+    return out
+
+
+def validate_document(source, target):
+    """Structural checks that must hold before the file ships."""
+    source_flat = _flatten(source)
+    target_flat = _flatten(target)
+    placeholders_ok = True
+    empty = 0
+
+    for key, source_value in source_flat.items():
+        target_value = target_flat.get(key)
+        if target_value is None:
+            placeholders_ok = False
+            continue
+        if isinstance(target_value, str) and "[[PH" in target_value:
+            placeholders_ok = False
+        source_ph = sorted(PLACEHOLDER_RE.findall(str(source_value)))
+        target_ph = sorted(PLACEHOLDER_RE.findall(str(target_value)))
+        if source_ph != target_ph:
+            placeholders_ok = False
+        if isinstance(source_value, str) and source_value.strip() and (
+            not isinstance(target_value, str) or not target_value.strip()
+        ):
+            empty += 1
+
+    return {
+        "keys_ok": source_flat.keys() == target_flat.keys(),
+        "placeholders_ok": placeholders_ok,
+        "empty": empty,
+        "keys": len(source_flat),
+    }
+
+
 def load_cache(path):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as handle:
@@ -183,54 +245,25 @@ def main(argv):
     cache_path = os.path.join(os.path.dirname(source_path), ".translate-cache.json")
     cache = load_cache(cache_path)
     strings = collect_strings(source_doc)
-    cached_before = sum(1 for text in strings if text in cache)
+    cached_before = sum(1 for text in strings if cache.get(text, "").strip())
 
     build_translation(strings, cache, cache_path)
     save_cache(cache_path, cache)
 
-    def translate(text):
-        protected, placeholders = protect_placeholders(text)
-        translated = cache.get(protected, cache.get(text))
-        if translated is None:
-            translated = translate_text(protected)
-        return restore_placeholders(translated, placeholders)
-
-    translated_doc = translate_tree(source_doc, translate)
+    translated_doc = translate_tree(
+        source_doc, lambda text: translate_string(text, cache, translate_text)
+    )
 
     with open(target_path, "w", encoding="utf-8") as handle:
         json.dump(translated_doc, handle, ensure_ascii=False, indent=2)
 
-    def count_keys(node):
-        if isinstance(node, dict):
-            return sum(count_keys(value) for value in node.values())
-        if isinstance(node, list):
-            return sum(count_keys(value) for value in node)
-        return 1
-
-    source_keys = count_keys(source_doc)
-    target_keys = count_keys(translated_doc)
-    leaked = PLACEHOLDER_RE.findall(json.dumps(translated_doc, ensure_ascii=False))
-    empty = 0
-
-    def count_empty(node):
-        nonlocal empty
-        if isinstance(node, dict):
-            for value in node.values():
-                count_empty(value)
-        elif isinstance(node, list):
-            for value in node:
-                count_empty(value)
-        elif node == "":
-            empty += 1
-
-    count_empty(translated_doc)
-
+    report = validate_document(source_doc, translated_doc)
     print(
         f"translated={len(strings) - cached_before} cached={cached_before} "
-        f"placeholders_ok={not leaked} keys_ok={source_keys == target_keys} "
-        f"empty={empty} keys={source_keys}"
+        f"placeholders_ok={report['placeholders_ok']} "
+        f"keys_ok={report['keys_ok']} empty={report['empty']} keys={report['keys']}"
     )
-    return 0 if source_keys == target_keys and empty == 0 else 1
+    return 0 if report["keys_ok"] and report["placeholders_ok"] and report["empty"] == 0 else 1
 
 
 if __name__ == "__main__":
