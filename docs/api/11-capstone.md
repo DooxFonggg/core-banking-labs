@@ -239,18 +239,21 @@ bash infra/scripts/core-journal.sh
 ```
 
 ```text
-Total DEBIT : 7900.0
-Total CREDIT: 7900.0
+Total DEBIT : 13410.0
+Total CREDIT: 13410.0
 Balanced    : ok
 ```
+
+Con số này là **toàn bộ database** (hai luồng seed + 1 bút toán tay 10 USD), không phải riêng ngày trong chương. Chạy trên một volume vừa `core-reset` + `core-flow` một lần thì ra `6700.0` — đó là con số §14 dùng.
 
 Cùng phép tính bằng SQL:
 
 ```sql
-SELECT SUM(CASE WHEN entry_type = 'DEBIT'  THEN amount ELSE 0 END) AS debit,
-       SUM(CASE WHEN entry_type = 'CREDIT' THEN amount ELSE 0 END) AS credit
+-- type_enum: 1 = CREDIT, 2 = DEBIT
+SELECT SUM(CASE WHEN type_enum = 2 THEN amount ELSE 0 END) AS debit,
+       SUM(CASE WHEN type_enum = 1 THEN amount ELSE 0 END) AS credit
 FROM acc_gl_journal_entry
-WHERE is_reversed = false;
+WHERE reversed = false;
 ```
 
 Hai con số phải bằng nhau **luôn luôn**, không chỉ cuối ngày. Nếu lệch, có một dòng được ghi thiếu — và `core-journal.sh` sẽ `exit 1`.
