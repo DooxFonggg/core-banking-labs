@@ -99,7 +99,7 @@ core-banking-devops-lab/
 │   └── 02-fineract-local-setup.md  # Khởi chạy Fineract + PostgreSQL local
 ├── infra/
 │   ├── ansible/                 # Tự động hóa cấu hình hệ thống
-│   ├── scripts/                 # lib.sh, jsonutil.py, core-up/test/flow/journal
+│   ├── scripts/                 # lib.sh, jsonutil.py, core-up/test/flow/journal (xem README.md riêng)
 │   └── terraform/               # Infrastructure as Code (IaC)
 ├── platform/
 │   ├── ingress/                 # Ingress Controller & TLS
@@ -154,5 +154,5 @@ Không có `make` thì gọi trực tiếp `bash infra/scripts/core-up.sh` (v.v.
 
 ## 📚 Tài liệu
 
-- [01 — Kiến trúc Core Banking & Miền nghiệp vụ](docs/01-business-domain.md): Phân biệt Core Banking với CRUD Backend, sơ đồ phân tầng `Channel → Gateway → Integration → Core → Downstream`, chuỗi nghiệp vụ `Client → Product → Account → Transaction → Ledger → GL`, phân biệt Ledger vs Balance, bút toán Double-entry (giải ngân & thu lãi), quy trình EOD/COB, Settlement vs Reconciliation và bảng 10 khái niệm cốt lõi.
+- [01 — Kiến trúc Core Banking & Miền nghiệp vụ](docs/01-business-domain.md): Phân biệt Core Banking với CRUD Backend, sơ đồ phân tầng `Channel → Gateway → Integration → Core → Downstream`, chuỗi nghiệp vụ `Client → Product → Account → Transaction → Ledger → GL`, phân biệt Ledger vs Balance, kế toán kép Debit/Credit (nộp tiền, giải ngân, thu lãi theo accrual) kèm kiểm tra cân đối, quy trình EOD/COB, Settlement vs Reconciliation, bảng 10 khái niệm cốt lõi và phần tự kiểm tra.
 - [02 — Khởi chạy Apache Fineract + PostgreSQL Local](docs/02-fineract-local-setup.md): Lab 2 container (Postgres 15 + Fineract), Chart of Accounts tạo qua API, luồng nghiệp vụ đầy đủ `GL → Client → Savings → Loan → Journal` với assert số dư và `sum(debit) == sum(credit)`, bảng bút toán Fineract tự sinh, và 10 bẫy thật đã gặp (accountingRule, GL type, `actualDisbursementDate`, tenant header…).
