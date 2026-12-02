@@ -207,3 +207,43 @@ class WriteTests(unittest.TestCase):
             write_json(path, {"a": "Nộp"})
             self.assertEqual(json.load(open(path, encoding="utf-8")), {"a": "Nộp"})
             self.assertFalse(os.path.exists(path + ".tmp"))
+
+
+class TermTests(unittest.TestCase):
+    def test_product_names_survive_translation(self):
+        from translate_web_app import protect_terms, restore_terms
+
+        protected, terms = protect_terms("Fineract 1.17.0 by Mifos X")
+        self.assertEqual(terms, ["Fineract", "Mifos X"])
+        self.assertEqual(protected, "[[TM0]] 1.17.0 by [[TM1]]")
+
+    def test_restore_terms_puts_names_back(self):
+        from translate_web_app import restore_terms
+
+        self.assertEqual(
+            restore_terms("[[TM0]] 1.17.0 bởi [[TM1]]", ["Fineract", "Mifos X"]),
+            "Fineract 1.17.0 bởi Mifos X",
+        )
+
+    def test_product_name_alone_is_returned_unchanged(self):
+        from translate_web_app import translate_string
+
+        cache, seen = {}, []
+
+        def translator(text):
+            seen.append(text)
+            return text
+
+        result = translate_string("Fineract", cache, translator)
+        self.assertEqual(result, "Fineract")
+        self.assertEqual(seen, ["[[TM0]]"])
+
+
+class OverrideTests(unittest.TestCase):
+    def test_known_bad_single_word_is_overridden(self):
+        from translate_web_app import translate_string
+
+        cache = {}
+        result = translate_string("by", cache, lambda text: "qua")
+        self.assertEqual(result, "bởi")
+        self.assertEqual(cache["by"], "bởi")

@@ -31,6 +31,12 @@ LETTER_RE = re.compile(r"[A-Za-z]")
 TLS = ssl.create_default_context()
 BATCH_SIZE = 20
 FALLBACK_LABELS = {"vi-VN": "Tiếng Việt", "vi-VI": "Tiếng Việt"}
+# Literal single words Google gets wrong in context ("by" -> "qua", not "bởi").
+OVERRIDES = {"by": "bởi"}
+# Product names must not be translated: Google renders "Fineract" as "Tinh tế".
+PROTECTED_TERMS = ("Mifos X", "Fineract", "Mifos")
+TERM_RE = re.compile("|".join(re.escape(term) for term in
+                             sorted(PROTECTED_TERMS, key=len, reverse=True)))
 
 
 def parse_response(payload):
@@ -49,6 +55,23 @@ def parse_response(payload):
             else:
                 out.append("".join(part[0] for part in item if part and part[0]))
     return out
+
+
+def protect_terms(text):
+    """Swap product names for [[TMn]] tokens, returning (text, terms)."""
+    terms = []
+
+    def _swap(match):
+        terms.append(match.group(0))
+        return f"[[TM{len(terms) - 1}]]"
+
+    return TERM_RE.sub(_swap, text), terms
+
+
+def restore_terms(text, terms):
+    for index, original in enumerate(terms):
+        text = text.replace(f"[[TM{index}]]", original)
+    return text
 
 
 def protect_placeholders(text):
@@ -174,16 +197,21 @@ def translate_text(text, attempts=6):
 
 
 def translate_string(text, cache, translator):
-    """Translate one string; cache and return text with placeholders restored."""
+    """Translate one string; cache and return it with tokens restored."""
     cached = cache.get(text)
     if cached and cached.strip():
         return cached
 
-    protected, placeholders = protect_placeholders(text)
+    if text in OVERRIDES:
+        cache[text] = OVERRIDES[text]
+        return OVERRIDES[text]
+
+    term_safe, terms = protect_terms(text)
+    protected, placeholders = protect_placeholders(term_safe)
     translated = translator(protected)
     if not translated or not translated.strip():
         translated = protected
-    final = restore_placeholders(translated, placeholders)
+    final = restore_terms(restore_placeholders(translated, placeholders), terms)
     cache[text] = final
     return final
 
@@ -265,18 +293,29 @@ def build_translation(
 ):
     """Fill `cache` with finished translations (placeholders already restored)."""
     translator = translator or translate_batch
+    for text in source:
+        if text in OVERRIDES and not cache.get(text, "").strip():
+            cache[text] = OVERRIDES[text]
     pending = [text for text in source if not cache.get(text, "").strip()]
     total = len(pending)
     done = 0
     for start in range(0, total, batch_size):
         chunk = pending[start : start + batch_size]
-        protected = [protect_placeholders(text) for text in chunk]
-        translated = translator([text for text, _ in protected])
-        for index, (text, (_, placeholders)) in enumerate(zip(chunk, protected)):
+        prepared = []
+        for text in chunk:
+            term_safe, terms = protect_terms(text)
+            protected, placeholders = protect_placeholders(term_safe)
+            prepared.append((protected, placeholders, terms))
+        translated = translator([item[0] for item in prepared])
+        for index, (text, (protected, placeholders, terms)) in enumerate(
+            zip(chunk, prepared)
+        ):
             value = translated[index] if index < len(translated) else None
             if not value or not value.strip():
-                value = protected[index][0]
-            cache[text] = restore_placeholders(value, placeholders)
+                value = protected
+            cache[text] = restore_terms(
+                restore_placeholders(value, placeholders), terms
+            )
         done += len(chunk)
         save_cache(cache_path, cache)
         print(f"  translated {done}/{total}", flush=True)
@@ -294,6 +333,10 @@ def main(argv):
 
     cache_path = os.path.join(os.path.dirname(source_path), ".translate-cache.json")
     cache = load_cache(cache_path)
+    # Entries cached before product names were protected keep the mistranslation
+    # ("Fineract" -> "Tinh tế"), so drop just those and translate them again.
+    for key in [key for key in cache if TERM_RE.search(key) or key in OVERRIDES]:
+        del cache[key]
     strings = collect_strings(source_doc)
     cached_before = sum(1 for text in strings if cache.get(text, "").strip())
 
