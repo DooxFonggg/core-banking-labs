@@ -28,10 +28,24 @@ Nhãn trạng thái: `✅ chạy được ngay` chỉ dành cho bài 01–03. M�
 
 ## Deploy
 
-Push lên `main` mà có thay đổi trong `book/**` là workflow `.github/workflows/deploy-book.yml` tự build rồi đẩy kết quả sang nhánh `gh-pages`. Pages phục vụ từ nhánh đó.
+Luồng: `main` → Actions build → nhánh `gh-pages` → Pages phục vụ.
+
+```
+push main (book/**)
+   └─ job build-and-deploy
+        ├─ npm ci && npm run build      → book/.vitepress/dist
+        └─ đẩy dist lên nhánh gh-pages
+              └─ Pages build lại site   → https://dooxfonggg.github.io/core-banking-labs/
+```
 
 Cấu hình Pages hiện tại: **Settings → Pages → Source: Deploy from a branch → `gh-pages` / (root)**.
 
-Site: <https://dooxfonggg.github.io/core-banking-labs/> — base path `/core-banking-labs/` đã đặt trong `config.mts`.
+`main` không chứa file build; `gh-pages` là nhánh sinh tự động, đừng sửa tay — lần deploy sau sẽ ghi đè (`clean: true`).
 
-⚠️ Đừng đổi workflow sang `actions/deploy-pages` (kiểu artifact): environment `github-pages` có branch policy chỉ cho `gh-pages` deploy, nên job chạy trên `main` bị chặn trước bước đầu tiên. Muốn dùng kiểu artifact thì phải đổi Pages Source sang **GitHub Actions** và bỏ branch policy trước.
+Base path `/core-banking-labs/` đặt trong `config.mts`. Đổi tên repo thì phải đổi cả hai chỗ: `base` và `editLink.pattern`.
+
+`book/public/.nojekyll` được copy vào dist để Pages bỏ qua Jekyll — nếu không, mọi đường dẫn bắt đầu bằng `_` sẽ bị nuốt.
+
+⚠️ Đừng đổi workflow sang `actions/deploy-pages` (kiểu artifact): environment `github-pages` có branch policy chỉ cho `gh-pages` deploy, nên job chạy trên `main` bị chặn trước bước đầu tiên. Muốn dùng kiểu artifact thì phải đổi Pages Source sang **GitHub Actions** trước, rồi mới sửa workflow.
+
+Chạy tay không cần commit: tab Actions → **Deploy Book** → **Run workflow**.
