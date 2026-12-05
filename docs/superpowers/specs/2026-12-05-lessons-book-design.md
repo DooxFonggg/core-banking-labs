@@ -198,17 +198,18 @@ jobs:
                      # JamesIves/github-pages-deploy-action -> nhánh gh-pages
 ```
 
-Chọn nhánh `gh-pages` thay vì `actions/deploy-pages`: `configure-pages` cần quyền admin để tạo
-Pages site, `GITHUB_TOKEN` mặc định không có, nên pipeline đỏ ngay lần đầu trên repo chưa bật Pages.
-Đẩy nhánh thì không gọi API Pages và luôn xanh.
+Cấu hình Pages của repo: **Deploy from a branch → `gh-pages` / (root)**, URL
+`https://dooxfonggg.github.io/core-banking-labs/`.
 
-Một lần bấm tay của chủ repo: **Settings → Pages → Source: Deploy from a branch → `gh-pages` / (root)**.
-URL: `https://dooxfonggg.github.io/core-banking-labs/`.
+Kiểu artifact (`upload-pages-artifact` + `deploy-pages`) đã thử và **không dùng được ở repo này**:
+environment `github-pages` có `deployment_branch_policy.custom_branch_policies` chỉ cho `gh-pages`,
+nên job deploy chạy trên `main` bị từ chối trước bước đầu tiên (`steps: []`, deployment status
+`waiting` → `failure`). Muốn chuyển sang kiểu artifact thì phải đổi Pages Source sang **GitHub Actions**
+trước, rồi mới sửa workflow.
 
 Kiểm chứng đã chạy: `npm run build` (28 trang, 0 link chết), `npm run preview` + Chromium kiểm 9 trang
 (hydrate, sidebar active, prev/next, search tiếng Việt "đối soát" trả 16 kết quả, dark mode, mobile
-hamburger), rồi push và xác nhận run `Deploy Book` xanh + nhánh `gh-pages` có `index.html`
-với base `/core-banking-labs/`.
+hamburger), và site live trả 200 cho trang chủ + bài 01 + phụ lục C.
 
 ## 13. Chốt sau builder check
 

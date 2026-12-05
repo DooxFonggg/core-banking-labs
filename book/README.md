@@ -28,11 +28,10 @@ Nhãn trạng thái: `✅ chạy được ngay` chỉ dành cho bài 01–03. M�
 
 ## Deploy
 
-Push lên `main` mà có thay đổi trong `book/**` là workflow `.github/workflows/deploy-book.yml` tự build rồi đẩy kết quả sang nhánh `gh-pages`.
+Push lên `main` mà có thay đổi trong `book/**` là workflow `.github/workflows/deploy-book.yml` tự build rồi đẩy kết quả sang nhánh `gh-pages`. Pages phục vụ từ nhánh đó.
 
-**Một lần duy nhất, chủ repo phải bật Pages:** Settings → Pages → Source: **Deploy from a branch** → Branch: `gh-pages` / `(root)` → Save.
+Cấu hình Pages hiện tại: **Settings → Pages → Source: Deploy from a branch → `gh-pages` / (root)**.
 
-Workflow vẫn xanh trước khi bật — nó chỉ ghi nhánh, không gọi API Pages. Bật xong, site lên ở
-<https://dooxfonggg.github.io/core-banking-labs/> sau khoảng một phút.
+Site: <https://dooxfonggg.github.io/core-banking-labs/> — base path `/core-banking-labs/` đã đặt trong `config.mts`.
 
-Không dùng `actions/deploy-pages` vì nó cần quyền admin để tạo Pages site, thứ mà `GITHUB_TOKEN` mặc định không có.
+⚠️ Đừng đổi workflow sang `actions/deploy-pages` (kiểu artifact): environment `github-pages` có branch policy chỉ cho `gh-pages` deploy, nên job chạy trên `main` bị chặn trước bước đầu tiên. Muốn dùng kiểu artifact thì phải đổi Pages Source sang **GitHub Actions** và bỏ branch policy trước.
