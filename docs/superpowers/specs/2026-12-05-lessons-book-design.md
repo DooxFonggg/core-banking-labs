@@ -192,16 +192,23 @@ Ngân sách: 250–450 từ/bài. Không mục "câu hỏi phỏng vấn", khôn
 
 ```yaml
 on: { push: { branches: [main], paths: ['book/**'] }, workflow_dispatch: {} }
-permissions: { contents: read, pages: write, id-token: write }
+permissions: { contents: write }
 jobs:
-  build:  # node 24, npm ci (cache), npm run build, upload-pages-artifact(book/.vitepress/dist)
-  deploy: # deploy-pages, environment github-pages
+  build-and-deploy:  # node 22, npm ci (cache), npm run build,
+                     # JamesIves/github-pages-deploy-action -> nhánh gh-pages
 ```
 
-Một lần bấm tay của chủ repo: **Settings → Pages → Source: GitHub Actions**.
+Chọn nhánh `gh-pages` thay vì `actions/deploy-pages`: `configure-pages` cần quyền admin để tạo
+Pages site, `GITHUB_TOKEN` mặc định không có, nên pipeline đỏ ngay lần đầu trên repo chưa bật Pages.
+Đẩy nhánh thì không gọi API Pages và luôn xanh.
+
+Một lần bấm tay của chủ repo: **Settings → Pages → Source: Deploy from a branch → `gh-pages` / (root)**.
 URL: `https://dooxfonggg.github.io/core-banking-labs/`.
 
-Kiểm chứng trước khi push: `npm run build` + `npm run preview` tại máy, mở browser xem 3 trang (chủ, 1 bài ✅, 1 bài 🧭), xác nhận link nội bộ không 404.
+Kiểm chứng đã chạy: `npm run build` (28 trang, 0 link chết), `npm run preview` + Chromium kiểm 9 trang
+(hydrate, sidebar active, prev/next, search tiếng Việt "đối soát" trả 16 kết quả, dark mode, mobile
+hamburger), rồi push và xác nhận run `Deploy Book` xanh + nhánh `gh-pages` có `index.html`
+với base `/core-banking-labs/`.
 
 ## 13. Chốt sau builder check
 

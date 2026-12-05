@@ -28,8 +28,11 @@ Nhãn trạng thái: `✅ chạy được ngay` chỉ dành cho bài 01–03. M�
 
 ## Deploy
 
-Push lên `main` mà có thay đổi trong `book/**` là workflow `.github/workflows/deploy-book.yml` tự build và deploy.
+Push lên `main` mà có thay đổi trong `book/**` là workflow `.github/workflows/deploy-book.yml` tự build rồi đẩy kết quả sang nhánh `gh-pages`.
 
-Lần đầu, chủ repo phải bật một lần: **Settings → Pages → Source: GitHub Actions**.
+**Một lần duy nhất, chủ repo phải bật Pages:** Settings → Pages → Source: **Deploy from a branch** → Branch: `gh-pages` / `(root)` → Save.
 
-Nếu chưa bật, lần chạy đầu sẽ đỏ ở bước deploy — bật xong chạy lại workflow là được.
+Workflow vẫn xanh trước khi bật — nó chỉ ghi nhánh, không gọi API Pages. Bật xong, site lên ở
+<https://dooxfonggg.github.io/core-banking-labs/> sau khoảng một phút.
+
+Không dùng `actions/deploy-pages` vì nó cần quyền admin để tạo Pages site, thứ mà `GITHUB_TOKEN` mặc định không có.
