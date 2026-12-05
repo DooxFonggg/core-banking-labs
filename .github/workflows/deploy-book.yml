@@ -9,24 +9,20 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: book
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -40,22 +36,16 @@ jobs:
       - name: Build
         run: npm run build
 
-      - uses: actions/configure-pages@v5
+      # Publishes to the gh-pages branch. No Pages API call, so this stays
+      # green even before the repo owner turns Pages on. One-time switch:
+      #   Settings → Pages → Source: Deploy from a branch → gh-pages / (root)
+      - name: Deploy to gh-pages
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          # First run on a fresh repo: create the Pages site instead of failing.
-          # After that this is a no-op.
-          enablement: true
+          branch: gh-pages
+          folder: book/.vitepress/dist
+          clean: true
 
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: book/.vitepress/dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Remind owner if Pages is still off
+        run: |
+          echo "::notice title=Pages::Nếu site chưa lên: Settings → Pages → Source: Deploy from a branch → gh-pages / (root)"
