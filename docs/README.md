@@ -2,6 +2,8 @@
 
 Bắt đầu từ đây. Hai phần: **nền tảng** (3 tài liệu) và **hướng dẫn toàn bộ API Fineract** (12 chương + 3 phụ lục).
 
+> **Người mới:** đọc [sách bài học tiếng Việt](https://dooxfonggg.github.io/core-banking-labs/) trước — 20 bài ngắn có thứ tự. Trang này là bản sâu để tra cứu sau.
+
 ## Đọc gì trước
 
 | # | Tài liệu | Nội dung | Khi nào đọc |

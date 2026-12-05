@@ -10,11 +10,13 @@
 [![GitOps](https://img.shields.io/badge/GitOps-ArgoCD%20%2B%20Helm-EF7B4D?style=for-the-badge&logo=argo&logoColor=white)](https://argoproj.github.io/cd/)
 [![IaC](https://img.shields.io/badge/IaC-Terraform%20%2B%20Ansible-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)](https://www.terraform.io/)
 
-[Kiến trúc](#-kiến-trúc-mục-tiêu) • [Cấu trúc Repo](#-cấu-trúc-thư-mục) • [Tiến độ Lab](#-tiến-độ-thực-hành) • [Tài liệu](#-tài-liệu)
+[📖 Đọc sách bài học](https://dooxfonggg.github.io/core-banking-labs/) • [Kiến trúc](#-kiến-trúc-mục-tiêu) • [Cấu trúc Repo](#-cấu-trúc-thư-mục) • [Tiến độ Lab](#-tiến-độ-thực-hành) • [Tài liệu](#-tài-liệu)
 
 </div>
 
 ---
+
+> **Mới bắt đầu?** Đọc [sách bài học tiếng Việt](https://dooxfonggg.github.io/core-banking-labs/) — 20 bài ngắn, đi từ nghiệp vụ ngân hàng đến hạ tầng chạy thật. Nguồn sách ở [`book/`](./book/).
 
 > **Mục tiêu:** Xây dựng mô hình phòng lab mô phỏng kiến trúc phân tầng thực tế của ngân hàng số — tách biệt hoàn toàn **Digital Channels** khỏi **Core Banking**, đảm bảo **Immutable Ledger**, **Double-entry Accounting**, **Idempotency** và tự động hóa hạ tầng theo chuẩn **GitOps**.
 

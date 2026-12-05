@@ -17,3 +17,8 @@ __pycache__/
 
 # docs/api capture bookkeeping (ids change every reset)
 docs/api/raw/*/.run.json
+
+# Book build output
+book/node_modules/
+book/.vitepress/dist/
+book/.vitepress/cache/
